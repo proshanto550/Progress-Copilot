@@ -23,6 +23,7 @@ export const GROUP_A: NavItem[] = [
 export const GROUP_B: NavItem[] = [
   { to: '/dashboard/targets', label: 'Target' },
   { to: '/dashboard/tasks', label: 'Tasks' },
+  { to: '/dashboard/skill-roadmap', label: 'Skill Roadmap' },
   { to: '/dashboard/reminders', label: 'Reminder' },
   { to: '/dashboard/notes', label: 'Notes' },
   { to: '/dashboard/courses', label: 'Courses' },

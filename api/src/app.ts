@@ -18,6 +18,7 @@ import settingsRoutes from './modules/settings/settings.routes';
 import gamificationRoutes from './modules/gamification/gamification.routes';
 import notificationRoutes from './modules/notifications/notifications.routes';
 import leaderboardRoutes from './modules/leaderboard/leaderboard.routes';
+import skillRoadmapsRoutes from './modules/skillRoadmaps/skillRoadmaps.routes';
 import { errorHandler } from './middlewares/error';
 import { prisma } from './lib/prisma';
 
@@ -56,6 +57,7 @@ app.use('/api/settings', settingsRoutes);
 app.use('/api/gamification', gamificationRoutes);
 app.use('/api/notifications', notificationRoutes);
 app.use('/api/leaderboard', leaderboardRoutes);
+app.use('/api/skill-roadmaps', skillRoadmapsRoutes);
 
 app.use(errorHandler);
 

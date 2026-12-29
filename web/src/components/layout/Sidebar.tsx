@@ -219,6 +219,10 @@ const TargetIcon = () =>
   );
 const CheckIcon = () =>
   svg('M9 11l3 3L22 4|M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11');
+const RoadmapIcon = () =>
+  svg(
+    'M12 3v3|M12 18v3|M4.93 7.93l2.12 2.12|M16.95 13.95l2.12 2.12|M3 12h3|M18 12h3|M9 12a3 3 0 1 0 6 0 3 3 0 0 0-6 0',
+  );
 const BellIcon = () =>
   svg(
     'M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9|M13.73 21a2 2 0 0 1-3.46 0',
@@ -288,9 +292,10 @@ const GROUP_A_ITEMS: Item[] = [
 const GROUP_B_ITEMS: Item[] = [
   { ...GROUP_B[0], icon: <TargetIcon /> },
   { ...GROUP_B[1], icon: <CheckIcon /> },
-  { ...GROUP_B[2], icon: <BellIcon /> },
-  { ...GROUP_B[3], icon: <NoteIcon /> },
-  { ...GROUP_B[4], icon: <BookIcon /> },
+  { ...GROUP_B[2], icon: <RoadmapIcon /> },
+  { ...GROUP_B[3], icon: <BellIcon /> },
+  { ...GROUP_B[4], icon: <NoteIcon /> },
+  { ...GROUP_B[5], icon: <BookIcon /> },
 ];
 
 const GROUP_C_ITEMS: Item[] = [

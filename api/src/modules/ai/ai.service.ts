@@ -233,6 +233,7 @@ async function callGeminiForModel(
   model: string,
   apiKey: string,
   messages: ChatMessage[],
+  options?: { jsonMode?: boolean; timeoutMs?: number },
 ): Promise<string> {
   const systemMsg = messages.find((m) => m.role === 'system');
   const userAndAssistantMsgs = messages.filter((m) => m.role !== 'system');
@@ -250,12 +251,17 @@ async function callGeminiForModel(
       parts: [{ text: systemMsg.content }],
     };
   }
+  if (options?.jsonMode) {
+    payload.generationConfig = {
+      responseMimeType: 'application/json',
+    };
+  }
 
   const res = await fetch(url, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(payload),
-    signal: AbortSignal.timeout(GEMINI_REQUEST_TIMEOUT_MS),
+    signal: AbortSignal.timeout(options?.timeoutMs ?? GEMINI_REQUEST_TIMEOUT_MS),
   });
 
   if (!res.ok) {
@@ -431,7 +437,10 @@ async function getCandidateModels(apiKey?: string): Promise<string[]> {
   });
 }
 
-async function callGemini(messages: ChatMessage[]): Promise<string> {
+async function callGemini(
+  messages: ChatMessage[],
+  options?: { jsonMode?: boolean; timeoutMs?: number },
+): Promise<string> {
   const apiKeys = getAvailableApiKeys();
   if (apiKeys.length === 0) {
     const lastUser = [...messages].reverse().find((m) => m.role === 'user')?.content || '';
@@ -467,7 +476,7 @@ async function callGemini(messages: ChatMessage[]): Promise<string> {
       attempts += 1;
 
       try {
-        const reply = await callGeminiForModel(model, apiKey, messages);
+        const reply = await callGeminiForModel(model, apiKey, messages, options);
         const elapsed = Date.now() - attemptStart;
         if (lastWorkingModel !== model || lastWorkingKeyIndex !== keyIdx) {
           console.log(`[Edith AI] Active: "${model}" via key #${keyIdx + 1}/${apiKeys.length} (${elapsed}ms)`);
@@ -503,7 +512,7 @@ async function callGemini(messages: ChatMessage[]): Promise<string> {
     const fallbackModel = GEMINI_DEFAULT_MODEL;
     for (const keyIdx of keyIndices) {
       try {
-        const reply = await callGeminiForModel(fallbackModel, apiKeys[keyIdx], messages);
+        const reply = await callGeminiForModel(fallbackModel, apiKeys[keyIdx], messages, options);
         lastWorkingModel = fallbackModel;
         lastWorkingKeyIndex = keyIdx;
         return reply;
@@ -673,4 +682,46 @@ export async function sendMessage(
     userMessage: userMsg,
     assistantMessage: assistantMsg,
   };
+}
+
+/**
+ * Reusable Gemini JSON generation helper for Edith-powered features
+ * (Skill Roadmap, Resume Builder, Task Priority, Auto Add Tasks).
+ * Reuses the exact same multi-key round-robin rotation, auto-detection,
+ * timeout, and cooldown engine as Edith chat.
+ */
+export async function generateStructuredJson(
+  systemPrompt: string,
+  userPrompt: string,
+  timeoutMs = 20000,
+): Promise<unknown> {
+  const apiKeys = getAvailableApiKeys();
+  if (apiKeys.length === 0) {
+    throw new Error('GEMINI_API_KEY is not configured on the server.');
+  }
+
+  const rawText = await callGemini(
+    [
+      { role: 'system', content: systemPrompt },
+      { role: 'user', content: userPrompt },
+    ],
+    { jsonMode: true, timeoutMs },
+  );
+
+  const cleaned = rawText
+    .trim()
+    .replace(/^```(?:json)?\s*/i, '')
+    .replace(/\s*```$/i, '')
+    .trim();
+
+  try {
+    return JSON.parse(cleaned);
+  } catch {
+    const start = cleaned.indexOf('{');
+    const end = cleaned.lastIndexOf('}');
+    if (start !== -1 && end > start) {
+      return JSON.parse(cleaned.slice(start, end + 1));
+    }
+    throw new Error('AI returned invalid JSON payload.');
+  }
 }

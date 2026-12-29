@@ -19,6 +19,7 @@ import {
 import { TargetsPage } from './pages/TargetsPage';
 import { TasksPage } from './pages/TasksPage';
 import { LeaderboardPage } from './pages/LeaderboardPage';
+import { SkillRoadmapPage } from './pages/SkillRoadmapPage';
 import { useAuth } from './context/AuthContext';
 import { ThemeProvider } from './context/ThemeContext';
 import { ToastProvider } from './context/ToastContext';
@@ -69,6 +70,7 @@ export default function App() {
               <Route path="/leaderboard" element={<LeaderboardPage />} />
               <Route path="/dashboard/targets" element={<TargetsPage />} />
               <Route path="/dashboard/tasks" element={<TasksPage />} />
+              <Route path="/dashboard/skill-roadmap" element={<SkillRoadmapPage />} />
               <Route path="/dashboard/reminders" element={<RemindersPage />} />
               <Route path="/dashboard/notes" element={<NotesPage />} />
               <Route path="/dashboard/courses" element={<CoursesPage />} />

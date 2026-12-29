@@ -238,3 +238,88 @@ export type SendMessageResponse = {
 export type RenameChatArgs = {
   title: string;
 };
+
+/* ─────────────────────────────────────────────────────────────────── */
+/* AI Skill Development Roadmap                                        */
+/* ─────────────────────────────────────────────────────────────────── */
+
+export type SkillLevel = 'BEGINNER' | 'INTERMEDIATE' | 'ADVANCED';
+
+export type RoadmapTask = {
+  id: string;
+  stageId: string;
+  title: string;
+  description: string | null;
+  estimatedTime: string;
+  order: number;
+  isCompleted: boolean;
+  completedAt: string | null;
+  convertedTaskId: string | null;
+  convertedTask?: {
+    id: string;
+    title: string;
+    isCompleted: boolean;
+  } | null;
+  createdAt: string;
+  updatedAt: string;
+};
+
+export type RoadmapStage = {
+  id: string;
+  roadmapId: string;
+  title: string;
+  description: string;
+  order: number;
+  estimatedTime: string;
+  requiredSkills: string[];
+  isCompleted: boolean;
+  completedTasks: number;
+  totalTasks: number;
+  progressPercent: number;
+  tasks: RoadmapTask[];
+  createdAt: string;
+  updatedAt: string;
+};
+
+export type SkillRoadmap = {
+  id: string;
+  userId: string;
+  title: string;
+  description: string;
+  desiredSkill: string;
+  currentLevel: SkillLevel;
+  dailyStudyHours: number;
+  preferredDuration: string;
+  additionalInfo: string | null;
+  totalDuration: string;
+  completedTasks: number;
+  totalTasks: number;
+  progressPercent: number;
+  stages: RoadmapStage[];
+  createdAt: string;
+  updatedAt: string;
+};
+
+export type GenerateRoadmapInput = {
+  desiredSkill: string;
+  currentLevel: SkillLevel;
+  dailyStudyHours: number;
+  preferredDuration: string;
+  additionalInfo?: string | null;
+};
+
+export type UpdateRoadmapInput = {
+  title?: string;
+  description?: string;
+  preferredDuration?: string;
+  dailyStudyHours?: number;
+  additionalInfo?: string | null;
+};
+
+export type UpdateStageInput = {
+  title?: string;
+  description?: string;
+  isCompleted?: boolean;
+  taskId?: string;
+  taskCompleted?: boolean;
+};
