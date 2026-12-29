@@ -323,3 +323,115 @@ export type UpdateStageInput = {
   taskId?: string;
   taskCompleted?: boolean;
 };
+
+/* ─────────────────────────────────────────────────────────────────── */
+/* AI Resume Builder                                                   */
+/* ─────────────────────────────────────────────────────────────────── */
+
+export type ResumeTemplate = 'MODERN' | 'CLASSIC' | 'MINIMAL';
+
+export type ResumeSectionKey =
+  | 'summary'
+  | 'experience'
+  | 'projects'
+  | 'education'
+  | 'skills'
+  | 'certifications'
+  | 'achievements'
+  | 'languages';
+
+export type ResumePersonalInfo = {
+  fullName: string;
+  jobTitle: string;
+  email: string;
+  phone: string;
+  address: string;
+  linkedin: string;
+  github: string;
+  website: string;
+};
+
+export type ResumeEducationItem = {
+  id: string;
+  degree: string;
+  institution: string;
+  location: string;
+  startDate: string;
+  endDate: string;
+  details: string;
+};
+
+export type ResumeExperienceItem = {
+  id: string;
+  role: string;
+  company: string;
+  location: string;
+  startDate: string;
+  endDate: string;
+  description: string;
+};
+
+export type ResumeProjectItem = {
+  id: string;
+  name: string;
+  technologies: string;
+  link: string;
+  description: string;
+};
+
+export type ResumeCertificationItem = {
+  id: string;
+  name: string;
+  issuer: string;
+  date: string;
+};
+
+export type ResumeAchievementItem = {
+  id: string;
+  title: string;
+  description: string;
+};
+
+export type ResumeLanguageItem = {
+  id: string;
+  name: string;
+  proficiency: string;
+};
+
+export type ResumeContent = {
+  personalInfo: ResumePersonalInfo;
+  summary: string;
+  education: ResumeEducationItem[];
+  skills: string[];
+  experience: ResumeExperienceItem[];
+  projects: ResumeProjectItem[];
+  certifications: ResumeCertificationItem[];
+  achievements: ResumeAchievementItem[];
+  languages: ResumeLanguageItem[];
+  sectionOrder: ResumeSectionKey[];
+};
+
+export type Resume = {
+  id: string;
+  userId: string;
+  title: string;
+  template: ResumeTemplate;
+  content: ResumeContent;
+  createdAt: string;
+  updatedAt: string;
+};
+
+export type ResumeAiAction =
+  | 'generate_summary'
+  | 'improve_description'
+  | 'improve_project'
+  | 'rewrite_experience'
+  | 'improve_skills'
+  | 'check_grammar';
+
+export type ResumeAiResult = {
+  action: ResumeAiAction;
+  result: string;
+  skills?: string[];
+  notes?: string;
+};

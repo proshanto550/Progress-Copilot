@@ -30,6 +30,7 @@ export const GROUP_B: NavItem[] = [
 ];
 
 export const GROUP_C: NavItem[] = [
+  { to: '/dashboard/resume-builder', label: 'Resume Builder' },
   { to: '/dashboard/projects', label: 'Projects' },
   { to: '/dashboard/life-path', label: 'Life Path' },
   { to: '/dashboard/reports', label: 'Reports' },

@@ -231,6 +231,8 @@ const NoteIcon = () =>
   svg('M4 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H4z|M8 9h8M8 13h6M8 17h4');
 const BookIcon = () =>
   svg('M4 19.5A2.5 2.5 0 0 1 6.5 17H20|M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z');
+const ResumeIcon = () =>
+  svg('M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z|M14 2v6h6|M8 13h8|M8 17h5');
 const FolderIcon = () =>
   svg(
     'M3 7a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z',
@@ -299,7 +301,8 @@ const GROUP_B_ITEMS: Item[] = [
 ];
 
 const GROUP_C_ITEMS: Item[] = [
-  { ...GROUP_C[0], icon: <FolderIcon /> },
-  { ...GROUP_C[1], icon: <PathIcon /> },
-  { ...GROUP_C[2], icon: <ChartIcon /> },
+  { ...GROUP_C[0], icon: <ResumeIcon /> },
+  { ...GROUP_C[1], icon: <FolderIcon /> },
+  { ...GROUP_C[2], icon: <PathIcon /> },
+  { ...GROUP_C[3], icon: <ChartIcon /> },
 ];

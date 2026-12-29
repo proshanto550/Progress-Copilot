@@ -100,6 +100,7 @@ model User {
   skills        Skill[]
   notifications Notification[]
   skillRoadmaps SkillRoadmap[]
+  resumes       Resume[]
 
   @@index([email])
 }
@@ -413,4 +414,28 @@ model RoadmapTask {
   convertedTask Task?        @relation(fields: [convertedTaskId], references: [id], onDelete: SetNull)
 
   @@index([stageId, order])
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// AI Resume Builder
+// ─────────────────────────────────────────────────────────────────────────────
+
+enum ResumeTemplate {
+  MODERN
+  CLASSIC
+  MINIMAL
+}
+
+model Resume {
+  id        String         @id @default(cuid())
+  userId    String
+  title     String
+  template  ResumeTemplate @default(MODERN)
+  content   Json
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, updatedAt])
 }
