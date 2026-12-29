@@ -4,6 +4,9 @@ import * as service from './resumes.service';
 import {
   aiImproveSchema,
   createResumeSchema,
+  importGithubSchema,
+  importLinkedinPdfSchema,
+  importLinkedinSchema,
   updateResumeSchema,
 } from './resumes.schema';
 
@@ -66,6 +69,30 @@ export const aiImprove = asyncHandler(async (req, res) => {
   const id = userId(req);
   const data = aiImproveSchema.parse(req.body);
   const result = await service.improveResumeWithAi(id, req.params.id, data);
+  res.json(result);
+});
+
+/** POST /api/resumes/:id/import-linkedin */
+export const importLinkedin = asyncHandler(async (req, res) => {
+  const id = userId(req);
+  const data = importLinkedinSchema.parse(req.body);
+  const result = await service.importFromLinkedIn(id, req.params.id, data);
+  res.json(result);
+});
+
+/** POST /api/resumes/:id/import-linkedin-pdf */
+export const importLinkedinPdf = asyncHandler(async (req, res) => {
+  const id = userId(req);
+  const data = importLinkedinPdfSchema.parse(req.body);
+  const result = await service.importFromLinkedInPdf(id, req.params.id, data);
+  res.json(result);
+});
+
+/** POST /api/resumes/:id/import-github */
+export const importGithub = asyncHandler(async (req, res) => {
+  const id = userId(req);
+  const data = importGithubSchema.parse(req.body);
+  const result = await service.importTopGitHubProjects(id, req.params.id, data);
   res.json(result);
 });
 

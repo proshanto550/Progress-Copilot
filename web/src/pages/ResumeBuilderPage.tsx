@@ -1,8 +1,11 @@
-import { FormEvent, useEffect, useState } from 'react';
+import { FormEvent, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   useCreateResume,
   useDeleteResume,
+  useImportGithub,
+  useImportLinkedin,
+  useImportLinkedinPdf,
   useResumeAiImprove,
   useResumes,
   useUpdateResume,
@@ -14,6 +17,7 @@ import type {
   Resume,
   ResumeAiAction,
   ResumeContent,
+  ResumeEducationLevel,
   ResumeSectionKey,
   ResumeTemplate,
 } from '../lib/types';
@@ -83,12 +87,20 @@ export function ResumeBuilderPage() {
   const updateMut = useUpdateResume();
   const deleteMut = useDeleteResume();
   const aiMut = useResumeAiImprove();
+  const linkedinMut = useImportLinkedin();
+  const linkedinPdfMut = useImportLinkedinPdf();
+  const githubMut = useImportGithub();
+  const pdfInputRef = useRef<HTMLInputElement | null>(null);
 
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [draftTitle, setDraftTitle] = useState('');
   const [draftTemplate, setDraftTemplate] = useState<ResumeTemplate>('MODERN');
   const [draftContent, setDraftContent] = useState<ResumeContent | null>(null);
   const [skillInput, setSkillInput] = useState('');
+  const [linkedinText, setLinkedinText] = useState('');
+  const [linkedinNotice, setLinkedinNotice] = useState<string | null>(null);
+  const [showLinkedinPaste, setShowLinkedinPaste] = useState(false);
+  const [githubCount, setGithubCount] = useState<0 | 1 | 2>(2);
   const [dirty, setDirty] = useState(false);
   const [showCreateModal, setShowCreateModal] = useState(false);
   const [downloadingPdf, setDownloadingPdf] = useState(false);
@@ -115,7 +127,7 @@ export function ResumeBuilderPage() {
   }, [resumes, selectedId]);
 
   useEffect(() => {
-    if (!banner) return;
+    if (!banner || banner.type !== 'success') return;
     const t = setTimeout(() => setBanner(null), 4000);
     return () => clearTimeout(t);
   }, [banner]);
@@ -253,6 +265,148 @@ export function ResumeBuilderPage() {
     setSkillInput('');
   }
 
+  async function handleImportLinkedin() {
+    if (!selectedId || !draftContent) return;
+    try {
+      if (dirty) {
+        await updateMut.mutateAsync({
+          id: selectedId,
+          input: {
+            title: draftTitle.trim() || 'Untitled Resume',
+            template: draftTemplate,
+            content: draftContent,
+          },
+        });
+        setDirty(false);
+      }
+      const res = await linkedinMut.mutateAsync({
+        id: selectedId,
+        linkedinUrl: draftContent.personalInfo.linkedin,
+        profileText: linkedinText.trim(),
+      });
+      if (res.requiresPaste) {
+        setShowLinkedinPaste(true);
+        setLinkedinNotice(res.message);
+      } else {
+        setDraftContent(normalizeContent(res.resume.content));
+        setLinkedinText('');
+        setLinkedinNotice(null);
+        setShowLinkedinPaste(false);
+        setBanner({ type: 'success', text: res.message });
+      }
+    } catch (err) {
+      const msg = getErrorMessage(err, 'LinkedIn import failed.');
+      setLinkedinNotice(msg);
+      setBanner({ type: 'error', text: msg });
+    }
+  }
+
+  async function handleLinkedinPdfUpload(file: File | undefined) {
+    if (!file || !selectedId || !draftContent) return;
+    if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
+      setLinkedinNotice('Please select a valid PDF file exported from LinkedIn.');
+      return;
+    }
+    if (file.size > 6 * 1024 * 1024) {
+      setLinkedinNotice('PDF file is too large (max 6 MB).');
+      return;
+    }
+
+    try {
+      if (dirty) {
+        await updateMut.mutateAsync({
+          id: selectedId,
+          input: {
+            title: draftTitle.trim() || 'Untitled Resume',
+            template: draftTemplate,
+            content: draftContent,
+          },
+        });
+        setDirty(false);
+      }
+      const pdfBase64 = await new Promise<string>((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result || ''));
+        reader.onerror = () => reject(new Error('Could not read PDF file.'));
+        reader.readAsDataURL(file);
+      });
+      const res = await linkedinPdfMut.mutateAsync({
+        id: selectedId,
+        pdfBase64,
+        filename: file.name,
+      });
+      setDraftContent(normalizeContent(res.resume.content));
+      setLinkedinNotice(null);
+      setShowLinkedinPaste(false);
+      setBanner({ type: 'success', text: res.message });
+    } catch (err) {
+      const msg = getErrorMessage(err, 'Could not read LinkedIn PDF.');
+      setLinkedinNotice(msg);
+      setBanner({ type: 'error', text: msg });
+    } finally {
+      if (pdfInputRef.current) pdfInputRef.current.value = '';
+    }
+  }
+
+  async function handleImportGithub() {
+    if (!selectedId || !draftContent) return;
+    if (githubCount === 0) {
+      setBanner({ type: 'success', text: 'GitHub auto-import skipped (None selected).' });
+      return;
+    }
+    try {
+      if (dirty) {
+        await updateMut.mutateAsync({
+          id: selectedId,
+          input: {
+            title: draftTitle.trim() || 'Untitled Resume',
+            template: draftTemplate,
+            content: draftContent,
+          },
+        });
+        setDirty(false);
+      }
+      const res = await githubMut.mutateAsync({
+        id: selectedId,
+        githubUrlOrUsername: draftContent.personalInfo.github,
+        count: githubCount,
+      });
+      setDraftContent(normalizeContent(res.resume.content));
+      setBanner({ type: 'success', text: res.message });
+    } catch (err) {
+      setBanner({
+        type: 'error',
+        text: getErrorMessage(err, 'GitHub project import failed.'),
+      });
+    }
+  }
+
+  function addEducationPreset(level: ResumeEducationLevel) {
+    patchContent((p) => ({
+      ...p,
+      education: [
+        ...p.education,
+        {
+          id: uid(),
+          level,
+          degree:
+            level === 'HSC'
+              ? 'Higher Secondary Certificate (HSC)'
+              : level === 'SSC'
+                ? 'Secondary School Certificate (SSC)'
+                : '',
+          institution: '',
+          cgpa: '',
+          board: '',
+          location: '',
+          startDate: '',
+          endDate: '',
+          details: '',
+        },
+      ],
+    }));
+  }
+
   return (
     <div className="space-y-5">
       {/* ───── Header ───── */}
@@ -283,13 +437,21 @@ export function ResumeBuilderPage() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             className={[
-              'rounded-xl border px-4 py-3 text-sm font-medium',
+              'rounded-xl border px-4 py-3 text-sm font-medium flex items-start justify-between gap-3',
               banner.type === 'success'
                 ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-800 dark:text-emerald-200'
                 : 'border-rose-500/30 bg-rose-500/10 text-rose-800 dark:text-rose-200',
             ].join(' ')}
           >
-            {banner.text}
+            <span>{banner.text}</span>
+            <button
+              type="button"
+              onClick={() => setBanner(null)}
+              aria-label="Dismiss notification"
+              className="shrink-0 font-bold opacity-70 hover:opacity-100"
+            >
+              ×
+            </button>
           </motion.div>
         )}
       </AnimatePresence>
@@ -519,7 +681,7 @@ export function ResumeBuilderPage() {
                     }
                   />
                   <InputField
-                    label="Website (optional)"
+                    label="Portfolio website (optional)"
                     value={draftContent.personalInfo.website}
                     onChange={(v) =>
                       patchContent((p) => ({
@@ -528,6 +690,83 @@ export function ResumeBuilderPage() {
                       }))
                     }
                   />
+                </div>
+
+                {/* LinkedIn AI Auto-Import — PDF Upload (zero copy-paste) + URL import */}
+                <div className="mt-3 rounded-xl border border-indigo-200/80 dark:border-indigo-500/25 bg-indigo-50/50 dark:bg-indigo-500/10 p-3 space-y-2.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <div className="text-[11px] font-bold text-indigo-900 dark:text-indigo-200">
+                        Auto-fill from LinkedIn (Recommended: Upload LinkedIn PDF)
+                      </div>
+                      <div className="text-[10px] text-indigo-700/80 dark:text-indigo-300/80">
+                        LinkedIn → More / Resources → Save to PDF, then upload here. No copy-paste needed!
+                      </div>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <input
+                        ref={pdfInputRef}
+                        type="file"
+                        accept="application/pdf,.pdf"
+                        className="hidden"
+                        onChange={(e) => handleLinkedinPdfUpload(e.target.files?.[0])}
+                      />
+                      <button
+                        type="button"
+                        onClick={() => pdfInputRef.current?.click()}
+                        disabled={linkedinPdfMut.isPending}
+                        className="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-indigo-600 to-purple-600 px-3 py-1.5 text-[11px] font-bold text-white shadow hover:from-indigo-500 hover:to-purple-500 disabled:opacity-50"
+                      >
+                        {linkedinPdfMut.isPending ? (
+                          <>
+                            <span className="h-3 w-3 animate-spin rounded-full border-2 border-white/40 border-t-white" />
+                            Reading PDF...
+                          </>
+                        ) : (
+                          'Upload LinkedIn PDF'
+                        )}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={handleImportLinkedin}
+                        disabled={
+                          linkedinMut.isPending ||
+                          (!draftContent.personalInfo.linkedin.trim() && !linkedinText.trim())
+                        }
+                        className="inline-flex items-center gap-1 rounded-lg border border-indigo-300 dark:border-indigo-400/40 bg-white/80 dark:bg-white/5 px-2.5 py-1.5 text-[11px] font-bold text-indigo-700 dark:text-indigo-200 hover:bg-indigo-100/70 disabled:opacity-50"
+                      >
+                        {linkedinMut.isPending ? 'Checking...' : '✦ Try URL'}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setShowLinkedinPaste((v) => !v)}
+                        className="rounded-lg border border-indigo-200 dark:border-indigo-400/25 px-2 py-1.5 text-[10px] font-bold text-indigo-600 dark:text-indigo-300"
+                      >
+                        {showLinkedinPaste ? 'Hide Text Box' : 'Paste Text'}
+                      </button>
+                    </div>
+                  </div>
+                  {linkedinNotice && (
+                    <div className="rounded-lg border border-amber-500/35 bg-amber-500/10 px-2.5 py-2 text-[11px] font-medium text-amber-900 dark:text-amber-200 flex items-start justify-between gap-2">
+                      <span>{linkedinNotice}</span>
+                      <button
+                        type="button"
+                        onClick={() => setLinkedinNotice(null)}
+                        className="shrink-0 font-bold opacity-70 hover:opacity-100"
+                      >
+                        ×
+                      </button>
+                    </div>
+                  )}
+                  {showLinkedinPaste && (
+                    <textarea
+                      rows={4}
+                      value={linkedinText}
+                      onChange={(e) => setLinkedinText(e.target.value)}
+                      placeholder="Only needed if LinkedIn blocks automatic fetching: paste your Headline, About, Posts, Skills, Experience, or Certifications text (NOT the URL)..."
+                      className="w-full rounded-lg border border-indigo-200 dark:border-white/15 bg-white dark:bg-[#140b2a] px-2.5 py-2 text-xs text-slate-900 dark:text-white outline-none focus:border-indigo-500 resize-y"
+                    />
+                  )}
                 </div>
               </SectionCard>
 
@@ -620,10 +859,31 @@ export function ResumeBuilderPage() {
                             key={item.id}
                             className="rounded-xl border border-purple-100 dark:border-white/10 p-3 space-y-2 bg-purple-50/30 dark:bg-white/[0.02]"
                           >
-                            <div className="flex justify-between items-center">
-                              <span className="text-[11px] font-bold text-purple-600 dark:text-purple-300">
-                                Education #{i + 1}
-                              </span>
+                            <div className="flex justify-between items-center gap-2">
+                              <div className="flex items-center gap-2">
+                                <span className="text-[11px] font-bold text-purple-600 dark:text-purple-300">
+                                  Education #{i + 1}
+                                </span>
+                                <select
+                                  value={item.level || 'UNIVERSITY'}
+                                  onChange={(e) =>
+                                    patchContent((p) => ({
+                                      ...p,
+                                      education: p.education.map((x) =>
+                                        x.id === item.id
+                                          ? { ...x, level: e.target.value as ResumeEducationLevel }
+                                          : x,
+                                      ),
+                                    }))
+                                  }
+                                  className="rounded border border-purple-200 dark:border-white/15 bg-white dark:bg-[#140b2a] px-2 py-0.5 text-[10px] font-bold text-slate-700 dark:text-gray-200"
+                                >
+                                  <option value="UNIVERSITY">University</option>
+                                  <option value="HSC">HSC</option>
+                                  <option value="SSC">SSC</option>
+                                  <option value="OTHER">Other</option>
+                                </select>
+                              </div>
                               <RemoveBtn
                                 onClick={() =>
                                   patchContent((p) => ({
@@ -635,7 +895,7 @@ export function ResumeBuilderPage() {
                             </div>
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                               <InputField
-                                label="Degree / Program"
+                                label="Degree / Course / Group"
                                 value={item.degree}
                                 onChange={(v) =>
                                   patchContent((p) => ({
@@ -647,7 +907,7 @@ export function ResumeBuilderPage() {
                                 }
                               />
                               <InputField
-                                label="Institution"
+                                label="University / College / School"
                                 value={item.institution}
                                 onChange={(v) =>
                                   patchContent((p) => ({
@@ -659,7 +919,31 @@ export function ResumeBuilderPage() {
                                 }
                               />
                               <InputField
-                                label="Start Date"
+                                label="CGPA / GPA"
+                                value={item.cgpa || ''}
+                                onChange={(v) =>
+                                  patchContent((p) => ({
+                                    ...p,
+                                    education: p.education.map((x) =>
+                                      x.id === item.id ? { ...x, cgpa: v } : x,
+                                    ),
+                                  }))
+                                }
+                              />
+                              <InputField
+                                label="Board / Department (optional)"
+                                value={item.board || ''}
+                                onChange={(v) =>
+                                  patchContent((p) => ({
+                                    ...p,
+                                    education: p.education.map((x) =>
+                                      x.id === item.id ? { ...x, board: v } : x,
+                                    ),
+                                  }))
+                                }
+                              />
+                              <InputField
+                                label="Start Year (optional)"
                                 value={item.startDate}
                                 onChange={(v) =>
                                   patchContent((p) => ({
@@ -671,7 +955,7 @@ export function ResumeBuilderPage() {
                                 }
                               />
                               <InputField
-                                label="End Date / Expected"
+                                label="Passing Year / Expected"
                                 value={item.endDate}
                                 onChange={(v) =>
                                   patchContent((p) => ({
@@ -697,26 +981,20 @@ export function ResumeBuilderPage() {
                             />
                           </div>
                         ))}
-                        <AddRowBtn
-                          label="+ Add Education"
-                          onClick={() =>
-                            patchContent((p) => ({
-                              ...p,
-                              education: [
-                                ...p.education,
-                                {
-                                  id: uid(),
-                                  degree: '',
-                                  institution: '',
-                                  location: '',
-                                  startDate: '',
-                                  endDate: '',
-                                  details: '',
-                                },
-                              ],
-                            }))
-                          }
-                        />
+                        <div className="grid grid-cols-3 gap-2">
+                          <AddRowBtn
+                            label="+ University"
+                            onClick={() => addEducationPreset('UNIVERSITY')}
+                          />
+                          <AddRowBtn
+                            label="+ HSC"
+                            onClick={() => addEducationPreset('HSC')}
+                          />
+                          <AddRowBtn
+                            label="+ SSC"
+                            onClick={() => addEducationPreset('SSC')}
+                          />
+                        </div>
                       </div>
                     </SectionCard>
                   );
@@ -962,6 +1240,34 @@ export function ResumeBuilderPage() {
                       actions={moveControls}
                     >
                       <div className="space-y-3">
+                        {/* GitHub Auto-Add Most-Committed Projects */}
+                        <div className="rounded-xl border border-purple-200/80 dark:border-purple-500/25 bg-purple-50/50 dark:bg-purple-500/10 p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                          <div className="text-[11px] font-bold text-purple-800 dark:text-purple-200">
+                            Auto-add top committed GitHub projects (AI descriptions):
+                          </div>
+                          <div className="flex items-center gap-2 shrink-0">
+                            <select
+                              value={githubCount}
+                              onChange={(e) =>
+                                setGithubCount(Number(e.target.value) as 0 | 1 | 2)
+                              }
+                              className="rounded-lg border border-purple-200 dark:border-white/15 bg-white dark:bg-[#140b2a] px-2 py-1 text-[11px] font-bold text-slate-800 dark:text-gray-200"
+                            >
+                              <option value={2}>Top 2</option>
+                              <option value={1}>Top 1</option>
+                              <option value={0}>None</option>
+                            </select>
+                            <button
+                              type="button"
+                              onClick={handleImportGithub}
+                              disabled={githubMut.isPending}
+                              className="inline-flex items-center gap-1 rounded-lg bg-gradient-to-r from-purple-600 to-fuchsia-600 px-2.5 py-1 text-[11px] font-bold text-white hover:from-purple-500 hover:to-fuchsia-500 disabled:opacity-50"
+                            >
+                              {githubMut.isPending ? 'Importing...' : '✦ Auto-Add from GitHub'}
+                            </button>
+                          </div>
+                        </div>
+
                         {draftContent.projects.map((item, i) => (
                           <div
                             key={item.id}
@@ -1287,10 +1593,10 @@ export function ResumeBuilderPage() {
               })}
             </div>
 
-            {/* Live Preview Column */}
+            {/* Live Preview Column — independently scrollable under mouse wheel */}
             <div
               className={[
-                'xl:col-span-6 xl:sticky xl:top-20',
+                'xl:col-span-6 xl:sticky xl:top-20 xl:max-h-[calc(100vh-6rem)] xl:overflow-y-auto xl:pr-1',
                 mobileTab === 'edit' ? 'hidden xl:block' : '',
               ].join(' ')}
             >

@@ -26,10 +26,15 @@ export const personalInfoSchema = z.object({
   website: z.string().trim().max(240).default(''),
 });
 
+export const educationLevelSchema = z.enum(['UNIVERSITY', 'HSC', 'SSC', 'OTHER']);
+
 export const educationItemSchema = z.object({
   id: z.string().trim().min(1),
+  level: educationLevelSchema.optional().default('UNIVERSITY'),
   degree: z.string().trim().max(160).default(''),
   institution: z.string().trim().max(180).default(''),
+  cgpa: z.string().trim().max(40).default(''),
+  board: z.string().trim().max(80).default(''),
   location: z.string().trim().max(120).default(''),
   startDate: z.string().trim().max(40).default(''),
   endDate: z.string().trim().max(40).default(''),
@@ -122,9 +127,100 @@ export const aiTextResultSchema = z.object({
   notes: z.string().trim().max(600).optional(),
 });
 
+export const importLinkedinSchema = z.object({
+  linkedinUrl: z.string().trim().max(300).optional().default(''),
+  profileText: z.string().trim().max(15000).optional().default(''),
+});
+
+export const importLinkedinPdfSchema = z.object({
+  pdfBase64: z
+    .string()
+    .trim()
+    .min(100, 'Please upload a valid PDF file.'),
+  filename: z.string().trim().max(240).optional().default('linkedin.pdf'),
+});
+
+export const importGithubSchema = z.object({
+  githubUrlOrUsername: z.string().trim().max(240).optional().default(''),
+  count: z.coerce.number().int().min(0).max(2).default(2),
+});
+
+export const aiLinkedinExtractSchema = z.object({
+  jobTitle: z.string().trim().max(120).optional().default(''),
+  summary: z.string().trim().max(2000).optional().default(''),
+  skills: z.array(z.string().trim().min(1).max(80)).max(60).optional().default([]),
+  experience: z
+    .array(
+      z.object({
+        role: z.string().trim().max(140).default(''),
+        company: z.string().trim().max(160).default(''),
+        location: z.string().trim().max(120).default(''),
+        startDate: z.string().trim().max(40).default(''),
+        endDate: z.string().trim().max(40).default(''),
+        description: z.string().trim().max(2000).default(''),
+      }),
+    )
+    .max(20)
+    .optional()
+    .default([]),
+  certifications: z
+    .array(
+      z.object({
+        name: z.string().trim().max(180).default(''),
+        issuer: z.string().trim().max(160).default(''),
+        date: z.string().trim().max(60).default(''),
+      }),
+    )
+    .max(20)
+    .optional()
+    .default([]),
+  education: z
+    .array(
+      z.object({
+        level: educationLevelSchema.optional().default('UNIVERSITY'),
+        degree: z.string().trim().max(160).default(''),
+        institution: z.string().trim().max(180).default(''),
+        cgpa: z.string().trim().max(40).default(''),
+        board: z.string().trim().max(80).default(''),
+        location: z.string().trim().max(120).default(''),
+        startDate: z.string().trim().max(40).default(''),
+        endDate: z.string().trim().max(40).default(''),
+      }),
+    )
+    .max(15)
+    .optional()
+    .default([]),
+  languages: z
+    .array(
+      z.object({
+        name: z.string().trim().max(80).default(''),
+        proficiency: z.string().trim().max(60).default(''),
+      }),
+    )
+    .max(15)
+    .optional()
+    .default([]),
+});
+
+export const aiGithubDescriptionsSchema = z.object({
+  projects: z
+    .array(
+      z.object({
+        name: z.string().trim().min(1).max(160),
+        technologies: z.string().trim().max(240).default(''),
+        description: z.string().trim().min(1).max(800),
+      }),
+    )
+    .min(1)
+    .max(2),
+});
+
 export type ResumeContent = z.infer<typeof resumeContentSchema>;
 export type CreateResumeInput = z.infer<typeof createResumeSchema>;
 export type UpdateResumeInput = z.infer<typeof updateResumeSchema>;
 export type AiImproveInput = z.infer<typeof aiImproveSchema>;
+export type ImportLinkedinInput = z.infer<typeof importLinkedinSchema>;
+export type ImportLinkedinPdfInput = z.infer<typeof importLinkedinPdfSchema>;
+export type ImportGithubInput = z.infer<typeof importGithubSchema>;
 export type ResumeTemplateType = z.infer<typeof resumeTemplateSchema>;
 export type SectionKey = (typeof SECTION_KEYS)[number];

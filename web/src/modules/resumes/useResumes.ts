@@ -80,3 +80,63 @@ export function useResumeAiImprove() {
     mutationFn: ({ id, ...input }) => resumesApi.aiImprove(id, input),
   });
 }
+
+export function useImportLinkedin() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({
+      id,
+      linkedinUrl,
+      profileText,
+    }: {
+      id: string;
+      linkedinUrl?: string;
+      profileText?: string;
+    }) => resumesApi.importLinkedin(id, { linkedinUrl, profileText }),
+    onSuccess: (data) => {
+      qc.setQueryData<Resume[]>(resumeKeys.all, (prev) =>
+        (prev ?? []).map((r) => (r.id === data.resume.id ? data.resume : r)),
+      );
+    },
+  });
+}
+
+export function useImportLinkedinPdf() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({
+      id,
+      pdfBase64,
+      filename,
+    }: {
+      id: string;
+      pdfBase64: string;
+      filename?: string;
+    }) => resumesApi.importLinkedinPdf(id, { pdfBase64, filename }),
+    onSuccess: (data) => {
+      qc.setQueryData<Resume[]>(resumeKeys.all, (prev) =>
+        (prev ?? []).map((r) => (r.id === data.resume.id ? data.resume : r)),
+      );
+    },
+  });
+}
+
+export function useImportGithub() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({
+      id,
+      githubUrlOrUsername,
+      count,
+    }: {
+      id: string;
+      githubUrlOrUsername?: string;
+      count: 0 | 1 | 2;
+    }) => resumesApi.importGithub(id, { githubUrlOrUsername, count }),
+    onSuccess: (data) => {
+      qc.setQueryData<Resume[]>(resumeKeys.all, (prev) =>
+        (prev ?? []).map((r) => (r.id === data.resume.id ? data.resume : r)),
+      );
+    },
+  });
+}

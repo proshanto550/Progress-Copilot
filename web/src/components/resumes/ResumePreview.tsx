@@ -95,13 +95,13 @@ export function ResumePreview({
       </header>
 
       {/* ───── Ordered Sections ───── */}
-      <div className="space-y-4">
+      <div className="space-y-6">
         {order.map((key) => {
           if (key === 'summary' && content.summary.trim()) {
             return (
               <section key={key}>
                 <h2 className={headingCls}>{SECTION_LABELS.summary}</h2>
-                <p className="text-[12px] text-gray-800 leading-relaxed whitespace-pre-line">
+                <p className="text-[12px] text-gray-800 leading-[1.65] whitespace-pre-line">
                   {content.summary.trim()}
                 </p>
               </section>
@@ -185,31 +185,64 @@ export function ResumePreview({
             return (
               <section key={key}>
                 <h2 className={headingCls}>{SECTION_LABELS.education}</h2>
-                <div className="space-y-2">
-                  {content.education.map((item) => {
-                    const dates = [item.startDate, item.endDate].filter(Boolean).join(' – ');
-                    return (
-                      <div key={item.id}>
-                        <div className="flex flex-wrap items-baseline justify-between gap-2">
-                          <h3 className="text-[12.5px] font-bold text-gray-900">
-                            {[item.degree, item.institution]
-                              .filter(Boolean)
-                              .join(' — ') || 'Education'}
-                          </h3>
-                          {(item.location || dates) && (
-                            <span className="text-[11px] text-gray-500">
-                              {[item.location, dates].filter(Boolean).join(' | ')}
-                            </span>
-                          )}
-                        </div>
-                        {item.details.trim() && (
-                          <p className="mt-0.5 text-[11px] text-gray-700 whitespace-pre-line">
-                            {item.details.trim()}
-                          </p>
-                        )}
-                      </div>
-                    );
-                  })}
+                <div className="overflow-hidden rounded border border-gray-200">
+                  <table className="w-full border-collapse text-[11px]">
+                    <thead>
+                      <tr className={isModern ? 'bg-indigo-50 text-gray-900' : 'bg-gray-100 text-gray-900'}>
+                        <th className="text-left font-bold px-2.5 py-1.5 border-b border-gray-200">
+                          Degree / Course
+                        </th>
+                        <th className="text-left font-bold px-2.5 py-1.5 border-b border-gray-200">
+                          Institution / Board
+                        </th>
+                        <th className="text-center font-bold px-2 py-1.5 border-b border-gray-200 whitespace-nowrap">
+                          CGPA / GPA
+                        </th>
+                        <th className="text-center font-bold px-2 py-1.5 border-b border-gray-200 whitespace-nowrap">
+                          Year
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {content.education.map((item) => {
+                        const degreeLabel = [
+                          item.level && item.level !== 'UNIVERSITY' && item.level !== 'OTHER'
+                            ? item.level
+                            : '',
+                          item.degree,
+                        ]
+                          .filter(Boolean)
+                          .join(' — ');
+                        const instLabel = [item.institution, item.board]
+                          .filter(Boolean)
+                          .join(' • ');
+                        const yearLabel = [item.startDate, item.endDate]
+                          .filter(Boolean)
+                          .join(' – ');
+                        return (
+                          <tr key={item.id} className="border-b last:border-b-0 border-gray-200">
+                            <td className="px-2.5 py-1.5 font-semibold text-gray-900 align-top">
+                              {degreeLabel || '—'}
+                              {item.details.trim() && (
+                                <div className="font-normal text-[10px] text-gray-600 mt-0.5">
+                                  {item.details.trim()}
+                                </div>
+                              )}
+                            </td>
+                            <td className="px-2.5 py-1.5 text-gray-800 align-top">
+                              {instLabel || '—'}
+                            </td>
+                            <td className="px-2 py-1.5 text-center text-gray-800 align-top whitespace-nowrap">
+                              {item.cgpa || '—'}
+                            </td>
+                            <td className="px-2 py-1.5 text-center text-gray-700 align-top whitespace-nowrap">
+                              {yearLabel || '—'}
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
                 </div>
               </section>
             );

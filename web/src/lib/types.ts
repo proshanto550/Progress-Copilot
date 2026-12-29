@@ -351,10 +351,15 @@ export type ResumePersonalInfo = {
   website: string;
 };
 
+export type ResumeEducationLevel = 'UNIVERSITY' | 'HSC' | 'SSC' | 'OTHER';
+
 export type ResumeEducationItem = {
   id: string;
+  level?: ResumeEducationLevel;
   degree: string;
   institution: string;
+  cgpa?: string;
+  board?: string;
   location: string;
   startDate: string;
   endDate: string;

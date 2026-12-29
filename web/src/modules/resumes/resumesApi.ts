@@ -58,6 +58,57 @@ export const resumesApi = {
       .post<ResumeAiResult>(`/api/resumes/${id}/ai-improve`, input)
       .then((r) => r.data),
 
+  importLinkedin: (
+    id: string,
+    input: { linkedinUrl?: string; profileText?: string },
+  ): Promise<{
+    requiresPaste: boolean;
+    message: string;
+    added?: {
+      summary: boolean;
+      skillsCount: number;
+      experienceCount: number;
+      certificationsCount: number;
+      languagesCount: number;
+    };
+    resume: Resume;
+  }> =>
+    api
+      .post(`/api/resumes/${id}/import-linkedin`, input)
+      .then((r) => r.data),
+
+  importLinkedinPdf: (
+    id: string,
+    input: { pdfBase64: string; filename?: string },
+  ): Promise<{
+    message: string;
+    added?: {
+      summary: boolean;
+      skillsCount: number;
+      experienceCount: number;
+      educationCount: number;
+      certificationsCount: number;
+      languagesCount: number;
+    };
+    resume: Resume;
+  }> =>
+    api
+      .post(`/api/resumes/${id}/import-linkedin-pdf`, input)
+      .then((r) => r.data),
+
+  importGithub: (
+    id: string,
+    input: { githubUrlOrUsername?: string; count: 0 | 1 | 2 },
+  ): Promise<{
+    message: string;
+    importedCount: number;
+    repos?: { name: string; commitCount: number; htmlUrl: string }[];
+    resume: Resume;
+  }> =>
+    api
+      .post(`/api/resumes/${id}/import-github`, input)
+      .then((r) => r.data),
+
   downloadPdf: async (id: string, title: string): Promise<void> => {
     const res = await api.get(`/api/resumes/${id}/pdf`, {
       responseType: 'blob',
