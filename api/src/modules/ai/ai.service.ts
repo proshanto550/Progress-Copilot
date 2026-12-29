@@ -28,34 +28,78 @@ Tone:
 ## APP PLATFORM RULES
 Progress Copilot tracks Targets, Tasks, Future Goals, Notes, Courses, GitHub Projects, PDF Reports, Reminders, and Progress Scores.`;
 
-const GEMINI_DEFAULT_MODEL = 'gemini-3.6-flash';
+const GEMINI_DEFAULT_MODEL = 'gemini-3.1-flash-lite';
 const GEMINI_API_BASE = 'https://generativelanguage.googleapis.com/v1beta/models';
 
+const GEMINI_REQUEST_TIMEOUT_MS = 8000;
+const GEMINI_MODELS_TIMEOUT_MS = 5000;
+const MAX_HISTORY_MESSAGES = 20;
+
+// Cooldown durations so slow/dead/rate-limited models & keys are skipped immediately
+const COOLDOWN_404_GLOBAL_MS = 60 * 60 * 1000; // 60 min (deprecated / unavailable model)
+const COOLDOWN_401_KEY_MS = 30 * 60 * 1000;    // 30 min (invalid / unauthorized key)
+const COOLDOWN_429_MS = 5 * 60 * 1000;         // 5 min  (rate limit / quota exceeded)
+const COOLDOWN_503_MS = 2 * 60 * 1000;         // 2 min  (high demand)
+const COOLDOWN_TIMEOUT_MS = 2 * 60 * 1000;     // 2 min  (slow / hanging model)
+
 /**
- * Curated fallback hierarchy of standard Gemini models.
- * If the configured model hits a rate limit (429/403/503), the engine
- * automatically auto-detects and fails over down this list.
+ * Curated fallback hierarchy of Gemini text/chat models.
+ * Fastest reliable free-tier models are listed first, followed by other
+ * flash variants, hydrogen/helium models, and gemma/pro fallbacks.
  */
 const GEMINI_FALLBACK_MODELS = [
+  // Fastest & most reliable free-tier models
+  'gemini-3.1-flash-lite',
+  'gemini-3.5-flash-lite',
+  'gemini-flash-lite-latest',
+  'gemini-3.1-flash-lite-preview',
+  'gemini-3-flash-preview',
+  // Standard flash models
+  'gemini-3.8-flash',
+  'gemini-3.7-flash',
   'gemini-3.6-flash',
   'gemini-3.5-flash',
-  'gemini-2.5-flash',
   'gemini-flash-latest',
-  'gemini-3.7-flash',
-  'gemini-3-flash-preview',
+  // Hydrogen / Helium models (auto-used when healthy & not under 503/timeout)
+  'gemini-4-hydrogen',
+  'gemini-4-helium',
+  'gemini-helium',
+  // Additional free/open & pro fallbacks
+  'gemma-4-26b-a4b-it',
+  'gemma-4-31b-it',
+  'gemini-3.1-pro-preview',
+  'gemini-2.5-flash',
   'gemini-2.5-flash-lite',
   'gemini-2.5-pro',
   'gemini-pro-latest',
-  'gemini-1.5-flash',
-  'gemini-1.5-pro',
-  'gemini-1.0-pro',
 ];
 
-// In-memory state for dynamic model auto-detection and last working model
+const EXCLUDED_MODEL_SUBSTRINGS = [
+  'embedding',
+  'tts',
+  'transcribe',
+  'audio',
+  'imagen',
+  '-image',
+  'lyria',
+  'banana',
+  'computer-use',
+  'robotics',
+  'omni',
+  'antigravity',
+];
+
+// In-memory state for dynamic model auto-detection, round-robin key rotation & cooldowns
 let lastWorkingModel: string | null = null;
+let lastWorkingKeyIndex = -1;
+let nextKeyStartIndex = 0;
 let cachedDetectedModels: string[] = [];
 let lastDetectionTime = 0;
 const CACHE_TTL_MS = 10 * 60 * 1000; // 10 minutes cache
+
+const pairCooldownUntil = new Map<string, number>();     // `${keyIdx}:${model}` -> timestamp
+const globalModelCooldownUntil = new Map<string, number>(); // `model` -> timestamp (404)
+const globalKeyCooldownUntil = new Map<number, number>();   // `keyIdx` -> timestamp (401)
 const TITLE_MAX_LEN = 48;
 
 function autoTitleFromPrompt(prompt: string): string {
@@ -211,6 +255,7 @@ async function callGeminiForModel(
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(payload),
+    signal: AbortSignal.timeout(GEMINI_REQUEST_TIMEOUT_MS),
   });
 
   if (!res.ok) {
@@ -224,7 +269,13 @@ async function callGeminiForModel(
 
   const json = (await res.json()) as any;
   const candidate = json.candidates?.[0];
-  const replyText = candidate?.content?.parts?.[0]?.text;
+  const parts: any[] = Array.isArray(candidate?.content?.parts)
+    ? candidate.content.parts
+    : [];
+  const replyPart =
+    parts.find((p) => !p?.thought && typeof p?.text === 'string' && p.text.trim()) ||
+    parts.find((p) => typeof p?.text === 'string' && p.text.trim());
+  const replyText = replyPart?.text;
 
   if (!replyText || typeof replyText !== 'string') {
     throw new Error('Gemini returned an empty reply payload');
@@ -255,9 +306,58 @@ function getAvailableApiKeys(): string[] {
   return keys;
 }
 
+function isModelExcluded(name: string): boolean {
+  const lower = name.toLowerCase();
+  return EXCLUDED_MODEL_SUBSTRINGS.some((sub) => lower.includes(sub));
+}
+
+function getModelPriorityRank(name: string): number {
+  const curatedIdx = GEMINI_FALLBACK_MODELS.indexOf(name);
+  if (curatedIdx !== -1) return curatedIdx;
+  const lower = name.toLowerCase();
+  if (lower.includes('flash-lite')) return 100;
+  if (lower.includes('flash')) return 200;
+  if (lower.includes('hydrogen') || lower.includes('helium')) return 300;
+  if (lower.includes('gemma')) return 400;
+  if (lower.includes('pro')) return 500;
+  return 600;
+}
+
+function isPairCoolingDown(keyIdx: number, model: string, now: number): boolean {
+  const keyUntil = globalKeyCooldownUntil.get(keyIdx);
+  if (keyUntil && keyUntil > now) return true;
+  const modelUntil = globalModelCooldownUntil.get(model);
+  if (modelUntil && modelUntil > now) return true;
+  const pairUntil = pairCooldownUntil.get(`${keyIdx}:${model}`);
+  if (pairUntil && pairUntil > now) return true;
+  return false;
+}
+
+function markFailureCooldown(keyIdx: number, model: string, status?: number, errMessage = ''): void {
+  const now = Date.now();
+  if (status === 404 || errMessage.includes('no longer available')) {
+    globalModelCooldownUntil.set(model, now + COOLDOWN_404_GLOBAL_MS);
+    return;
+  }
+  if (status === 401) {
+    globalKeyCooldownUntil.set(keyIdx, now + COOLDOWN_401_KEY_MS);
+    return;
+  }
+  if (status === 429 || status === 403 || errMessage.includes('RESOURCE_EXHAUSTED') || errMessage.includes('QUOTA_EXHAUSTED')) {
+    pairCooldownUntil.set(`${keyIdx}:${model}`, now + COOLDOWN_429_MS);
+    return;
+  }
+  if (status === 503) {
+    pairCooldownUntil.set(`${keyIdx}:${model}`, now + COOLDOWN_503_MS);
+    return;
+  }
+  // Timeout / abort / transient network errors
+  pairCooldownUntil.set(`${keyIdx}:${model}`, now + COOLDOWN_TIMEOUT_MS);
+}
+
 /**
- * Auto-detect available models directly from Google Gemini API (/v1beta/models).
- * Only returns models that support content generation ('generateContent').
+ * Auto-detect available text/chat models directly from Google Gemini API (/v1beta/models).
+ * Filters out non-chat models (image, audio, tts, robotics, computer-use, lyria, etc.).
  */
 async function fetchAvailableGeminiModels(apiKey: string): Promise<string[]> {
   const now = Date.now();
@@ -267,7 +367,10 @@ async function fetchAvailableGeminiModels(apiKey: string): Promise<string[]> {
 
   try {
     const url = `${GEMINI_API_BASE}?key=${apiKey}`;
-    const res = await fetch(url, { method: 'GET' });
+    const res = await fetch(url, {
+      method: 'GET',
+      signal: AbortSignal.timeout(GEMINI_MODELS_TIMEOUT_MS),
+    });
     if (!res.ok) {
       return cachedDetectedModels.length > 0 ? cachedDetectedModels : GEMINI_FALLBACK_MODELS;
     }
@@ -281,35 +384,21 @@ async function fetchAvailableGeminiModels(apiKey: string): Promise<string[]> {
           ? m.supportedGenerationMethods
           : [];
 
-        if (
-          name &&
-          methods.includes('generateContent') &&
-          !name.includes('embedding') &&
-          !name.includes('tts') &&
-          !name.includes('transcribe') &&
-          !name.includes('audio') &&
-          !name.includes('imagen')
-        ) {
+        if (name && methods.includes('generateContent') && !isModelExcluded(name)) {
           validModels.push(name);
         }
       }
 
       if (validModels.length > 0) {
-        // Sort: flash models first, then pro, then others
-        validModels.sort((a, b) => {
-          const aRank = a.includes('flash') ? 0 : a.includes('pro') ? 1 : 2;
-          const bRank = b.includes('flash') ? 0 : b.includes('pro') ? 1 : 2;
-          return aRank - bRank;
-        });
-
+        validModels.sort((a, b) => getModelPriorityRank(a) - getModelPriorityRank(b));
         cachedDetectedModels = validModels;
         lastDetectionTime = now;
-        console.log(`[Edith AI Auto-Detect] Auto-detected ${validModels.length} available Gemini models.`);
+        console.log(`[Edith AI] Auto-detected ${validModels.length} chat-capable Gemini models.`);
         return validModels;
       }
     }
   } catch (err: any) {
-    console.warn('[Edith AI Auto-Detect] Unable to auto-detect models via API:', err?.message || err);
+    console.warn('[Edith AI] Unable to auto-detect models via API:', err?.message || err);
   }
 
   return cachedDetectedModels.length > 0 ? cachedDetectedModels : GEMINI_FALLBACK_MODELS;
@@ -317,24 +406,29 @@ async function fetchAvailableGeminiModels(apiKey: string): Promise<string[]> {
 
 /**
  * Get ordered candidate models to try:
- * 1. Env configured model (GEMINI_MODEL)
- * 2. Last working model (if known)
- * 3. Dynamic auto-detected models from API
- * 4. In-code curated fallback list
+ * 1. Last known working model (if not in cooldown)
+ * 2. Curated fastest free-tier models (including GEMINI_MODEL env override)
+ * 3. Remaining auto-detected chat-capable models (hydrogen, helium, gemma, pro, etc.)
  */
 async function getCandidateModels(apiKey?: string): Promise<string[]> {
-  const primaryModel = process.env.GEMINI_MODEL || GEMINI_DEFAULT_MODEL;
+  const configuredModel = process.env.GEMINI_MODEL?.trim();
   const detected = apiKey ? await fetchAvailableGeminiModels(apiKey) : [];
 
   const candidateList = [
-    primaryModel,
     ...(lastWorkingModel ? [lastWorkingModel] : []),
-    ...detected,
     ...GEMINI_FALLBACK_MODELS,
+    ...(configuredModel ? [configuredModel] : []),
+    ...detected,
   ];
 
-  // Remove duplicates while preserving order
-  return Array.from(new Set(candidateList)).filter(Boolean);
+  const unique = Array.from(new Set(candidateList)).filter(
+    (m) => m && !isModelExcluded(m),
+  );
+  const now = Date.now();
+  return unique.filter((m) => {
+    const until = globalModelCooldownUntil.get(m);
+    return !until || until <= now;
+  });
 }
 
 async function callGemini(messages: ChatMessage[]): Promise<string> {
@@ -344,61 +438,77 @@ async function callGemini(messages: ChatMessage[]): Promise<string> {
     return `[Edith AI Offline Mode]: I received your message: "${lastUser.slice(0, 60)}". Configure GEMINI_API_KEY to activate full AI assistance.`;
   }
 
+  const now = Date.now();
+  // Rotate starting key across requests so all 3 API keys share load evenly
+  const startIdx = nextKeyStartIndex % apiKeys.length;
+  nextKeyStartIndex = (startIdx + 1) % apiKeys.length;
+
+  const keyIndices = apiKeys.map((_, offset) => (startIdx + offset) % apiKeys.length);
+  const activeKeyForDiscovery = apiKeys[keyIndices.find((idx) => {
+    const until = globalKeyCooldownUntil.get(idx);
+    return !until || until <= now;
+  }) ?? keyIndices[0]];
+
+  const modelsToTry = await getCandidateModels(activeKeyForDiscovery);
+
   let lastError: any = null;
+  let attempts = 0;
 
-  // Try each API key in rotation
-  for (const apiKey of apiKeys) {
-    const modelsToTry = await getCandidateModels(apiKey);
+  // Model-outer, key-inner: try the fastest healthy model across all 3 keys
+  // before falling back to slower models.
+  for (const model of modelsToTry) {
+    for (const keyIdx of keyIndices) {
+      if (isPairCoolingDown(keyIdx, model, Date.now())) {
+        continue;
+      }
 
-    for (const model of modelsToTry) {
+      const apiKey = apiKeys[keyIdx];
+      const attemptStart = Date.now();
+      attempts += 1;
+
       try {
         const reply = await callGeminiForModel(model, apiKey, messages);
-        // Track the successfully responding model for future calls
-        if (lastWorkingModel !== model) {
-          console.log(`[Edith AI Auto-Detect] Model selected: "${model}" (Active & Operational)`);
+        const elapsed = Date.now() - attemptStart;
+        if (lastWorkingModel !== model || lastWorkingKeyIndex !== keyIdx) {
+          console.log(`[Edith AI] Active: "${model}" via key #${keyIdx + 1}/${apiKeys.length} (${elapsed}ms)`);
           lastWorkingModel = model;
+          lastWorkingKeyIndex = keyIdx;
         }
         return reply;
       } catch (err: any) {
         lastError = err;
+        const elapsed = Date.now() - attemptStart;
         const errMessage = err?.message || String(err);
         const status = err?.status;
 
+        markFailureCooldown(keyIdx, model, status, errMessage);
         console.warn(
-          `[Edith AI Auto-Detect] Model "${model}" attempt failed (HTTP ${status || 'Err'}): ${errMessage.slice(0, 120)}. Trying next model fallback...`,
+          `[Edith AI] "${model}" key #${keyIdx + 1} failed (${status || 'ERR'}, ${elapsed}ms): ${errMessage.slice(0, 120)}`,
         );
 
-        // If 503 (model temporarily busy), wait 400ms and try one quick retry on same model
-        if (status === 503) {
-          await new Promise((r) => setTimeout(r, 400));
-          try {
-            const reply = await callGeminiForModel(model, apiKey, messages);
-            lastWorkingModel = model;
-            return reply;
-          } catch (retryErr: any) {
-            lastError = retryErr;
-          }
-        }
-
-        // Continue to try next candidate model on rate limits (429), quota limits (403), busy (503), missing model (404/400)
-        if (
-          status === 429 ||
-          status === 403 ||
-          status === 404 ||
-          status === 400 ||
-          status === 503 ||
-          errMessage.includes('RESOURCE_EXHAUSTED') ||
-          errMessage.includes('QUOTA_EXHAUSTED') ||
-          errMessage.includes('rate limit')
-        ) {
-          continue;
-        }
-
-        // If key unauthorized (401), break model loop to try next API key
-        if (status === 401) {
-          console.warn(`[Edith AI Auto-Detect] API Key unauthorized (401). Switching to next API key...`);
+        // If model itself is deprecated/404, skip trying it on the other keys
+        if (status === 404 || errMessage.includes('no longer available')) {
           break;
         }
+
+        // Otherwise immediately try next API key or next model
+        continue;
+      }
+    }
+  }
+
+  // Emergency fallback: if everything was in cooldown, clear pair cooldowns and retry once
+  if (attempts === 0) {
+    pairCooldownUntil.clear();
+    const fallbackModel = GEMINI_DEFAULT_MODEL;
+    for (const keyIdx of keyIndices) {
+      try {
+        const reply = await callGeminiForModel(fallbackModel, apiKeys[keyIdx], messages);
+        lastWorkingModel = fallbackModel;
+        lastWorkingKeyIndex = keyIdx;
+        return reply;
+      } catch (err: any) {
+        lastError = err;
       }
     }
   }
@@ -499,8 +609,6 @@ export async function sendMessage(
     }
   }
 
-  const existingCount = await prisma.message.count({ where: { chatId } });
-
   // Save user message
   const userMsg = await prisma.message.create({
     data: {
@@ -510,12 +618,14 @@ export async function sendMessage(
     },
   });
 
-  // Load conversation history & system prompt with 360° live app data
-  const history = await prisma.message.findMany({
+  // Load recent conversation history (capped for fast responses) & live app data
+  const recentHistory = await prisma.message.findMany({
     where: { chatId },
-    orderBy: [{ createdAt: 'asc' }],
+    orderBy: [{ createdAt: 'desc' }],
+    take: MAX_HISTORY_MESSAGES,
     select: { sender: true, content: true },
   });
+  const history = recentHistory.reverse();
 
   const systemPrompt = await buildSystemPrompt(userId);
 

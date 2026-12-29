@@ -69,3 +69,5 @@ coverage/
 # TypeScript build cache
 # ─────────────────────────────────────────────────────────────────────────────
 *.tsbuildinfo
+.vercel
+.env*
