@@ -10,6 +10,7 @@ import type {
   ChatSummary,
   SendMessageArgs,
   SendMessageResponse,
+  TaskRecommendationsResponse,
 } from '../../lib/types';
 
 /**
@@ -183,4 +184,10 @@ export function useDeleteChat() {
 /** Convert a mutation error to a user-readable string. */
 export function mutationError(err: unknown, fallback = 'Something went wrong') {
   return getErrorMessage(err, fallback);
+}
+
+export function useTaskRecommendations() {
+  return useMutation<TaskRecommendationsResponse, Error, void>({
+    mutationFn: () => aiApi.generateTaskRecommendations(),
+  });
 }

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import {
   Bell,
   BookOpen,
@@ -7,12 +7,14 @@ import {
   Clock,
   ExternalLink,
   Flame,
+  Sparkles,
   Star,
   Zap,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useDashboard } from '../modules/dashboard/useDashboard';
 import { useTasks } from '../modules/tasks/useTasks';
+import { useTaskRecommendations } from '../modules/ai/useAi';
 import { DashboardCard } from '../components/dashboard/DashboardCard';
 import { ContributionGrid } from '../components/dashboard/ContributionGrid';
 import { ProgressScore, ProductivityScore } from '../components/dashboard/ProductivityScore';
@@ -41,8 +43,10 @@ function GithubIcon({ size = 20, className = '' }: { size?: number; className?: 
 
 export function DashboardHomePage() {
   const { user, refresh } = useAuth();
+  const navigate = useNavigate();
   const { data, loading, error, reload } = useDashboard();
   const { toggle } = useTasks();
+  const recMut = useTaskRecommendations();
 
   const [pendingToggles, setPendingToggles] = useState<Set<string>>(new Set());
   const [strikeOverrides, setStrikeOverrides] = useState<Record<string, boolean>>({});
@@ -294,6 +298,140 @@ export function DashboardHomePage() {
         )}
         {toggleError && (
           <p className="text-xs text-rose-500 mt-2">{toggleError}</p>
+        )}
+      </DashboardCard>
+
+      {/* ─── Recommended Next Tasks (Edith AI) ─────────────────────────── */}
+      <DashboardCard
+        title="Recommended Next Tasks"
+        subtitle="Edith analyzes deadlines, target priority, and task dependencies to suggest what to tackle next."
+        action={
+          <button
+            type="button"
+            onClick={() => recMut.mutate()}
+            disabled={recMut.isPending}
+            className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-purple-600 to-fuchsia-600 px-3.5 py-1.5 text-xs font-bold text-white shadow hover:from-purple-500 hover:to-fuchsia-500 transition disabled:opacity-60"
+          >
+            {recMut.isPending ? (
+              <>
+                <span className="h-3 w-3 animate-spin rounded-full border-2 border-white/40 border-t-white" />
+                Analyzing...
+              </>
+            ) : (
+              <>
+                <Sparkles size={13} />
+                Get AI Recommendations
+              </>
+            )}
+          </button>
+        }
+      >
+        {recMut.isError ? (
+          <div className="rounded-xl border border-rose-500/30 bg-rose-500/10 p-3 text-xs font-medium text-rose-700 dark:text-rose-200">
+            {getErrorMessage(recMut.error, 'Could not generate recommendations.')}
+          </div>
+        ) : !recMut.data ? (
+          <p className="text-sm text-slate-600 dark:text-violet-300/80 py-3">
+            Click <span className="font-bold text-purple-600 dark:text-fuchsia-300">Get AI Recommendations</span> to let Edith prioritize your available tasks.
+          </p>
+        ) : recMut.data.source === 'EMPTY' ? (
+          <p className="text-sm text-slate-500 dark:text-violet-300/70 italic py-3">
+            You have no pending tasks right now! Create a task or target to get personalized recommendations.
+          </p>
+        ) : recMut.data.source === 'ALL_BLOCKED' ? (
+          <p className="text-sm text-amber-700 dark:text-amber-300 py-3">
+            All {recMut.data.workload.blockedCount} pending tasks are currently blocked by incomplete prerequisites. Complete prerequisite tasks first to unlock them.
+          </p>
+        ) : (
+          <div className="space-y-3">
+            <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold text-slate-600 dark:text-gray-300">
+              <span className="rounded-full bg-purple-500/10 border border-purple-500/20 px-2.5 py-0.5">
+                {recMut.data.workload.availableCount} available
+              </span>
+              {recMut.data.workload.blockedCount > 0 && (
+                <span className="rounded-full bg-amber-500/10 border border-amber-500/25 px-2.5 py-0.5 text-amber-700 dark:text-amber-300">
+                  {recMut.data.workload.blockedCount} blocked (excluded)
+                </span>
+              )}
+              <span className="ml-auto text-[10px] uppercase tracking-wider text-slate-400">
+                {recMut.data.source === 'EDITH_AI' ? 'Powered by Edith AI' : 'Smart Fallback'}
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              {recMut.data.recommendations.map((rec) => (
+                <div
+                  key={rec.taskId}
+                  className="rounded-xl border border-purple-200/80 dark:border-white/10 bg-slate-50/80 dark:bg-white/[0.03] p-3.5 flex flex-col justify-between gap-2.5 hover:border-purple-400/60 transition"
+                >
+                  <div className="space-y-1.5">
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="flex items-center gap-2 min-w-0">
+                        <span className="h-6 w-6 rounded-lg bg-gradient-to-br from-purple-600 to-fuchsia-600 text-white text-xs font-extrabold flex items-center justify-center shrink-0">
+                          #{rec.recommendedRank}
+                        </span>
+                        <h4 className="text-sm font-bold text-slate-900 dark:text-white truncate">
+                          {rec.title}
+                        </h4>
+                      </div>
+                      <span
+                        className={[
+                          'shrink-0 rounded-full px-2 py-0.5 text-[10px] font-extrabold uppercase',
+                          rec.priority === 'HIGH'
+                            ? 'bg-rose-500/15 text-rose-700 dark:text-rose-300'
+                            : rec.priority === 'MEDIUM'
+                              ? 'bg-amber-500/15 text-amber-700 dark:text-amber-300'
+                              : 'bg-sky-500/15 text-sky-700 dark:text-sky-300',
+                        ].join(' ')}
+                      >
+                        {rec.priority}
+                      </span>
+                    </div>
+
+                    <p className="text-xs text-slate-700 dark:text-gray-300 leading-relaxed">
+                      <span className="font-bold text-purple-700 dark:text-fuchsia-300">Reason: </span>
+                      {rec.reason}
+                    </p>
+
+                    <div className="flex flex-wrap items-center gap-1.5 text-[10px] font-bold">
+                      <span className="rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 px-2 py-0.5">
+                        ✓ {rec.dependencyStatus}
+                      </span>
+                      {rec.unlocksCount > 0 && (
+                        <span className="rounded-full bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 px-2 py-0.5">
+                          Unlocks {rec.unlocksCount} task{rec.unlocksCount > 1 ? 's' : ''}
+                        </span>
+                      )}
+                      {rec.target && (
+                        <span className="rounded-full bg-fuchsia-500/15 text-fuchsia-700 dark:text-fuchsia-300 px-2 py-0.5 truncate max-w-[160px]">
+                          🎯 {rec.target.title}
+                        </span>
+                      )}
+                      {rec.deadline && (
+                        <span className="rounded-full bg-slate-200/80 dark:bg-white/10 text-slate-700 dark:text-gray-300 px-2 py-0.5">
+                          Due {new Date(rec.deadline).toLocaleDateString()}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="flex justify-end pt-1 border-t border-purple-100/70 dark:border-white/5">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        rec.target
+                          ? navigate('/dashboard/targets', { state: { focusTargetId: rec.target.id } })
+                          : navigate('/dashboard/tasks')
+                      }
+                      className="text-[11px] font-bold text-purple-600 dark:text-fuchsia-400 hover:underline"
+                    >
+                      Open Task →
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
         )}
       </DashboardCard>
 

@@ -30,6 +30,25 @@ export const sendMessageSchema = z.object({
   content: z.string().trim().min(1, 'Message cannot be empty').max(4000),
 });
 
+export const aiRecommendationItemSchema = z.object({
+  taskId: z.string().trim().min(1),
+  recommendedRank: z.coerce.number().int().min(1).max(20),
+  reason: z.string().trim().min(1).max(500),
+  urgencyLevel: z.enum(['CRITICAL', 'HIGH', 'MEDIUM', 'LOW']),
+  recommendationType: z.enum([
+    'DEADLINE_URGENT',
+    'PREREQUISITE_UNLOCKER',
+    'HIGH_IMPACT',
+    'QUICK_WIN',
+    'BALANCED',
+  ]),
+});
+
+export const aiTaskRecommendationsOutputSchema = z.object({
+  recommendations: z.array(aiRecommendationItemSchema).min(1).max(10),
+});
+
 export type CreateChatInput = z.infer<typeof createChatSchema>;
 export type RenameChatInput = z.infer<typeof renameChatSchema>;
 export type SendMessageInput = z.infer<typeof sendMessageSchema>;
+export type AiRecommendationItem = z.infer<typeof aiRecommendationItemSchema>;

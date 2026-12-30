@@ -5,6 +5,7 @@ import type {
   RenameChatArgs,
   SendMessageArgs,
   SendMessageResponse,
+  TaskRecommendationsResponse,
 } from '../../lib/types';
 
 /**
@@ -41,5 +42,10 @@ export const aiApi = {
   deleteChat: (chatId: string): Promise<{ ok: true; id: string }> =>
     api
       .delete<{ ok: true; id: string }>(`/api/ai/chats/${chatId}`)
+      .then((r) => r.data),
+
+  generateTaskRecommendations: (): Promise<TaskRecommendationsResponse> =>
+    api
+      .post<TaskRecommendationsResponse>('/api/ai/task-recommendations')
       .then((r) => r.data),
 };

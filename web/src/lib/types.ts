@@ -505,3 +505,46 @@ export type AchievementsResponse = {
   summary: AchievementSummary;
   achievements: AchievementItem[];
 };
+
+/* ─────────────────────────────────────────────────────────────────── */
+/* AI Task Priority Recommendation                                     */
+/* ─────────────────────────────────────────────────────────────────── */
+
+export type TaskRecommendationItem = {
+  taskId: string;
+  recommendedRank: number;
+  reason: string;
+  urgencyLevel: 'CRITICAL' | 'HIGH' | 'MEDIUM' | 'LOW';
+  recommendationType:
+    | 'DEADLINE_URGENT'
+    | 'PREREQUISITE_UNLOCKER'
+    | 'HIGH_IMPACT'
+    | 'QUICK_WIN'
+    | 'BALANCED';
+  title: string;
+  description: string | null;
+  priority: Priority;
+  deadline: string | null;
+  target: {
+    id: string;
+    title: string;
+    priority: Priority;
+    deadline: string | null;
+  } | null;
+  dependencyStatus: 'AVAILABLE';
+  completedPrerequisiteCount: number;
+  unlocksCount: number;
+};
+
+export type TaskRecommendationsResponse = {
+  source: 'EDITH_AI' | 'FALLBACK' | 'EMPTY' | 'ALL_BLOCKED';
+  generatedAt: string;
+  workload: {
+    totalPending: number;
+    availableCount: number;
+    blockedCount: number;
+    highPriorityCount: number;
+    dueSoonCount: number;
+  };
+  recommendations: TaskRecommendationItem[];
+};

@@ -1,6 +1,7 @@
 import type { Request, Response } from 'express';
 import { asyncHandler } from '../../lib/asyncHandler';
 import * as service from './ai.service';
+import * as recommendationsService from './ai.recommendations';
 import {
   createChatSchema,
   renameChatSchema,
@@ -65,4 +66,18 @@ export const sendMessage = asyncHandler(async (req, res) => {
   const data = sendMessageSchema.parse(req.body);
   const result = await service.sendMessage(id, data);
   res.status(201).json(result);
+});
+
+/** POST /api/ai/task-recommendations — generate Edith task priority recommendations on demand. */
+export const generateTaskRecommendations = asyncHandler(async (req, res) => {
+  const id = userId(req);
+  const result = await recommendationsService.generateTaskRecommendations(id);
+  res.json(result);
+});
+
+/** GET /api/ai/task-recommendations — retrieve latest cached recommendations (or generate if none). */
+export const getTaskRecommendations = asyncHandler(async (req, res) => {
+  const id = userId(req);
+  const result = await recommendationsService.getCachedTaskRecommendations(id);
+  res.json(result);
 });

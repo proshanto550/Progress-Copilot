@@ -25,5 +25,7 @@ router.patch('/chats/:id', controller.renameChat);
 router.delete('/chats/:id', controller.deleteChat);
 
 router.post('/chat', controller.sendMessage);
+router.post('/task-recommendations', controller.generateTaskRecommendations);
+router.get('/task-recommendations', controller.getTaskRecommendations);
 
 export default router;
