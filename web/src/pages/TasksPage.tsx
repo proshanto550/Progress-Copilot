@@ -2,6 +2,7 @@ import { FormEvent, useMemo, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { useToast } from '../context/ToastContext';
 import { useTasks } from '../modules/tasks/useTasks';
 import { getErrorMessage } from '../lib/api';
 import type { Priority, Task } from '../lib/types';
@@ -25,14 +26,14 @@ import { FocusTimerCard } from '../components/gamification/FocusTimerCard';
 
 export function TasksPage() {
   const { refresh } = useAuth();
-  const { tasks, loading, error, reload, toggle, remove, create } = useTasks();
+  const { addToast } = useToast();
+  const { tasks, loading, error, reload, toggle, remove, create, update } = useTasks();
   const navigate = useNavigate();
 
   const [activeView, setActiveView] = useState<'tasks' | 'timer'>('tasks');
   const [showAdd, setShowAdd] = useState(false);
+  const [editingTask, setEditingTask] = useState<Task | null>(null);
   const [filterPriority, setFilterPriority] = useState<'ALL' | Priority>('ALL');
-  // Page-level banner for create errors so the message survives the
-  // AddTaskForm unmounting on success.
   const [createError, setCreateError] = useState<string | null>(null);
 
   const { todo, done } = useMemo(() => {
@@ -51,11 +52,16 @@ export function TasksPage() {
   const handleToggle = async (task: Task) => {
     try {
       await toggle(task.id, !task.isCompleted);
-      // Sync the navbar with the new points / streak.
       await refresh();
     } catch (err) {
-      // Surface inline; the TasksPage already shows per-row errors when needed.
-      console.error('toggle failed:', err);
+      const msg = getErrorMessage(err, 'Could not update task.');
+      setCreateError(msg);
+      addToast({
+        title: 'Task Blocked',
+        message: msg,
+        type: 'warning',
+        duration: 5000,
+      });
     }
   };
 
@@ -133,6 +139,7 @@ export function TasksPage() {
             className="overflow-hidden"
           >
             <AddTaskForm
+              availableTasks={tasks}
               onCancel={() => {
                 setShowAdd(false);
                 setCreateError(null);
@@ -203,6 +210,7 @@ export function TasksPage() {
                 key={t.id}
                 task={t}
                 onToggle={() => handleToggle(t)}
+                onEdit={() => setEditingTask(t)}
                 onDelete={() => handleDelete(t)}
                 onOpenTarget={handleOpenTarget}
               />
@@ -220,6 +228,7 @@ export function TasksPage() {
                 key={t.id}
                 task={t}
                 onToggle={() => handleToggle(t)}
+                onEdit={() => setEditingTask(t)}
                 onDelete={() => handleDelete(t)}
                 onOpenTarget={handleOpenTarget}
               />
@@ -227,6 +236,26 @@ export function TasksPage() {
           </TaskColumn>
         </div>
       )}
+
+      <AnimatePresence>
+        {editingTask && (
+          <EditTaskModal
+            task={editingTask}
+            availableTasks={tasks}
+            onClose={() => setEditingTask(null)}
+            onSave={async (patch) => {
+              await update(editingTask.id, patch);
+              setEditingTask(null);
+              await refresh();
+              addToast({
+                title: 'Task Updated',
+                message: `"${patch.title ?? editingTask.title}" saved.`,
+                type: 'success',
+              });
+            }}
+          />
+        )}
+      </AnimatePresence>
     </div>
   );
 }
@@ -298,15 +327,20 @@ function TaskColumn({
 function TaskCard({
   task,
   onToggle,
+  onEdit,
   onDelete,
   onOpenTarget,
 }: {
   task: Task;
   onToggle: () => void;
+  onEdit: () => void;
   onDelete: () => void;
   onOpenTarget: (targetId: string) => void;
 }) {
   const isDone = task.isCompleted;
+  const isBlocked = !isDone && Boolean(task.isBlocked);
+  const prereqs = task.prerequisiteTasks ?? [];
+  const firstBlocker = task.blockedBy?.[0];
   const overdue = !isDone && isOverdue(task.deadline);
   const hasParentTarget = !!task.targetId && !!task.target;
   // If this is a sub-task without an own deadline, fall back to the parent's
@@ -319,24 +353,33 @@ function TaskCard({
         'group rounded-xl p-3 transition-all ring-1 border ' +
         (isDone
           ? 'bg-emerald-500/10 dark:bg-emerald-500/5 ring-emerald-500/30 border-emerald-500/20'
-          : overdue
-          ? 'bg-rose-500/10 dark:bg-rose-500/5 ring-rose-500/30 border-rose-500/20'
-          : 'bg-white/80 dark:bg-white/[0.04] ring-slate-200/80 dark:ring-white/10 border-slate-200/90 dark:border-white/10 hover:border-purple-400/50 shadow-sm')
+          : isBlocked
+            ? 'bg-amber-500/10 dark:bg-amber-500/5 ring-amber-500/30 border-amber-500/25'
+            : overdue
+              ? 'bg-rose-500/10 dark:bg-rose-500/5 ring-rose-500/30 border-rose-500/20'
+              : 'bg-white/80 dark:bg-white/[0.04] ring-slate-200/80 dark:ring-white/10 border-slate-200/90 dark:border-white/10 hover:border-purple-400/50 shadow-sm')
       }
     >
       <div className="flex items-start gap-3">
         <button
           type="button"
           onClick={onToggle}
-          aria-label={isDone ? 'Mark incomplete' : 'Mark complete'}
+          title={
+            isBlocked && firstBlocker
+              ? `Locked: Complete "${firstBlocker.title}" before starting this task.`
+              : undefined
+          }
+          aria-label={isDone ? 'Mark incomplete' : isBlocked ? 'Blocked by prerequisite' : 'Mark complete'}
           className={
             'mt-0.5 h-6 w-6 shrink-0 rounded-md border-2 flex items-center justify-center transition-all ' +
             (isDone
               ? 'bg-emerald-500 border-emerald-400 text-white shadow-sm'
-              : 'border-slate-400 dark:border-white/30 bg-white/50 dark:bg-transparent hover:border-purple-500 hover:bg-purple-500/10')
+              : isBlocked
+                ? 'border-amber-500/60 bg-amber-500/15 text-amber-700 dark:text-amber-300 cursor-not-allowed'
+                : 'border-slate-400 dark:border-white/30 bg-white/50 dark:bg-transparent hover:border-purple-500 hover:bg-purple-500/10')
           }
         >
-          {isDone && <CheckIcon />}
+          {isDone ? <CheckIcon /> : isBlocked ? <span className="text-[11px]">🔒</span> : null}
         </button>
 
         <div className="flex-1 min-w-0">
@@ -363,6 +406,15 @@ function TaskCard({
               )}
               <button
                 type="button"
+                onClick={onEdit}
+                aria-label="Edit task"
+                title="Edit task & dependencies"
+                className="opacity-0 group-hover:opacity-100 h-7 w-7 inline-flex items-center justify-center rounded text-slate-400 hover:text-purple-500 hover:bg-purple-500/10 transition-all text-xs font-bold"
+              >
+                ✎
+              </button>
+              <button
+                type="button"
                 onClick={onDelete}
                 aria-label="Delete task"
                 className="opacity-0 group-hover:opacity-100 h-7 w-7 inline-flex items-center justify-center rounded text-slate-400 hover:text-rose-500 hover:bg-rose-500/10 transition-all"
@@ -383,8 +435,56 @@ function TaskCard({
             </p>
           )}
 
+          {/* Blocked explanation + prerequisite chips */}
+          {isBlocked && firstBlocker && (
+            <p className="mt-1.5 text-[11px] font-semibold text-amber-700 dark:text-amber-300 flex items-center gap-1">
+              <span>🔒</span>
+              <span>
+                Complete &ldquo;{firstBlocker.title}&rdquo;
+                {task.blockedBy && task.blockedBy.length > 1
+                  ? ` (+${task.blockedBy.length - 1} more)`
+                  : ''}{' '}
+                before starting this task.
+              </span>
+            </p>
+          )}
+
+          {prereqs.length > 0 && (
+            <div className="mt-1.5 flex flex-wrap items-center gap-1">
+              <span className="text-[10px] font-bold uppercase text-slate-500 dark:text-gray-400">
+                Depends on:
+              </span>
+              {prereqs.map((pr) => (
+                <span
+                  key={pr.id}
+                  className={
+                    'inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[10px] font-semibold border ' +
+                    (pr.isCompleted
+                      ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/25 line-through'
+                      : 'bg-amber-500/10 text-amber-800 dark:text-amber-200 border-amber-500/30')
+                  }
+                >
+                  <span>{pr.isCompleted ? '✓' : '🔒'}</span>
+                  <span className="max-w-[140px] truncate">{pr.title}</span>
+                </span>
+              ))}
+            </div>
+          )}
+
           <div className="mt-2 flex flex-wrap items-center gap-1.5 text-[10px] font-bold uppercase tracking-wide">
             <PriorityPill priority={task.priority} />
+            <span
+              className={
+                'inline-flex items-center h-5 px-2 rounded-full ring-1 font-extrabold ' +
+                (isDone
+                  ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 ring-emerald-400/30'
+                  : isBlocked
+                    ? 'bg-amber-500/15 text-amber-800 dark:text-amber-300 ring-amber-400/40'
+                    : 'bg-sky-500/15 text-sky-700 dark:text-sky-300 ring-sky-400/30')
+              }
+            >
+              {isDone ? 'Completed' : isBlocked ? 'Blocked' : 'Available'}
+            </span>
             {effectiveDeadline && (
               <span
                 className={
@@ -415,24 +515,90 @@ function TaskCard({
   );
 }
 
-/* ─────────────────────────── Add Task ─────────────────────────── */
+/* ─────────────────────────── Add Task & Edit Task ─────────────────────────── */
+
+function DependencySelector({
+  candidates,
+  selectedIds,
+  onChange,
+}: {
+  candidates: Task[];
+  selectedIds: string[];
+  onChange: (next: string[]) => void;
+}) {
+  if (candidates.length === 0) {
+    return (
+      <p className="text-xs text-slate-500 dark:text-gray-400 italic">
+        No other tasks available to depend on yet.
+      </p>
+    );
+  }
+
+  function toggleId(id: string) {
+    if (selectedIds.includes(id)) {
+      onChange(selectedIds.filter((x) => x !== id));
+    } else {
+      onChange([...selectedIds, id]);
+    }
+  }
+
+  return (
+    <div className="max-h-36 overflow-y-auto rounded-xl border border-slate-300 dark:border-white/15 bg-slate-100/70 dark:bg-white/5 p-2 space-y-1">
+      {candidates.map((c) => {
+        const checked = selectedIds.includes(c.id);
+        return (
+          <label
+            key={c.id}
+            className="flex items-center gap-2 rounded-lg px-2 py-1 text-xs cursor-pointer hover:bg-purple-500/10"
+          >
+            <input
+              type="checkbox"
+              checked={checked}
+              onChange={() => toggleId(c.id)}
+              className="rounded border-purple-300 text-purple-600"
+            />
+            <span
+              className={
+                'flex-1 truncate font-medium ' +
+                (c.isCompleted
+                  ? 'line-through text-slate-400 dark:text-gray-500'
+                  : 'text-slate-800 dark:text-gray-200')
+              }
+            >
+              {c.title}
+            </span>
+            {c.target && (
+              <span className="text-[10px] px-1.5 py-0.5 rounded bg-fuchsia-500/15 text-fuchsia-700 dark:text-fuchsia-300 font-bold shrink-0">
+                {c.target.title}
+              </span>
+            )}
+          </label>
+        );
+      })}
+    </div>
+  );
+}
 
 function AddTaskForm({
+  availableTasks,
   onCancel,
   onCreate,
 }: {
+  availableTasks: Task[];
   onCancel: () => void;
   onCreate: (data: {
     title: string;
     description?: string;
     deadline?: Date | null;
     priority?: Priority;
+    prerequisiteTaskIds?: string[];
   }) => Promise<void>;
 }) {
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [deadline, setDeadline] = useState('');
   const [priority, setPriority] = useState<Priority>('MEDIUM');
+  const [prerequisiteTaskIds, setPrerequisiteTaskIds] = useState<string[]>([]);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -447,6 +613,7 @@ function AddTaskForm({
         description: description.trim() || undefined,
         deadline: deadline ? new Date(deadline) : null,
         priority,
+        prerequisiteTaskIds,
       });
     } catch (err) {
       setError(getErrorMessage(err, 'Failed to create task'));
@@ -458,9 +625,9 @@ function AddTaskForm({
   return (
     <form
       onSubmit={submit}
-      className="rounded-2xl border border-white/10 p-5 bg-gradient-to-br from-white/[0.06] to-white/[0.02] backdrop-blur-xl shadow-xl shadow-black/30 space-y-3"
+      className="rounded-2xl border border-purple-200/80 dark:border-white/10 p-5 bg-white/95 dark:bg-[#140b2a]/90 backdrop-blur-xl shadow-xl space-y-3"
     >
-      <h3 className="text-lg font-bold text-white">New Task</h3>
+      <h3 className="text-lg font-bold text-slate-900 dark:text-white">New Task</h3>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <Field label="Title" required>
           <input
@@ -503,17 +670,25 @@ function AddTaskForm({
         </Field>
       </div>
 
-      <p className="text-[11px] text-gray-400">
-        Standalone tasks earn <span className="text-purple-300 font-bold">2 points</span> regardless of priority.
+      <Field label="Depends On (Optional)">
+        <DependencySelector
+          candidates={availableTasks}
+          selectedIds={prerequisiteTaskIds}
+          onChange={setPrerequisiteTaskIds}
+        />
+      </Field>
+
+      <p className="text-[11px] text-slate-500 dark:text-gray-400">
+        Standalone tasks earn <span className="text-purple-600 dark:text-purple-300 font-bold">2 points</span> regardless of priority.
       </p>
 
-      {error && <p className="text-sm text-rose-400">{error}</p>}
+      {error && <p className="text-sm text-rose-500">{error}</p>}
 
       <div className="flex justify-end gap-2">
         <button
           type="button"
           onClick={onCancel}
-          className="h-10 px-4 rounded-lg text-gray-300 hover:text-white border border-white/10"
+          className="h-10 px-4 rounded-lg text-slate-700 dark:text-gray-300 border border-slate-300 dark:border-white/10"
         >
           Cancel
         </button>
@@ -526,6 +701,141 @@ function AddTaskForm({
         </button>
       </div>
     </form>
+  );
+}
+
+function EditTaskModal({
+  task,
+  availableTasks,
+  onClose,
+  onSave,
+}: {
+  task: Task;
+  availableTasks: Task[];
+  onClose: () => void;
+  onSave: (patch: {
+    title: string;
+    description: string | null;
+    priority: Priority;
+    deadline: Date | null;
+    prerequisiteTaskIds: string[];
+  }) => Promise<void>;
+}) {
+  const [title, setTitle] = useState(task.title);
+  const [description, setDescription] = useState(task.description ?? '');
+  const [priority, setPriority] = useState<Priority>(task.priority);
+  const [deadline, setDeadline] = useState(task.deadline ? task.deadline.slice(0, 10) : '');
+  const [prerequisiteTaskIds, setPrerequisiteTaskIds] = useState<string[]>(
+    task.prerequisiteTaskIds ?? [],
+  );
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const candidates = availableTasks.filter((t) => t.id !== task.id);
+
+  async function handleSubmit(e: FormEvent) {
+    e.preventDefault();
+    if (!title.trim()) return;
+    setSaving(true);
+    setError(null);
+    try {
+      await onSave({
+        title: title.trim(),
+        description: description.trim() || null,
+        priority,
+        deadline: deadline ? new Date(deadline) : null,
+        prerequisiteTaskIds,
+      });
+    } catch (err) {
+      setError(getErrorMessage(err, 'Failed to update task'));
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  return (
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4"
+      onClick={onClose}
+    >
+      <motion.div
+        initial={{ opacity: 0, scale: 0.96 }}
+        animate={{ opacity: 1, scale: 1 }}
+        exit={{ opacity: 0, scale: 0.96 }}
+        onClick={(e) => e.stopPropagation()}
+        className="w-full max-w-lg rounded-2xl border border-purple-300/60 dark:border-purple-500/30 bg-white dark:bg-[#140b2a] p-6 shadow-2xl"
+      >
+        <h3 className="text-lg font-extrabold text-slate-900 dark:text-white">
+          Edit Task
+        </h3>
+        <form onSubmit={handleSubmit} className="mt-4 space-y-3">
+          <Field label="Title" required>
+            <input
+              type="text"
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              className={inputCls}
+            />
+          </Field>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <Field label="Priority">
+              <select
+                value={priority}
+                onChange={(e) => setPriority(e.target.value as Priority)}
+                className={inputCls}
+              >
+                <option value="HIGH">HIGH</option>
+                <option value="MEDIUM">MEDIUM</option>
+                <option value="LOW">LOW</option>
+              </select>
+            </Field>
+            <Field label="Deadline">
+              <input
+                type="date"
+                value={deadline}
+                onChange={(e) => setDeadline(e.target.value)}
+                className={inputCls}
+              />
+            </Field>
+          </div>
+          <Field label="Description">
+            <input
+              type="text"
+              value={description}
+              onChange={(e) => setDescription(e.target.value)}
+              className={inputCls}
+            />
+          </Field>
+          <Field label="Depends On (Optional)">
+            <DependencySelector
+              candidates={candidates}
+              selectedIds={prerequisiteTaskIds}
+              onChange={setPrerequisiteTaskIds}
+            />
+          </Field>
+          {error && <p className="text-xs font-semibold text-rose-500">{error}</p>}
+          <div className="flex justify-end gap-2 pt-2">
+            <button
+              type="button"
+              onClick={onClose}
+              className="h-9 px-4 rounded-lg border border-slate-300 dark:border-white/15 text-xs font-bold text-slate-700 dark:text-gray-300"
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              disabled={saving || !title.trim()}
+              className="h-9 px-4 rounded-lg bg-gradient-to-r from-purple-600 to-fuchsia-500 text-xs font-bold text-white disabled:opacity-50"
+            >
+              {saving ? 'Saving...' : 'Save Changes'}
+            </button>
+          </div>
+        </form>
+      </motion.div>
+    </motion.div>
   );
 }
 

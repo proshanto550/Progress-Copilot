@@ -18,6 +18,8 @@ router.patch('/:id', controller.update);
 // Dedicated toggle endpoint so the points/streak pipeline has a single
 // home. Title/description/deadline edits flow through PATCH /:id.
 router.patch('/:id/toggle', controller.toggle);
+router.post('/:id/dependencies', controller.addDependency);
+router.delete('/:id/dependencies/:prereqId', controller.removeDependency);
 router.delete('/:id', controller.remove);
 
 export default router;

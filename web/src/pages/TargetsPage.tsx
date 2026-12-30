@@ -2,6 +2,7 @@ import { FormEvent, useCallback, useEffect, useMemo, useRef, useState } from 're
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { useToast } from '../context/ToastContext';
 import { useFutureGoal } from '../modules/futureGoal/useFutureGoal';
 import { useTargets } from '../modules/targets/useTargets';
 import { tasksApi } from '../modules/tasks/tasksApi';
@@ -224,6 +225,7 @@ function TargetFocusSection({
   onDelete: () => Promise<void> | void;
   onProgressChanged: (targetId: string, nextStatus: 'INCOMPLETE' | 'COMPLETED') => Promise<void>;
 }) {
+  const { addToast } = useToast();
   const [subTasks, setSubTasks] = useState<Task[]>([]);
   const [loadingTasks, setLoadingTasks] = useState(false);
   const [newTitle, setNewTitle] = useState('');
@@ -287,8 +289,12 @@ function TargetFocusSection({
     try {
       await tasksApi.toggle(task.id, !task.isCompleted);
       await fetchSubTasks();
-    } catch {
-      /* noop */
+    } catch (err) {
+      addToast({
+        title: 'Task Blocked',
+        message: getErrorMessage(err, 'Complete prerequisite tasks first.'),
+        type: 'warning',
+      });
     }
   };
 
@@ -840,21 +846,30 @@ function SubTaskRow({
         'group/row flex items-center gap-2 rounded-xl px-3 py-2 border transition-all ' +
         (task.isCompleted
           ? 'bg-emerald-500/10 dark:bg-emerald-500/5 ring-1 ring-emerald-500/30 border-emerald-500/20'
-          : 'bg-white/90 dark:bg-white/5 ring-1 ring-slate-200/80 dark:ring-white/10 border-slate-200/90 dark:border-white/10 hover:border-purple-400/40 shadow-xs')
+          : task.isBlocked
+            ? 'bg-amber-500/5 ring-1 ring-amber-500/25 border-amber-500/20'
+            : 'bg-white/90 dark:bg-white/5 ring-1 ring-slate-200/80 dark:ring-white/10 border-slate-200/90 dark:border-white/10 hover:border-purple-400/40 shadow-xs')
       }
     >
       <button
         type="button"
         onClick={onToggle}
+        title={
+          task.isBlocked && task.blockedBy?.[0]
+            ? `Locked: Complete "${task.blockedBy[0].title}" first`
+            : undefined
+        }
         aria-label={task.isCompleted ? 'Mark incomplete' : 'Mark complete'}
         className={
           'h-5 w-5 shrink-0 rounded-lg border-2 flex items-center justify-center transition-all ' +
           (task.isCompleted
             ? 'bg-emerald-500 border-emerald-400 text-white'
-            : 'border-slate-400 dark:border-white/30 bg-white/50 dark:bg-transparent hover:border-purple-500 hover:bg-purple-500/10')
+            : task.isBlocked
+              ? 'border-amber-500/60 bg-amber-500/10 text-amber-600 dark:text-amber-300'
+              : 'border-slate-400 dark:border-white/30 bg-white/50 dark:bg-transparent hover:border-purple-500 hover:bg-purple-500/10')
         }
       >
-        {task.isCompleted && <CheckIcon />}
+        {task.isCompleted ? <CheckIcon /> : task.isBlocked ? <span className="text-[10px]">🔒</span> : null}
       </button>
       <span
         className={
@@ -867,6 +882,11 @@ function SubTaskRow({
       >
         {task.title}
       </span>
+      {task.isBlocked && task.blockedBy?.[0] && (
+        <span className="hidden sm:inline-flex items-center gap-1 rounded-full bg-amber-500/15 px-2 py-0.5 text-[10px] font-bold text-amber-700 dark:text-amber-300">
+          🔒 Needs {task.blockedBy[0].title}
+        </span>
+      )}
       <button
         type="button"
         onClick={onDelete}

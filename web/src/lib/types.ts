@@ -40,6 +40,14 @@ export type Target = {
   tasks?: Task[];
 };
 
+export type TaskDependencyRef = {
+  id: string;
+  title: string;
+  isCompleted: boolean;
+  priority: Priority;
+  targetId: string | null;
+};
+
 export type Task = {
   id: string;
   userId: string;
@@ -60,6 +68,12 @@ export type Task = {
     deadline: string | null;
     status: TargetStatus;
   } | null;
+  prerequisiteTasks?: TaskDependencyRef[];
+  prerequisiteTaskIds?: string[];
+  dependentTasks?: { id: string; title: string; isCompleted: boolean }[];
+  blockedBy?: { id: string; title: string }[];
+  isBlocked?: boolean;
+  dependencyStatus?: 'COMPLETED' | 'BLOCKED' | 'AVAILABLE';
 };
 
 export type UnlockedBadgeNotice = {
@@ -94,6 +108,7 @@ export type CreateTaskInput = {
   deadline?: Date | string | null;
   priority?: Priority;
   targetId?: string | null;
+  prerequisiteTaskIds?: string[];
 };
 
 export type UpdateTaskInput = Partial<CreateTaskInput>;

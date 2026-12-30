@@ -2,6 +2,7 @@ import type { Request } from 'express';
 import { asyncHandler } from '../../lib/asyncHandler';
 import * as service from './tasks.service';
 import {
+  addDependencySchema,
   createTaskSchema,
   toggleTaskSchema,
   updateTaskSchema,
@@ -64,4 +65,21 @@ export const remove = asyncHandler(async (req, res) => {
   const id = userId(req);
   const out = await service.deleteTask(id, req.params.id);
   res.json(out);
+});
+
+export const addDependency = asyncHandler(async (req, res) => {
+  const id = userId(req);
+  const { prerequisiteTaskId } = addDependencySchema.parse(req.body);
+  const task = await service.addTaskDependency(id, req.params.id, prerequisiteTaskId);
+  res.status(201).json({ task });
+});
+
+export const removeDependency = asyncHandler(async (req, res) => {
+  const id = userId(req);
+  const task = await service.removeTaskDependency(
+    id,
+    req.params.id,
+    req.params.prereqId,
+  );
+  res.json({ task });
 });

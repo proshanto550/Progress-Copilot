@@ -47,14 +47,16 @@ export function useTasks(filter?: { targetId?: string }) {
   const create = useCallback(async (data: CreateTaskInput) => {
     const t = await tasksApi.create(data);
     setTasks((prev) => [t, ...prev]);
+    void reload();
     return t;
-  }, []);
+  }, [reload]);
 
   const update = useCallback(async (id: string, data: UpdateTaskInput) => {
     const t = await tasksApi.update(id, data);
     setTasks((prev) => prev.map((x) => (x.id === id ? { ...x, ...t } : x)));
+    void reload();
     return t;
-  }, []);
+  }, [reload]);
 
   const toggle = useCallback(
     async (id: string, isCompleted: boolean): Promise<ToggleTaskResult> => {
@@ -66,6 +68,7 @@ export function useTasks(filter?: { targetId?: string }) {
             : x,
         ),
       );
+      void reload();
       if (result.newlyUnlocked && result.newlyUnlocked.length > 0) {
         qc.invalidateQueries({ queryKey: ['achievements'] });
         for (const badge of result.newlyUnlocked) {
@@ -79,13 +82,14 @@ export function useTasks(filter?: { targetId?: string }) {
       }
       return result;
     },
-    [addToast, qc],
+    [addToast, qc, reload],
   );
 
   const remove = useCallback(async (id: string) => {
     await tasksApi.remove(id);
     setTasks((prev) => prev.filter((x) => x.id !== id));
-  }, []);
+    void reload();
+  }, [reload]);
 
   return { tasks, loading, error, reload, create, update, toggle, remove };
 }

@@ -1215,6 +1215,7 @@ function SkillSection(props: {
 
 export default function ProfilePage() {
   const { data, loading, saving, error, update } = useProfile();
+  const { data: achievementsData } = useAchievements();
   const { refresh } = useAuth();
   const [activeTab, setActiveTab] = useState<TabKey>('profile');
 
@@ -1243,7 +1244,6 @@ export default function ProfilePage() {
   if (!data) return null;
 
   const completion = data.completion;
-  const { data: achievementsData } = useAchievements();
   const sectionFilled = {
     profile: !!(
       data.profile.fullName &&

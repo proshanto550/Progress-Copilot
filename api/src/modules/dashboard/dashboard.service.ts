@@ -1,6 +1,7 @@
 import { prisma } from '../../lib/prisma';
 import { getTargetsWithProgress } from '../targets/targets.service';
 import { unauthorized } from '../../lib/errors';
+import { formatTaskWithDependencies } from '../tasks/tasks.service';
 
 const DASHBOARD_DAY_LIMIT = 4;
 const CONTRIBUTION_DAYS = 365;
@@ -135,32 +136,52 @@ export async function getDashboard(userId: string) {
   const completedTasksCount = allUserTasks.filter((t) => t.isCompleted).length;
   void completedTasksCount;
 
-  const incompleteTasks = await prisma.task.findMany({
-    where: { userId, isCompleted: false },
-    include: {
-      target: {
-        select: { id: true, title: true, deadline: true, status: true },
+  const taskInclude = {
+    target: {
+      select: { id: true, title: true, deadline: true, status: true },
+    },
+    prerequisites: {
+      include: {
+        prerequisiteTask: {
+          select: {
+            id: true,
+            title: true,
+            isCompleted: true,
+            priority: true,
+            targetId: true,
+          },
+        },
+      },
+      orderBy: { createdAt: 'asc' as const },
+    },
+    dependents: {
+      include: {
+        dependentTask: {
+          select: { id: true, title: true, isCompleted: true },
+        },
       },
     },
+  };
+
+  const incompleteTasks = await prisma.task.findMany({
+    where: { userId, isCompleted: false },
+    include: taskInclude,
     orderBy: [{ createdAt: 'desc' }],
     take: DASHBOARD_DAY_LIMIT,
   });
 
-  let dashboardTasks = [...incompleteTasks];
-  if (dashboardTasks.length < DASHBOARD_DAY_LIMIT) {
-    const needed = DASHBOARD_DAY_LIMIT - dashboardTasks.length;
+  let dashboardTasksRaw = [...incompleteTasks];
+  if (dashboardTasksRaw.length < DASHBOARD_DAY_LIMIT) {
+    const needed = DASHBOARD_DAY_LIMIT - dashboardTasksRaw.length;
     const completedTasks = await prisma.task.findMany({
       where: { userId, isCompleted: true },
-      include: {
-        target: {
-          select: { id: true, title: true, deadline: true, status: true },
-        },
-      },
+      include: taskInclude,
       orderBy: [{ completedAt: 'desc' }, { updatedAt: 'desc' }],
       take: needed,
     });
-    dashboardTasks = [...dashboardTasks, ...completedTasks];
+    dashboardTasksRaw = [...dashboardTasksRaw, ...completedTasks];
   }
+  const dashboardTasks = dashboardTasksRaw.map(formatTaskWithDependencies);
 
   // ── 3. Upcoming reminders
   const now = new Date();

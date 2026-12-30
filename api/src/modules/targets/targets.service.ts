@@ -1,6 +1,7 @@
 import { prisma } from '../../lib/prisma';
 import { badRequest, notFound, unauthorized } from '../../lib/errors';
 import { evaluateAchievementsForUser } from '../achievements/achievements.service';
+import { formatTaskWithDependencies } from '../tasks/tasks.service';
 import type {
   CreateTargetInput,
   UpdateTargetInput,
@@ -83,11 +84,38 @@ export async function getTarget(userId: string, targetId: string) {
     where: { id: targetId },
     include: {
       tasks: {
+        include: {
+          prerequisites: {
+            include: {
+              prerequisiteTask: {
+                select: {
+                  id: true,
+                  title: true,
+                  isCompleted: true,
+                  priority: true,
+                  targetId: true,
+                },
+              },
+            },
+            orderBy: { createdAt: 'asc' },
+          },
+          dependents: {
+            include: {
+              dependentTask: {
+                select: { id: true, title: true, isCompleted: true },
+              },
+            },
+          },
+        },
         orderBy: [{ isCompleted: 'asc' }, { createdAt: 'desc' }],
       },
     },
   });
-  return target;
+  if (!target) return null;
+  return {
+    ...target,
+    tasks: target.tasks.map(formatTaskWithDependencies),
+  };
 }
 
 export async function createTarget(userId: string, input: CreateTargetInput) {

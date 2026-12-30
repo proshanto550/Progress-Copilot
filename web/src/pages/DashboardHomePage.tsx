@@ -236,16 +236,23 @@ export function DashboardHomePage() {
                       type="button"
                       onClick={() => handleToggle(t)}
                       disabled={busy}
+                      title={
+                        t.isBlocked && t.blockedBy?.[0]
+                          ? `Complete "${t.blockedBy[0].title}" before starting this task.`
+                          : undefined
+                      }
                       aria-label={strikethrough ? 'Mark as not done' : 'Mark as done'}
                       className={
                         'h-5 w-5 shrink-0 rounded-full border-2 grid place-items-center transition-all cursor-pointer ' +
                         (strikethrough
                           ? 'bg-emerald-500 border-emerald-400'
-                          : 'border-slate-400 dark:border-white/30 hover:border-emerald-400') +
+                          : t.isBlocked
+                            ? 'border-amber-500/60 bg-amber-500/10 text-[9px]'
+                            : 'border-slate-400 dark:border-white/30 hover:border-emerald-400') +
                         (busy ? ' opacity-50' : '')
                       }
                     >
-                      {strikethrough && (
+                      {strikethrough ? (
                         <svg
                           viewBox="0 0 24 24"
                           fill="none"
@@ -255,7 +262,9 @@ export function DashboardHomePage() {
                         >
                           <path d="M5 13l4 4L19 7" />
                         </svg>
-                      )}
+                      ) : t.isBlocked ? (
+                        <span>🔒</span>
+                      ) : null}
                     </button>
                     <span
                       className={`text-sm font-semibold truncate ${
@@ -271,10 +280,12 @@ export function DashboardHomePage() {
                     className={`text-[10px] font-extrabold px-2 py-0.5 rounded-full uppercase tracking-wider shrink-0 ${
                       strikethrough
                         ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'
-                        : 'bg-amber-500/15 text-amber-600 dark:text-amber-400'
+                        : t.isBlocked
+                          ? 'bg-rose-500/15 text-rose-600 dark:text-rose-300'
+                          : 'bg-amber-500/15 text-amber-600 dark:text-amber-400'
                     }`}
                   >
-                    {strikethrough ? 'Completed' : 'Pending'}
+                    {strikethrough ? 'Completed' : t.isBlocked ? '🔒 Blocked' : 'Pending'}
                   </span>
                 </li>
               );

@@ -231,15 +231,31 @@ model Task {
   createdAt   DateTime  @default(now())
   updatedAt   DateTime  @updatedAt
 
-  user        User         @relation(fields: [userId], references: [id], onDelete: Cascade)
-  target      Target?      @relation(fields: [targetId], references: [id], onDelete: Cascade)
-  reminders   Reminder[]
-  roadmapTask RoadmapTask?
+  user          User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  target        Target?          @relation(fields: [targetId], references: [id], onDelete: Cascade)
+  reminders     Reminder[]
+  roadmapTask   RoadmapTask?
+  prerequisites TaskDependency[] @relation("TaskDependsOn")
+  dependents    TaskDependency[] @relation("TaskBlocks")
 
   @@index([userId, isCompleted])
   @@index([userId, createdAt])
   @@index([userId, completedAt])
   @@index([targetId])
+}
+
+model TaskDependency {
+  id                 String   @id @default(cuid())
+  dependentTaskId    String
+  prerequisiteTaskId String
+  createdAt          DateTime @default(now())
+
+  dependentTask    Task @relation("TaskDependsOn", fields: [dependentTaskId], references: [id], onDelete: Cascade)
+  prerequisiteTask Task @relation("TaskBlocks", fields: [prerequisiteTaskId], references: [id], onDelete: Cascade)
+
+  @@unique([dependentTaskId, prerequisiteTaskId])
+  @@index([dependentTaskId])
+  @@index([prerequisiteTaskId])
 }
 
 // ─────────────────────────────────────────────────────────────────────────────

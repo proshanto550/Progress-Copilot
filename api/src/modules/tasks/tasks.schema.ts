@@ -38,6 +38,7 @@ export const createTaskSchema = z.object({
   deadline: isoDateOptional,
   priority: priority.optional(),
   targetId: z.string().trim().min(1).optional().nullable(),
+  prerequisiteTaskIds: z.array(z.string().trim().min(1)).max(50).optional(),
 });
 
 export const updateTaskSchema = z
@@ -47,8 +48,13 @@ export const updateTaskSchema = z
     deadline: isoDateOptional,
     priority: priority.optional(),
     targetId: z.string().trim().min(1).optional().nullable(),
+    prerequisiteTaskIds: z.array(z.string().trim().min(1)).max(50).optional(),
   })
   .strict();
+
+export const addDependencySchema = z.object({
+  prerequisiteTaskId: z.string().trim().min(1, 'Prerequisite task ID is required'),
+});
 
 /**
  * Dedicated schema for the `PATCH /tasks/:id/toggle` route.
