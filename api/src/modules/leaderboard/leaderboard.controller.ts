@@ -79,20 +79,57 @@ export const getLeaderboard = asyncHandler(async (req: Request, res: Response) =
     currentUserRank = userIndex >= 0 ? userIndex + 1 : 0;
   }
 
+  // Fetch achievement counts & top badge icon per visible user (single grouped query)
+  const visibleIds = allLeagueUsers
+    .filter((u) => u.isLeaderboardVisible || u.id === currentUserId)
+    .map((u) => u.id);
+
+  const badgeRows =
+    visibleIds.length > 0
+      ? await prisma.userAchievement.findMany({
+          where: { userId: { in: visibleIds } },
+          select: {
+            userId: true,
+            achievement: { select: { icon: true, title: true, order: true } },
+          },
+          orderBy: { unlockedAt: 'desc' },
+        })
+      : [];
+
+  const badgeMeta = new Map<string, { count: number; topIcon: string; topTitle: string }>();
+  for (const row of badgeRows) {
+    const existing = badgeMeta.get(row.userId);
+    if (!existing) {
+      badgeMeta.set(row.userId, {
+        count: 1,
+        topIcon: row.achievement.icon,
+        topTitle: row.achievement.title,
+      });
+    } else {
+      existing.count += 1;
+    }
+  }
+
   // Filter for public display: only users where isLeaderboardVisible === true (OR current user)
   const visibleUsers = allLeagueUsers
     .filter((u) => u.isLeaderboardVisible || u.id === currentUserId)
-    .map((u, idx) => ({
-      id: u.id,
-      fullName: u.fullName,
-      avatar: u.avatar,
-      points: u.points,
-      weeklyPoints: u.weeklyPoints,
-      dailyStreak: u.dailyStreak,
-      league: u.league,
-      rank: idx + 1,
-      isCurrentUser: u.id === currentUserId,
-    }));
+    .map((u, idx) => {
+      const bm = badgeMeta.get(u.id);
+      return {
+        id: u.id,
+        fullName: u.fullName,
+        avatar: u.avatar,
+        points: u.points,
+        weeklyPoints: u.weeklyPoints,
+        dailyStreak: u.dailyStreak,
+        league: u.league,
+        rank: idx + 1,
+        isCurrentUser: u.id === currentUserId,
+        badgeCount: bm?.count ?? 0,
+        topBadgeIcon: bm?.topIcon ?? null,
+        topBadgeTitle: bm?.topTitle ?? null,
+      };
+    });
 
   return res.json({
     league: selectedLeague,

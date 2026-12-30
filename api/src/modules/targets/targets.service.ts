@@ -1,5 +1,6 @@
 import { prisma } from '../../lib/prisma';
 import { badRequest, notFound, unauthorized } from '../../lib/errors';
+import { evaluateAchievementsForUser } from '../achievements/achievements.service';
 import type {
   CreateTargetInput,
   UpdateTargetInput,
@@ -157,6 +158,9 @@ export async function updateTarget(
     where: { id: targetId },
     data,
   });
+  if (input.status === 'COMPLETED') {
+    await evaluateAchievementsForUser(userId).catch(() => {});
+  }
   return updated;
 }
 
@@ -187,9 +191,13 @@ export async function recomputeTargetStatus(targetId: string) {
   const allDone = tasks.every((t) => t.isCompleted);
   const newStatus = allDone ? 'COMPLETED' : 'INCOMPLETE';
 
-  await prisma.target.update({
+  const target = await prisma.target.update({
     where: { id: targetId },
     data: { status: newStatus },
+    select: { userId: true },
   });
+  if (newStatus === 'COMPLETED') {
+    await evaluateAchievementsForUser(target.userId).catch(() => {});
+  }
   return newStatus;
 }

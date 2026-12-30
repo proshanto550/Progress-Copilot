@@ -131,6 +131,17 @@ export function FocusTimerProvider({ children }: { children: ReactNode }) {
           type: 'success',
           duration: 6000,
         });
+
+        if (Array.isArray(res?.newlyUnlocked)) {
+          for (const badge of res.newlyUnlocked) {
+            addToast({
+              title: `${badge.icon} Badge Unlocked: ${badge.title}!`,
+              message: badge.description,
+              type: 'success',
+              duration: 6500,
+            });
+          }
+        }
       } catch (err: any) {
         addToast({
           title: 'Focus Session Completed!',

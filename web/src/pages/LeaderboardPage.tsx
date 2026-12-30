@@ -215,9 +215,9 @@ export function LeaderboardPage() {
                     user={top2}
                     rank={2}
                     crownColor="text-slate-300"
-                    badgeBg="bg-slate-400/20 text-slate-300 border-slate-400/40"
+                    badgeBg="bg-slate-400/20 text-slate-700 dark:text-slate-200 border-slate-400/40"
                     ringColor="ring-slate-300 shadow-[0_0_20px_rgba(203,213,225,0.4)]"
-                    heightClass="h-44 sm:h-52"
+                    heightClass="h-52 sm:h-60"
                     icon="🥈"
                   />
 
@@ -226,9 +226,9 @@ export function LeaderboardPage() {
                     user={top1}
                     rank={1}
                     crownColor="text-yellow-400"
-                    badgeBg="bg-yellow-500/30 text-yellow-300 border-yellow-400/50"
+                    badgeBg="bg-yellow-500/25 text-yellow-700 dark:text-yellow-300 border-yellow-400/50"
                     ringColor="ring-yellow-400 ring-4 shadow-[0_0_30px_rgba(234,179,8,0.5)]"
-                    heightClass="h-56 sm:h-64 scale-105 z-10"
+                    heightClass="h-64 sm:h-72 scale-105 z-10"
                     icon="👑"
                   />
 
@@ -237,9 +237,9 @@ export function LeaderboardPage() {
                     user={top3}
                     rank={3}
                     crownColor="text-amber-600 dark:text-amber-400"
-                    badgeBg="bg-amber-600/20 text-amber-400 border-amber-500/40"
+                    badgeBg="bg-amber-600/20 text-amber-700 dark:text-amber-300 border-amber-500/40"
                     ringColor="ring-amber-600 shadow-[0_0_20px_rgba(217,119,6,0.4)]"
-                    heightClass="h-36 sm:h-44"
+                    heightClass="h-48 sm:h-56"
                     icon="🥉"
                   />
                 </div>
@@ -309,6 +309,15 @@ export function LeaderboardPage() {
                           <div className="min-w-0">
                             <p className="font-bold text-sm text-slate-900 dark:text-white truncate flex items-center gap-1.5">
                               {user.fullName}
+                              {user.badgeCount > 0 && (
+                                <span
+                                  title={`${user.badgeCount} badge${user.badgeCount > 1 ? 's' : ''}${user.topBadgeTitle ? ` • Latest: ${user.topBadgeTitle}` : ''}`}
+                                  className="inline-flex items-center gap-0.5 rounded-full border border-purple-300/60 dark:border-purple-500/30 bg-purple-500/10 px-1.5 py-0.2 text-[10px] font-bold text-purple-700 dark:text-purple-200 shrink-0"
+                                >
+                                  <span>{user.topBadgeIcon || '🏅'}</span>
+                                  <span>{user.badgeCount}</span>
+                                </span>
+                              )}
                               {isSelf && (
                                 <span className="text-[10px] px-1.5 py-0.2 rounded bg-fuchsia-500/20 text-fuchsia-300 font-extrabold">
                                   YOU
@@ -428,9 +437,9 @@ function PodiumCard({
           )}
         </div>
 
-        {/* Rank Badge */}
+        {/* Rank Badge — positioned cleanly below avatar with no overlap */}
         <span
-          className={`-mt-3 px-2 py-0.5 rounded-full font-extrabold text-[10px] sm:text-xs border shadow-sm z-10 ${badgeBg}`}
+          className={`mt-2 px-2.5 py-0.5 rounded-full font-extrabold text-[10px] sm:text-xs border shadow-sm z-10 ${badgeBg}`}
         >
           Rank #{rank}
         </span>
@@ -438,8 +447,16 @@ function PodiumCard({
 
       {/* User Info */}
       <div className="text-center w-full min-w-0 mt-2 space-y-1">
-        <p className="font-extrabold text-xs sm:text-sm text-slate-900 dark:text-white truncate">
-          {user.fullName}
+        <p className="font-extrabold text-xs sm:text-sm text-slate-900 dark:text-white truncate flex items-center justify-center gap-1">
+          <span className="truncate">{user.fullName}</span>
+          {user.badgeCount > 0 && (
+            <span
+              title={`${user.badgeCount} badge${user.badgeCount > 1 ? 's' : ''}`}
+              className="inline-flex items-center gap-0.5 rounded-full border border-purple-300/60 dark:border-purple-500/30 bg-purple-500/15 px-1.5 py-0.2 text-[10px] font-bold text-purple-700 dark:text-purple-200 shrink-0"
+            >
+              {user.topBadgeIcon || '🏅'} {user.badgeCount}
+            </span>
+          )}
         </p>
         <div className="flex flex-col items-center gap-1">
           <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-purple-500/15 text-purple-700 dark:text-fuchsia-300 font-extrabold text-[11px]">

@@ -284,11 +284,17 @@ const TrophyIcon = () =>
     'M6 9H4.5a2.5 2.5 0 0 1 0-5H6|M18 9h1.5a2.5 2.5 0 0 0 0-5H18|M4 22h16|M10 14.66V17c0 .55-.45 1-1 1H8v4h8v-4h-1c-.55 0-1-.45-1-1v-2.34|M18 4H6v7a6 6 0 0 0 12 0V4z',
   );
 
+const AwardIcon = () =>
+  svg(
+    'M12 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12z|M8.21 13.89 7 23l5-3 5 3-1.21-9.12',
+  );
+
 const GROUP_A_ITEMS: Item[] = [
   { ...GROUP_A[0], icon: <HomeIcon /> },
   { ...GROUP_A[1], icon: <ChartIcon /> },
   { ...GROUP_A[2], icon: <SparkleIcon /> },
   { ...GROUP_A[3], icon: <TrophyIcon /> },
+  { ...GROUP_A[4], icon: <AwardIcon /> },
 ];
 
 const GROUP_B_ITEMS: Item[] = [

@@ -93,6 +93,7 @@ export function ResumeBuilderPage() {
   const pdfInputRef = useRef<HTMLInputElement | null>(null);
 
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [editorClosed, setEditorClosed] = useState(false);
   const [draftTitle, setDraftTitle] = useState('');
   const [draftTemplate, setDraftTemplate] = useState<ResumeTemplate>('MODERN');
   const [draftContent, setDraftContent] = useState<ResumeContent | null>(null);
@@ -116,6 +117,7 @@ export function ResumeBuilderPage() {
       setDraftContent(null);
       return;
     }
+    if (editorClosed) return;
     if (!selectedId || !resumes.some((r) => r.id === selectedId)) {
       const first = resumes[0];
       setSelectedId(first.id);
@@ -124,7 +126,7 @@ export function ResumeBuilderPage() {
       setDraftContent(normalizeContent(first.content));
       setDirty(false);
     }
-  }, [resumes, selectedId]);
+  }, [resumes, selectedId, editorClosed]);
 
   useEffect(() => {
     if (!banner || banner.type !== 'success') return;
@@ -133,10 +135,24 @@ export function ResumeBuilderPage() {
   }, [banner]);
 
   function selectResume(r: Resume) {
+    setEditorClosed(false);
     setSelectedId(r.id);
     setDraftTitle(r.title);
     setDraftTemplate(r.template);
     setDraftContent(normalizeContent(r.content));
+    setLinkedinNotice(null);
+    setDirty(false);
+  }
+
+  function handleCloseResume() {
+    if (dirty) {
+      const ok = window.confirm('You have unsaved changes. Close this resume anyway?');
+      if (!ok) return;
+    }
+    setEditorClosed(true);
+    setSelectedId(null);
+    setDraftContent(null);
+    setLinkedinNotice(null);
     setDirty(false);
   }
 
@@ -484,7 +500,7 @@ export function ResumeBuilderPage() {
       {/* ───── Loading / Empty ───── */}
       {resumesQ.isLoading ? (
         <div className="h-96 rounded-2xl border border-purple-200/70 dark:border-white/10 bg-white/60 dark:bg-white/5 animate-pulse" />
-      ) : resumes.length === 0 || !draftContent ? (
+      ) : resumes.length === 0 ? (
         <div className="rounded-2xl border border-purple-200/80 dark:border-purple-500/20 bg-gradient-to-br from-white/95 via-indigo-50/70 to-purple-50/60 dark:from-[#160e2e]/90 dark:via-[#100824]/85 dark:to-[#0c061a]/95 p-10 text-center shadow-sm">
           <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-purple-600 to-fuchsia-600 text-white text-2xl shadow-lg">
             ▤
@@ -503,6 +519,27 @@ export function ResumeBuilderPage() {
           >
             Create New Resume
           </button>
+        </div>
+      ) : !draftContent ? (
+        <div className="rounded-2xl border border-purple-200/80 dark:border-purple-500/20 bg-gradient-to-br from-white/95 via-indigo-50/70 to-purple-50/60 dark:from-[#160e2e]/90 dark:via-[#100824]/85 dark:to-[#0c061a]/95 p-8 text-center shadow-sm">
+          <h2 className="text-lg font-bold text-slate-900 dark:text-white">
+            Select a saved resume to edit
+          </h2>
+          <p className="mx-auto mt-1 max-w-md text-sm text-slate-600 dark:text-gray-400">
+            Choose any resume from the list above, or create a brand new one.
+          </p>
+          <div className="mt-5 flex flex-wrap justify-center gap-3">
+            {resumes.map((r) => (
+              <button
+                key={r.id}
+                type="button"
+                onClick={() => selectResume(r)}
+                className="rounded-xl border border-purple-300 dark:border-purple-500/30 bg-white dark:bg-white/5 px-4 py-2 text-xs font-bold text-purple-800 dark:text-purple-200 hover:bg-purple-50 dark:hover:bg-white/10 transition"
+              >
+                Open {r.title}
+              </button>
+            ))}
+          </div>
         </div>
       ) : (
         <>
@@ -566,6 +603,13 @@ export function ResumeBuilderPage() {
                 className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-3 py-1.5 text-xs font-bold text-rose-700 dark:text-rose-300 hover:bg-rose-500/20 disabled:opacity-50"
               >
                 Delete
+              </button>
+              <button
+                type="button"
+                onClick={handleCloseResume}
+                className="rounded-xl border border-slate-300 dark:border-white/20 bg-white/80 dark:bg-white/5 px-3 py-1.5 text-xs font-bold text-slate-700 dark:text-gray-200 hover:bg-slate-100 dark:hover:bg-white/10 transition"
+              >
+                Close
               </button>
             </div>
           </div>

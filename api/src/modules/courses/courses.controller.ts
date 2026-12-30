@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { asyncHandler } from '../../lib/asyncHandler';
 import { prisma } from '../../lib/prisma';
 import { notFound } from '../../lib/errors';
+import { evaluateAchievementsForUser } from '../achievements/achievements.service';
 
 const courseSchema = z.object({
   title: z.string().min(1, 'Course title is required').max(150),
@@ -136,12 +137,14 @@ export const toggleCourseComplete = asyncHandler(async (req: Request, res) => {
     });
 
     streakBumped = result.crossed;
+    const newlyUnlocked = await evaluateAchievementsForUser(userId).catch(() => []);
     return res.json({
       course: result.updatedCourse,
       pointsDelta,
       newPoints: result.updatedUser.points,
       dailyStreak: result.updatedUser.dailyStreak,
       streakBumped,
+      newlyUnlocked,
     });
   } else {
     // Unmarking completed: -50 points
@@ -242,6 +245,8 @@ export const completeSemester = asyncHandler(async (req: Request, res) => {
     return { updatedUser, crossed };
   });
 
+  const newlyUnlocked = await evaluateAchievementsForUser(userId).catch(() => []);
+
   return res.json({
     ok: true,
     updatedCount: uncompleted.length,
@@ -249,6 +254,7 @@ export const completeSemester = asyncHandler(async (req: Request, res) => {
     newPoints: result.updatedUser.points,
     dailyStreak: result.updatedUser.dailyStreak,
     streakBumped: result.crossed,
+    newlyUnlocked,
   });
 });
 

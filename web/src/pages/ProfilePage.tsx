@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
+import { useAchievements } from '../modules/achievements/useAchievements';
 import {
   CheckCircle2,
   Edit3,
@@ -1241,6 +1243,7 @@ export default function ProfilePage() {
   if (!data) return null;
 
   const completion = data.completion;
+  const { data: achievementsData } = useAchievements();
   const sectionFilled = {
     profile: !!(
       data.profile.fullName &&
@@ -1345,6 +1348,53 @@ export default function ProfilePage() {
             );
           })}
         </nav>
+
+        {/* ─── Achievement Summary ─── */}
+        {achievementsData && (
+          <div className="mt-5 pt-4 border-t border-purple-200/70 dark:border-cardBorder space-y-2.5">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-violet-300">
+                Achievements
+              </span>
+              <Link
+                to="/dashboard/achievements"
+                className="text-[11px] font-bold text-purple-600 dark:text-fuchsia-400 hover:underline"
+              >
+                View All →
+              </Link>
+            </div>
+            <div className="flex items-center justify-between text-xs font-bold text-slate-800 dark:text-white">
+              <span>
+                {achievementsData.summary.unlocked} / {achievementsData.summary.total} Badges
+              </span>
+              <span className="text-purple-600 dark:text-fuchsia-300">
+                {achievementsData.summary.completionPercent}%
+              </span>
+            </div>
+            <div className="h-1.5 rounded-full bg-slate-200 dark:bg-[#1a1530] overflow-hidden">
+              <div
+                className="h-full bg-gradient-to-r from-purple-600 to-fuchsia-500"
+                style={{ width: `${achievementsData.summary.completionPercent}%` }}
+              />
+            </div>
+            {achievementsData.achievements.some((a) => a.unlocked) && (
+              <div className="flex flex-wrap gap-1.5 pt-1">
+                {achievementsData.achievements
+                  .filter((a) => a.unlocked)
+                  .slice(0, 6)
+                  .map((a) => (
+                    <span
+                      key={a.id}
+                      title={`${a.title} — ${a.requirement}`}
+                      className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-purple-300/60 dark:border-purple-500/30 bg-white/80 dark:bg-white/5 text-sm shadow-sm"
+                    >
+                      {a.icon}
+                    </span>
+                  ))}
+              </div>
+            )}
+          </div>
+        )}
       </aside>
 
       {/* ─── Right pane ─────────────────────────────────────────────────── */}

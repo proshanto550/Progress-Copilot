@@ -1,6 +1,7 @@
 import { prisma } from '../../lib/prisma';
 import { badRequest, notFound, unauthorized } from '../../lib/errors';
 import { recomputeTargetStatus } from '../targets/targets.service';
+import { evaluateAchievementsForUser } from '../achievements/achievements.service';
 import type {
   CreateTaskInput,
   ToggleTaskInput,
@@ -326,7 +327,17 @@ export async function toggleTask(
     include: includeTarget(),
   });
   if (!fresh) throw badRequest('Task vanished mid-toggle');
-  return { task: fresh, pointsDelta, streakBumped };
+
+  let newlyUnlocked: Awaited<ReturnType<typeof evaluateAchievementsForUser>> = [];
+  if (input.isCompleted) {
+    try {
+      newlyUnlocked = await evaluateAchievementsForUser(userId);
+    } catch {
+      newlyUnlocked = [];
+    }
+  }
+
+  return { task: fresh, pointsDelta, streakBumped, newlyUnlocked };
 }
 
 /* ─────────────────────── internal helpers ─────────────────────── */

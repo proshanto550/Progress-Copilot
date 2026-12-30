@@ -2,6 +2,7 @@ import type { Request, Response } from 'express';
 import { asyncHandler } from '../../lib/asyncHandler';
 import { prisma } from '../../lib/prisma';
 import { notFound } from '../../lib/errors';
+import { evaluateAchievementsForUser } from '../achievements/achievements.service';
 
 function startOfUTCDay(d: Date): Date {
   return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()));
@@ -46,6 +47,7 @@ export const recordPomodoroSession = asyncHandler(async (req: Request, res: Resp
       where: { id: userId },
       data: {
         points: { increment: POINTS_PER_POMODORO },
+        pomodoroCount: { increment: 1 },
         ...(crossed
           ? {
               dailyStreak: { increment: 1 },
@@ -57,17 +59,27 @@ export const recordPomodoroSession = asyncHandler(async (req: Request, res: Resp
         id: true,
         points: true,
         dailyStreak: true,
+        pomodoroCount: true,
       },
     });
 
     return { updatedUser, crossed };
   });
 
+  let newlyUnlocked: Awaited<ReturnType<typeof evaluateAchievementsForUser>> = [];
+  try {
+    newlyUnlocked = await evaluateAchievementsForUser(userId);
+  } catch {
+    newlyUnlocked = [];
+  }
+
   return res.json({
     ok: true,
     pointsAwarded: POINTS_PER_POMODORO,
     points: result.updatedUser.points,
     dailyStreak: result.updatedUser.dailyStreak,
+    pomodoroCount: result.updatedUser.pomodoroCount,
     streakBumped: result.crossed,
+    newlyUnlocked,
   });
 });

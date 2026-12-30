@@ -1,11 +1,14 @@
 import { api } from '../../lib/api';
+import type { UnlockedBadgeNotice } from '../../lib/types';
 
 export type PomodoroSessionResponse = {
   ok: boolean;
   pointsAwarded: number;
   points: number;
   dailyStreak: number;
+  pomodoroCount?: number;
   streakBumped: boolean;
+  newlyUnlocked?: UnlockedBadgeNotice[];
 };
 
 export const gamificationApi = {

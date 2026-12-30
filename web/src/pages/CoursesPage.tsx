@@ -143,8 +143,19 @@ export function CoursesPage() {
   const handleToggleCourse = async (course: Course) => {
     try {
       const nextState = !course.isCompleted;
-      await toggleCourse({ id: course.id, isCompleted: nextState });
+      const res = await toggleCourse({ id: course.id, isCompleted: nextState });
       await refresh();
+
+      if (Array.isArray((res as any)?.newlyUnlocked)) {
+        for (const badge of (res as any).newlyUnlocked) {
+          addToast({
+            title: `${badge.icon} Badge Unlocked: ${badge.title}!`,
+            message: badge.description,
+            type: 'success',
+            duration: 6500,
+          });
+        }
+      }
 
       if (nextState) {
         setCelebration({

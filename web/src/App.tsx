@@ -21,6 +21,7 @@ import { TasksPage } from './pages/TasksPage';
 import { LeaderboardPage } from './pages/LeaderboardPage';
 import { SkillRoadmapPage } from './pages/SkillRoadmapPage';
 import { ResumeBuilderPage } from './pages/ResumeBuilderPage';
+import { AchievementsPage } from './pages/AchievementsPage';
 import { useAuth } from './context/AuthContext';
 import { ThemeProvider } from './context/ThemeContext';
 import { ToastProvider } from './context/ToastContext';
@@ -69,6 +70,7 @@ export default function App() {
               <Route path="/dashboard/ai-assistant" element={<AIAssistantPage />} />
               <Route path="/dashboard/leaderboard" element={<LeaderboardPage />} />
               <Route path="/leaderboard" element={<LeaderboardPage />} />
+              <Route path="/dashboard/achievements" element={<AchievementsPage />} />
               <Route path="/dashboard/targets" element={<TargetsPage />} />
               <Route path="/dashboard/tasks" element={<TasksPage />} />
               <Route path="/dashboard/skill-roadmap" element={<SkillRoadmapPage />} />

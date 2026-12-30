@@ -62,6 +62,16 @@ export type Task = {
   } | null;
 };
 
+export type UnlockedBadgeNotice = {
+  id: string;
+  code: string;
+  title: string;
+  description: string;
+  icon: string;
+  category: string;
+  unlockedAt: string;
+};
+
 /**
  * Response shape for `PATCH /tasks/:id/toggle`.
  * `pointsDelta` is +5/4/3/2 on completion, or the negative of the same
@@ -72,6 +82,7 @@ export type ToggleTaskResult = {
   task: Task;
   pointsDelta: number;
   streakBumped: boolean;
+  newlyUnlocked?: UnlockedBadgeNotice[];
 };
 
 /* ── Input DTOs (mirror the backend Zod schemas so the wire contract is
@@ -439,4 +450,43 @@ export type ResumeAiResult = {
   result: string;
   skills?: string[];
   notes?: string;
+};
+
+/* ─────────────────────────────────────────────────────────────────── */
+/* Achievement & Badge System                                          */
+/* ─────────────────────────────────────────────────────────────────── */
+
+export type AchievementCategory =
+  | 'TASK'
+  | 'TARGET'
+  | 'CONSISTENCY'
+  | 'PRODUCTIVITY'
+  | 'LEARNING';
+
+export type AchievementItem = {
+  id: string;
+  code: string;
+  title: string;
+  description: string;
+  requirement: string;
+  category: AchievementCategory;
+  icon: string;
+  metric: string;
+  threshold: number;
+  currentValue: number;
+  progressPercent: number;
+  unlocked: boolean;
+  unlockedAt: string | null;
+};
+
+export type AchievementSummary = {
+  total: number;
+  unlocked: number;
+  locked: number;
+  completionPercent: number;
+};
+
+export type AchievementsResponse = {
+  summary: AchievementSummary;
+  achievements: AchievementItem[];
 };

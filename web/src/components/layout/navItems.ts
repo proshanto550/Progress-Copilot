@@ -18,6 +18,7 @@ export const GROUP_A: NavItem[] = [
   { to: '/dashboard/my-progress', label: 'My Progress' },
   { to: '/dashboard/ai-assistant', label: 'AI Assistant' },
   { to: '/dashboard/leaderboard', label: 'Leaderboard' },
+  { to: '/dashboard/achievements', label: 'Achievements' },
 ];
 
 export const GROUP_B: NavItem[] = [

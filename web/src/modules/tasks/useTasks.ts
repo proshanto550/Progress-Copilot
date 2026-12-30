@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
+import { useQueryClient } from '@tanstack/react-query';
 import { tasksApi } from './tasksApi';
 import { getErrorMessage } from '../../lib/api';
+import { useToast } from '../../context/ToastContext';
 import type {
   CreateTaskInput,
   Task,
@@ -16,6 +18,8 @@ import type {
  * updated `points` / `dailyStreak`.
  */
 export function useTasks(filter?: { targetId?: string }) {
+  const qc = useQueryClient();
+  const { addToast } = useToast();
   const [tasks, setTasks] = useState<Task[]>([]);
   // `loading` only flips true on the initial fetch. Silent reloads keep the
   // UI mounted so a toggle doesn't flash the skeleton and lose state.
@@ -62,9 +66,20 @@ export function useTasks(filter?: { targetId?: string }) {
             : x,
         ),
       );
+      if (result.newlyUnlocked && result.newlyUnlocked.length > 0) {
+        qc.invalidateQueries({ queryKey: ['achievements'] });
+        for (const badge of result.newlyUnlocked) {
+          addToast({
+            title: `${badge.icon} Badge Unlocked: ${badge.title}!`,
+            message: badge.description,
+            type: 'success',
+            duration: 6000,
+          });
+        }
+      }
       return result;
     },
-    [],
+    [addToast, qc],
   );
 
   const remove = useCallback(async (id: string) => {
