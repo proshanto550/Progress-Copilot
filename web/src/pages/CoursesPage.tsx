@@ -232,17 +232,17 @@ export function CoursesPage() {
       />
 
       {/* ─── Profile & Education Header ─── */}
-      <div className="rounded-2xl border border-purple-200/80 dark:border-cardBorder bg-gradient-to-br from-slate-50/95 via-indigo-50/70 to-purple-50/60 dark:from-[#160e2e]/90 dark:to-[#0c071a]/95 p-5 sm:p-6 shadow-md dark:shadow-glow-purple">
+      <div className="rounded-2xl border border-[#6B7F67]/80 dark:border-cardBorder bg-gradient-to-br from-slate-50/95 via-[#C7CBB8]/70 dark:via-[#1B3328] to-[#6B7F67]/20 dark:from-[#1E3A2E] dark:to-[#162B22] p-5 sm:p-6 shadow-md dark:shadow-glow-purple">
         <div className="flex flex-col sm:flex-row items-center sm:items-start justify-between gap-5 text-center sm:text-left">
           <div className="flex flex-col sm:flex-row items-center gap-4">
             {avatar ? (
               <img
                 src={avatar}
                 alt={fullName}
-                className="w-16 h-16 sm:w-20 sm:h-20 rounded-full object-cover border-2 border-purple-400 dark:border-cardBorder shadow-md shrink-0"
+                className="w-16 h-16 sm:w-20 sm:h-20 rounded-full object-cover border-2 border-[#6B7F67] dark:border-cardBorder shadow-md shrink-0"
               />
             ) : (
-              <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-br from-purple-600 to-sky-500 grid place-items-center text-white font-bold text-2xl shadow-md shrink-0">
+              <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-br from-[#3E5A3F] to-sky-500 grid place-items-center text-white font-bold text-2xl shadow-md shrink-0">
                 {fullName[0]?.toUpperCase() ?? '?'}
               </div>
             )}
@@ -250,7 +250,7 @@ export function CoursesPage() {
               <h1 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white flex items-center justify-center sm:justify-start gap-2">
                 {fullName}
               </h1>
-              <p className="text-xs sm:text-sm text-purple-700 dark:text-fuchsia-300 font-semibold mt-1 flex items-center justify-center sm:justify-start gap-1.5">
+              <p className="text-xs sm:text-sm text-[#3E5A3F] dark:text-[#6B7F67] font-semibold mt-1 flex items-center justify-center sm:justify-start gap-1.5">
                 <GraduationCap size={18} /> {eduSummary}
               </p>
             </div>
@@ -259,7 +259,7 @@ export function CoursesPage() {
           <button
             type="button"
             onClick={() => openCreateModal()}
-            className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-fuchsia-600 via-purple-600 to-sky-600 text-white text-sm font-bold tracking-wide shadow-md hover:brightness-110 active:scale-[0.98] transition inline-flex items-center gap-2 shrink-0"
+            className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#3E5A3F] via-[#3E5A3F] to-sky-600 text-white text-sm font-bold tracking-wide shadow-md hover:brightness-110 active:scale-[0.98] transition inline-flex items-center gap-2 shrink-0"
           >
             <Plus size={18} /> Add New Course
           </button>
@@ -283,10 +283,10 @@ export function CoursesPage() {
 
       {/* Empty State */}
       {!loading && courses.length === 0 && (
-        <div className="rounded-2xl border border-dashed border-purple-300 dark:border-purple-500/30 p-12 text-center bg-slate-50/50 dark:bg-cardBg/40">
-          <BookOpen className="mx-auto text-purple-400 dark:text-purple-400/50 mb-3" size={42} />
+        <div className="rounded-2xl border border-dashed border-[#6B7F67] dark:border-[#3E5A3F]/30 p-12 text-center bg-slate-50/50 dark:bg-cardBg/40">
+          <BookOpen className="mx-auto text-[#6B7F67] dark:text-[#6B7F67]/50 mb-3" size={42} />
           <h3 className="text-lg font-bold text-slate-800 dark:text-white">No Courses Added Yet</h3>
-          <p className="text-xs sm:text-sm text-slate-500 dark:text-violet-300/70 mt-1 max-w-sm mx-auto">
+          <p className="text-xs sm:text-sm text-slate-500 dark:text-[#6B7F67]/70 mt-1 max-w-sm mx-auto">
             Click "Add New Course" above to organize your learning links by semester.
           </p>
         </div>
@@ -299,11 +299,11 @@ export function CoursesPage() {
             const allSemCompleted = semesterCourses.every((c) => c.isCompleted);
             return (
               <section key={semTitle} className="space-y-3">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-purple-200/70 dark:border-cardBorder/50 pb-2 gap-2">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-[#6B7F67]/70 dark:border-cardBorder/50 pb-2 gap-2">
                   <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                    <BookOpen className="text-purple-600 dark:text-fuchsia-400" size={20} />
+                    <BookOpen className="text-[#3E5A3F] dark:text-[#6B7F67]" size={20} />
                     {semTitle}
-                    <span className="text-xs px-2.5 py-0.5 rounded-full bg-purple-500/15 text-purple-700 dark:text-violet-300 font-semibold border border-purple-500/20">
+                    <span className="text-xs px-2.5 py-0.5 rounded-full bg-[#3E5A3F]/15 text-[#3E5A3F] dark:text-[#6B7F67] font-semibold border border-[#3E5A3F]/20">
                       {semesterCourses.filter((c) => c.isCompleted).length} / {semesterCourses.length} Completed
                     </span>
                   </h2>
@@ -316,7 +316,7 @@ export function CoursesPage() {
                       className={`text-xs px-3 py-1 rounded-lg font-bold inline-flex items-center gap-1.5 transition border ${
                         allSemCompleted
                           ? 'bg-emerald-500/15 border-emerald-500/30 text-emerald-600 dark:text-emerald-400 opacity-80 cursor-default'
-                          : 'bg-purple-600/15 border-purple-500/30 text-purple-700 dark:text-fuchsia-300 hover:bg-purple-600/25 active:scale-95'
+                          : 'bg-[#3E5A3F]/15 border-[#3E5A3F]/30 text-[#3E5A3F] dark:text-[#6B7F67] hover:bg-[#3E5A3F]/25 active:scale-95'
                       }`}
                     >
                       <Award size={13} />
@@ -326,7 +326,7 @@ export function CoursesPage() {
                     <button
                       type="button"
                       onClick={() => openCreateModal(semTitle)}
-                      className="text-xs text-purple-700 dark:text-fuchsia-300 hover:underline font-semibold flex items-center gap-1"
+                      className="text-xs text-[#3E5A3F] dark:text-[#6B7F67] hover:underline font-semibold flex items-center gap-1"
                     >
                       + Add Course
                     </button>
@@ -340,7 +340,7 @@ export function CoursesPage() {
                       className={`flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-xl border p-4 shadow-sm hover:shadow-md transition ${
                         c.isCompleted
                           ? 'border-emerald-500/40 bg-gradient-to-br from-emerald-50/60 via-teal-50/40 to-slate-50/90 dark:from-[#0a1e17]/80 dark:via-[#091712]/90 dark:to-[#081014]/95 shadow-[0_0_15px_rgba(16,185,129,0.1)]'
-                          : 'border-purple-200/80 dark:border-cardBorder bg-gradient-to-br from-slate-50/95 via-indigo-50/70 to-purple-50/60 dark:from-[#160e2e]/90 dark:to-[#0c071a]/95'
+                          : 'border-[#6B7F67]/80 dark:border-cardBorder bg-gradient-to-br from-slate-50/95 via-[#C7CBB8]/70 dark:via-[#1B3328] to-[#6B7F67]/20 dark:from-[#1E3A2E] dark:to-[#162B22]'
                       }`}
                     >
                       <div className="min-w-0 flex-1">
@@ -360,7 +360,7 @@ export function CoursesPage() {
                             </span>
                           )}
                         </div>
-                        <p className="text-xs text-slate-500 dark:text-violet-300/70 truncate mt-0.5">
+                        <p className="text-xs text-slate-500 dark:text-[#6B7F67]/70 truncate mt-0.5">
                           {c.resourceLink}
                         </p>
                       </div>
@@ -372,7 +372,7 @@ export function CoursesPage() {
                           className={`px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 border shadow-sm ${
                             c.isCompleted
                               ? 'bg-emerald-500 text-white border-emerald-600 hover:bg-emerald-600'
-                              : 'bg-gradient-to-r from-fuchsia-600 to-purple-600 text-white border-purple-500 hover:brightness-110 active:scale-95'
+                              : 'bg-gradient-to-r from-[#3E5A3F] to-[#6B7F67] text-white border-[#3E5A3F] hover:brightness-110 active:scale-95'
                           }`}
                         >
                           <CheckCircle2 size={14} />
@@ -383,14 +383,14 @@ export function CoursesPage() {
                           href={c.resourceLink}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="px-3.5 py-1.5 rounded-lg bg-purple-600/15 hover:bg-purple-600/25 text-purple-700 dark:text-fuchsia-300 text-xs font-bold transition inline-flex items-center gap-1.5 border border-purple-500/20"
+                          className="px-3.5 py-1.5 rounded-lg bg-[#3E5A3F]/15 hover:bg-[#3E5A3F]/25 text-[#3E5A3F] dark:text-[#6B7F67] text-xs font-bold transition inline-flex items-center gap-1.5 border border-[#3E5A3F]/20"
                         >
                           Link <ExternalLink size={13} />
                         </a>
                         <button
                           type="button"
                           onClick={() => openEditModal(c)}
-                          className="p-1.5 rounded-lg text-slate-500 dark:text-violet-300 hover:text-purple-600 dark:hover:text-white hover:bg-purple-500/10 transition"
+                          className="p-1.5 rounded-lg text-slate-500 dark:text-[#6B7F67] hover:text-[#3E5A3F] dark:hover:text-white hover:bg-[#3E5A3F]/10 transition"
                           title="Edit Course"
                         >
                           <Edit3 size={16} />
@@ -398,7 +398,7 @@ export function CoursesPage() {
                         <button
                           type="button"
                           onClick={() => handleDelete(c.id)}
-                          className="p-1.5 rounded-lg text-slate-500 dark:text-violet-300 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-500/10 transition"
+                          className="p-1.5 rounded-lg text-slate-500 dark:text-[#6B7F67] hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-500/10 transition"
                           title="Delete Course"
                         >
                           <Trash2 size={16} />
@@ -422,17 +422,17 @@ export function CoursesPage() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 10 }}
               transition={{ duration: 0.2 }}
-              className="w-full max-w-lg rounded-2xl border border-purple-200/80 dark:border-cardBorder bg-gradient-to-br from-slate-50 via-indigo-50 to-purple-50 dark:from-[#181033] dark:via-[#120a27] dark:to-[#0b0718] p-6 shadow-2xl"
+              className="w-full max-w-lg rounded-2xl border border-[#6B7F67]/80 dark:border-cardBorder bg-gradient-to-br from-slate-50 via-[#C7CBB8] to-[#6B7F67]/20 dark:from-[#181033] dark:via-[#120a27] dark:to-[#0F1F17] p-6 shadow-2xl"
             >
-              <div className="flex items-center justify-between mb-5 pb-3 border-b border-purple-200/60 dark:border-cardBorder/40">
+              <div className="flex items-center justify-between mb-5 pb-3 border-b border-[#6B7F67]/60 dark:border-cardBorder/40">
                 <h2 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                  <BookOpen className="text-purple-600 dark:text-fuchsia-400" size={20} />
+                  <BookOpen className="text-[#3E5A3F] dark:text-[#6B7F67]" size={20} />
                   {activeModal.mode === 'create' ? 'Add New Course' : 'Edit Course'}
                 </h2>
                 <button
                   type="button"
                   onClick={() => setActiveModal(null)}
-                  className="p-1.5 rounded-lg text-slate-500 dark:text-violet-300 hover:text-slate-900 dark:hover:text-white hover:bg-purple-500/10 dark:hover:bg-white/10 transition"
+                  className="p-1.5 rounded-lg text-slate-500 dark:text-[#6B7F67] hover:text-slate-900 dark:hover:text-white hover:bg-[#3E5A3F]/10 dark:hover:bg-white/10 transition"
                 >
                   <X size={18} />
                 </button>
@@ -440,7 +440,7 @@ export function CoursesPage() {
 
               <form onSubmit={handleSave} className="space-y-4">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-600 dark:text-violet-300/80 mb-1">
+                  <label className="block text-xs font-semibold text-slate-600 dark:text-[#6B7F67]/80 mb-1">
                     Course Title
                   </label>
                   <input
@@ -449,12 +449,12 @@ export function CoursesPage() {
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
                     placeholder="e.g. Data Structures and Algorithms"
-                    className="w-full rounded-xl bg-slate-100/90 dark:bg-[#0c0a17] border border-purple-200 dark:border-cardBorder px-4 py-2.5 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-violet-300/40 focus:border-purple-500 focus:outline-none transition text-sm font-medium"
+                    className="w-full rounded-xl bg-slate-100/90 dark:bg-[#0c0a17] border border-[#6B7F67]/50 dark:border-cardBorder px-4 py-2.5 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-[#6B7F67]/40 focus:border-[#3E5A3F] focus:outline-none transition text-sm font-medium"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-600 dark:text-violet-300/80 mb-1">
+                  <label className="block text-xs font-semibold text-slate-600 dark:text-[#6B7F67]/80 mb-1">
                     Resource Link (URL)
                   </label>
                   <input
@@ -463,18 +463,18 @@ export function CoursesPage() {
                     value={resourceLink}
                     onChange={(e) => setResourceLink(e.target.value)}
                     placeholder="https://drive.google.com/... or course website"
-                    className="w-full rounded-xl bg-slate-100/90 dark:bg-[#0c0a17] border border-purple-200 dark:border-cardBorder px-4 py-2.5 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-violet-300/40 focus:border-purple-500 focus:outline-none transition text-sm font-medium"
+                    className="w-full rounded-xl bg-slate-100/90 dark:bg-[#0c0a17] border border-[#6B7F67]/50 dark:border-cardBorder px-4 py-2.5 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-[#6B7F67]/40 focus:border-[#3E5A3F] focus:outline-none transition text-sm font-medium"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-600 dark:text-violet-300/80 mb-1">
+                  <label className="block text-xs font-semibold text-slate-600 dark:text-[#6B7F67]/80 mb-1">
                     Semester
                   </label>
                   <select
                     value={semester}
                     onChange={(e) => setSemester(e.target.value)}
-                    className="w-full rounded-xl bg-slate-100/90 dark:bg-[#0c0a17] border border-purple-200 dark:border-cardBorder px-4 py-2.5 text-slate-900 dark:text-white focus:border-purple-500 focus:outline-none transition text-sm font-medium"
+                    className="w-full rounded-xl bg-slate-100/90 dark:bg-[#0c0a17] border border-[#6B7F67]/50 dark:border-cardBorder px-4 py-2.5 text-slate-900 dark:text-white focus:border-[#3E5A3F] focus:outline-none transition text-sm font-medium"
                   >
                     {SEMESTER_OPTIONS.map((s) => (
                       <option key={s} value={s}>
@@ -484,18 +484,18 @@ export function CoursesPage() {
                   </select>
                 </div>
 
-                <div className="flex items-center justify-end gap-3 pt-3 border-t border-purple-200/60 dark:border-cardBorder/40">
+                <div className="flex items-center justify-end gap-3 pt-3 border-t border-[#6B7F67]/60 dark:border-cardBorder/40">
                   <button
                     type="button"
                     onClick={() => setActiveModal(null)}
-                    className="px-4 py-2 rounded-xl border border-purple-300 dark:border-cardBorder text-slate-700 dark:text-violet-200 text-sm font-semibold hover:bg-purple-500/10 dark:hover:bg-white/5 transition"
+                    className="px-4 py-2 rounded-xl border border-[#6B7F67] dark:border-cardBorder text-slate-700 dark:text-[#C7CBB8] text-sm font-semibold hover:bg-[#3E5A3F]/10 dark:hover:bg-white/5 transition"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={saving || !title.trim() || !resourceLink.trim()}
-                    className="px-5 py-2 rounded-xl bg-gradient-to-r from-fuchsia-600 via-purple-600 to-sky-600 text-white text-sm font-bold tracking-wide shadow-md hover:brightness-110 active:scale-[0.98] disabled:opacity-50 inline-flex items-center gap-2 transition"
+                    className="px-5 py-2 rounded-xl bg-gradient-to-r from-[#3E5A3F] via-[#3E5A3F] to-sky-600 text-white text-sm font-bold tracking-wide shadow-md hover:brightness-110 active:scale-[0.98] disabled:opacity-50 inline-flex items-center gap-2 transition"
                   >
                     {saving && <Loader2 size={16} className="animate-spin" />}
                     <Save size={16} /> Save Course

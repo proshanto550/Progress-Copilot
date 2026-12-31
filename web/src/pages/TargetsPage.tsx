@@ -1,4 +1,5 @@
 import { FormEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
@@ -6,8 +7,15 @@ import { useToast } from '../context/ToastContext';
 import { useFutureGoal } from '../modules/futureGoal/useFutureGoal';
 import { useTargets } from '../modules/targets/useTargets';
 import { tasksApi } from '../modules/tasks/tasksApi';
+import { targetsApi } from '../modules/targets/targetsApi';
 import { getErrorMessage } from '../lib/api';
-import type { Priority, Target, Task, TargetSubTaskSeed } from '../lib/types';
+import type {
+  GeneratedSubTaskPreview,
+  Priority,
+  Target,
+  Task,
+  TargetSubTaskSeed,
+} from '../lib/types';
 
 /**
  * TargetsPage — Future Goal + Target list with section focus view & status filtering.
@@ -120,13 +128,13 @@ export function TargetsPage() {
 
               <div className="flex flex-wrap items-center gap-3">
                 {/* Filter Tabs */}
-                <div className="flex items-center gap-1 p-1 rounded-xl bg-slate-200/80 dark:bg-white/5 border border-purple-200/60 dark:border-white/10 text-xs">
+                <div className="flex items-center gap-1 p-1 rounded-xl bg-slate-200/80 dark:bg-white/5 border border-[#6B7F67]/60 dark:border-white/10 text-xs">
                   <button
                     type="button"
                     onClick={() => setFilterStatus('ALL')}
                     className={`px-3 py-1.5 rounded-lg font-bold transition-all ${
                       filterStatus === 'ALL'
-                        ? 'bg-purple-600 text-white shadow-sm'
+                        ? 'bg-[#3E5A3F] text-white shadow-sm'
                         : 'text-slate-600 dark:text-gray-400 hover:text-slate-900 dark:hover:text-white'
                     }`}
                   >
@@ -159,7 +167,7 @@ export function TargetsPage() {
                 <button
                   type="button"
                   onClick={() => setShowAdd((v) => !v)}
-                  className="inline-flex items-center gap-2 h-10 px-4 rounded-full bg-gradient-to-r from-purple-600 to-fuchsia-500 text-white font-semibold shadow-lg shadow-purple-900/30 hover:shadow-xl hover:brightness-110 transition-all"
+                  className="inline-flex items-center gap-2 h-10 px-4 rounded-full bg-gradient-to-r from-[#3E5A3F] to-[#6B7F67] text-white font-semibold shadow-lg shadow-[#0F1F17]/30 hover:shadow-xl hover:brightness-110 transition-all"
                 >
                   <PlusIcon />
                   {showAdd ? 'Close' : 'Add Target'}
@@ -230,6 +238,26 @@ function TargetFocusSection({
   const [loadingTasks, setLoadingTasks] = useState(false);
   const [newTitle, setNewTitle] = useState('');
   const [busy, setBusy] = useState(false);
+  const [aiGenerating, setAiGenerating] = useState(false);
+  const [aiPreview, setAiPreview] = useState<{
+    deadlineWarning: string | null;
+    tasks: GeneratedSubTaskPreview[];
+  } | null>(null);
+  const [aiError, setAiError] = useState<string | null>(null);
+  const [confirmingAi, setConfirmingAi] = useState(false);
+
+  async function handleAutoGenerateForExisting() {
+    setAiGenerating(true);
+    setAiError(null);
+    try {
+      const res = await targetsApi.autoGenerateForTarget(target.id);
+      setAiPreview(res);
+    } catch (err) {
+      setAiError(getErrorMessage(err, 'Edith could not generate tasks right now.'));
+    } finally {
+      setAiGenerating(false);
+    }
+  }
 
   const onProgressChangedRef = useRef(onProgressChanged);
   const targetStatusRef = useRef(target.status);
@@ -319,7 +347,7 @@ function TargetFocusSection({
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex items-center gap-2 px-4 h-10 rounded-xl bg-purple-600/15 hover:bg-purple-600/25 text-purple-900 dark:text-purple-200 font-bold text-sm border border-purple-400/30 transition-all shadow-xs"
+          className="inline-flex items-center gap-2 px-4 h-10 rounded-xl bg-[#3E5A3F]/15 hover:bg-[#3E5A3F]/25 text-[#0F1F17] dark:text-[#C7CBB8] font-bold text-sm border border-[#6B7F67]/30 transition-all shadow-xs"
         >
           <span className="text-lg">←</span> Back to All Targets
         </button>
@@ -338,10 +366,10 @@ function TargetFocusSection({
       </div>
 
       {/* Main Single Target Section Focus Card */}
-      <div className="rounded-3xl border border-purple-200/80 dark:border-purple-500/20 bg-gradient-to-br from-white via-indigo-50/70 to-purple-50/50 dark:from-[#16102e] dark:to-[#0b0718] p-6 sm:p-8 shadow-xl backdrop-blur-xl">
+      <div className="rounded-3xl border border-[#6B7F67]/80 dark:border-[#3E5A3F]/20 bg-gradient-to-br from-white via-[#C7CBB8]/70 dark:via-[#1B3328] to-[#6B7F67]/20 dark:from-[#16102e] dark:to-[#0F1F17] p-6 sm:p-8 shadow-xl backdrop-blur-xl">
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-6">
           <div>
-            <span className="text-[11px] uppercase tracking-widest font-black text-purple-600 dark:text-purple-400">
+            <span className="text-[11px] uppercase tracking-widest font-black text-[#3E5A3F] dark:text-[#6B7F67]">
               Target Detailed View
             </span>
             <h2 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white mt-1">
@@ -375,18 +403,18 @@ function TargetFocusSection({
         </div>
 
         {/* Progress Bar Container */}
-        <div className="bg-white/80 dark:bg-white/[0.03] border border-purple-200/60 dark:border-white/5 rounded-2xl p-5 mb-6 shadow-sm">
+        <div className="bg-white/80 dark:bg-white/[0.03] border border-[#6B7F67]/60 dark:border-white/5 rounded-2xl p-5 mb-6 shadow-sm">
           <div className="flex items-center justify-between mb-2 text-sm">
             <span className="font-bold text-slate-800 dark:text-gray-200">
               Sub-task Completion Progress
             </span>
-            <span className="font-extrabold text-purple-700 dark:text-purple-300 tabular-nums">
+            <span className="font-extrabold text-[#3E5A3F] dark:text-[#6B7F67] tabular-nums">
               {completed}/{total} · {percent}%
             </span>
           </div>
           <div className="h-3.5 rounded-full bg-slate-200/80 dark:bg-white/5 overflow-hidden ring-1 ring-slate-300/80 dark:ring-white/10">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-purple-500 via-fuchsia-500 to-pink-500 transition-all duration-500"
+              className="h-full rounded-full bg-gradient-to-r from-[#3E5A3F] via-[#6B7F67] to-[#6B7F67] transition-all duration-500"
               style={{ width: `${percent}%` }}
             />
           </div>
@@ -425,8 +453,8 @@ function TargetFocusSection({
           )}
         </div>
 
-        {/* Quick Add Sub-task Form */}
-        <form onSubmit={addSubTask} className="flex gap-3 pt-4 border-t border-purple-200/60 dark:border-white/10">
+        {/* Quick Add Sub-task Form + Auto Add Tasks with Edith */}
+        <form onSubmit={addSubTask} className="flex flex-col sm:flex-row gap-3 pt-4 border-t border-[#6B7F67]/60 dark:border-white/10">
           <input
             type="text"
             value={newTitle}
@@ -435,15 +463,72 @@ function TargetFocusSection({
             maxLength={200}
             className={inputCls + ' flex-1'}
           />
-          <button
-            type="submit"
-            disabled={busy || !newTitle.trim()}
-            className="h-10 px-5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-sm disabled:opacity-50 transition-all shadow-md shadow-purple-600/30"
-          >
-            Add Sub-task
-          </button>
+          <div className="flex gap-2 shrink-0">
+            <button
+              type="submit"
+              disabled={busy || !newTitle.trim()}
+              className="h-10 px-5 rounded-xl bg-[#3E5A3F] hover:bg-[#3E5A3F] text-white font-bold text-sm disabled:opacity-50 transition-all shadow-md shadow-[#3E5A3F]/30"
+            >
+              Add Sub-task
+            </button>
+            <button
+              type="button"
+              onClick={handleAutoGenerateForExisting}
+              disabled={aiGenerating}
+              className="h-10 px-4 rounded-xl bg-gradient-to-r from-indigo-600 to-[#6B7F67] hover:from-[#C7CBB8]0 hover:to-[#6B7F67] text-white font-bold text-xs sm:text-sm disabled:opacity-50 transition-all shadow-md"
+            >
+              {aiGenerating ? '✦ Generating…' : '✦ Auto Add Tasks with Edith'}
+            </button>
+          </div>
         </form>
+        {aiError && (
+          <p className="mt-2 text-xs font-semibold text-rose-500">{aiError}</p>
+        )}
       </div>
+
+      <AnimatePresence>
+        {aiPreview && (
+          <AiTasksPreviewModal
+            initialTasks={aiPreview.tasks}
+            deadlineWarning={aiPreview.deadlineWarning}
+            isRegenerating={aiGenerating}
+            isConfirming={confirmingAi}
+            onRegenerate={handleAutoGenerateForExisting}
+            onCancel={() => setAiPreview(null)}
+            onConfirm={async (selected) => {
+              setConfirmingAi(true);
+              try {
+                const res = await targetsApi.confirmAutoTasks(
+                  target.id,
+                  selected.map((t) => ({
+                    title: t.title,
+                    description: t.description || null,
+                    deadline: t.suggestedDeadline || null,
+                    priority: t.suggestedPriority,
+                    order: t.order,
+                    dependsOnOrders: t.dependsOnOrders,
+                  })),
+                );
+                setAiPreview(null);
+                await fetchSubTasks();
+                addToast({
+                  title: `Added ${res.addedCount} Tasks`,
+                  message: 'AI-generated sub-tasks and dependencies saved.',
+                  type: 'success',
+                });
+              } catch (err) {
+                addToast({
+                  title: 'Could Not Save Tasks',
+                  message: getErrorMessage(err, 'Failed to save generated tasks.'),
+                  type: 'warning',
+                });
+              } finally {
+                setConfirmingAi(false);
+              }
+            }}
+          />
+        )}
+      </AnimatePresence>
     </motion.div>
   );
 }
@@ -485,16 +570,16 @@ function FutureGoalCard({
 
   return (
     <section
-      className="rounded-2xl border border-purple-200/80 dark:border-white/10 p-5 sm:p-6 bg-gradient-to-br from-purple-600/15 via-fuchsia-500/10 to-transparent backdrop-blur-xl shadow-md dark:shadow-xl shadow-purple-900/20"
+      className="rounded-2xl border border-[#6B7F67]/80 dark:border-white/10 p-5 sm:p-6 bg-gradient-to-br from-[#3E5A3F]/15 via-[#6B7F67]/10 to-transparent backdrop-blur-xl shadow-md dark:shadow-xl shadow-[#0F1F17]/20"
     >
       <div className="flex items-start gap-4">
-        <div className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-tr from-purple-700 via-indigo-600 to-pink-500 text-white shadow-lg shadow-purple-900/30">
+        <div className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-tr from-[#3E5A3F] via-[#3E5A3F] to-[#6B7F67] text-white shadow-lg shadow-[#0F1F17]/30">
           <StarIcon />
         </div>
         <div className="flex-1 min-w-0">
           <div className="flex items-center justify-between gap-2">
             <div>
-              <p className="text-[10px] uppercase tracking-[0.18em] font-bold text-purple-600 dark:text-purple-300">
+              <p className="text-[10px] uppercase tracking-[0.18em] font-bold text-[#3E5A3F] dark:text-[#6B7F67]">
                 Future Goal
               </p>
               <h2 className="text-xl sm:text-2xl font-extrabold text-gray-900 dark:text-white">
@@ -505,7 +590,7 @@ function FutureGoalCard({
               <button
                 type="button"
                 onClick={() => setEditing(true)}
-                className="inline-flex items-center gap-1.5 h-9 px-3 rounded-full text-sm font-semibold text-purple-700 dark:text-purple-200 hover:text-purple-900 dark:hover:text-white border border-purple-400/30 hover:bg-purple-500/10 transition-colors"
+                className="inline-flex items-center gap-1.5 h-9 px-3 rounded-full text-sm font-semibold text-[#3E5A3F] dark:text-[#C7CBB8] hover:text-[#0F1F17] dark:hover:text-white border border-[#6B7F67]/30 hover:bg-[#3E5A3F]/10 transition-colors"
               >
                 <PencilIcon />
                 {goal ? 'Edit' : 'Set'}
@@ -524,12 +609,12 @@ function FutureGoalCard({
                 placeholder="e.g. Launch a personal SaaS by 2027"
                 maxLength={200}
                 autoFocus
-                className="flex-1 h-10 px-4 rounded-lg bg-white/5 border border-white/10 text-gray-900 dark:text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-500/50"
+                className="flex-1 h-10 px-4 rounded-lg bg-white/5 border border-white/10 text-gray-900 dark:text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-[#3E5A3F]/50"
               />
               <button
                 type="submit"
                 disabled={saving || !title.trim()}
-                className="inline-flex items-center justify-center h-10 px-4 rounded-lg bg-gradient-to-r from-purple-600 to-fuchsia-500 text-white font-semibold disabled:opacity-50"
+                className="inline-flex items-center justify-center h-10 px-4 rounded-lg bg-gradient-to-r from-[#3E5A3F] to-[#6B7F67] text-white font-semibold disabled:opacity-50"
               >
                 {saving ? 'Saving…' : 'Save'}
               </button>
@@ -565,7 +650,14 @@ function FutureGoalCard({
 
 /* ─────────────────────────── Add Target ─────────────────────────── */
 
-type SubTaskDraft = { title: string; deadline: string };
+type SubTaskDraft = {
+  title: string;
+  description?: string;
+  deadline: string;
+  priority?: Priority;
+  order?: number;
+  dependsOnOrders?: number[];
+};
 
 function AddTargetForm({
   onCancel,
@@ -587,6 +679,30 @@ function AddTargetForm({
   const [subTasks, setSubTasks] = useState<SubTaskDraft[]>([{ title: '', deadline: '' }]);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [aiGenerating, setAiGenerating] = useState(false);
+  const [aiPreview, setAiPreview] = useState<{
+    deadlineWarning: string | null;
+    tasks: GeneratedSubTaskPreview[];
+  } | null>(null);
+
+  async function handleAutoGenerate() {
+    if (!title.trim()) return;
+    setAiGenerating(true);
+    setError(null);
+    try {
+      const res = await targetsApi.autoGeneratePreview({
+        title: title.trim(),
+        description: description.trim() || null,
+        deadline: deadline || null,
+        priority,
+      });
+      setAiPreview(res);
+    } catch (err) {
+      setError(getErrorMessage(err, 'Edith could not generate tasks. You can add tasks manually.'));
+    } finally {
+      setAiGenerating(false);
+    }
+  }
 
   const setSubTask = (idx: number, patch: Partial<SubTaskDraft>) =>
     setSubTasks((prev) => prev.map((s, i) => (i === idx ? { ...s, ...patch } : s)));
@@ -618,9 +734,13 @@ function AddTargetForm({
         description: description.trim() || null,
         deadline: deadline ? new Date(deadline) : null,
         priority,
-        subTasks: validSubTasks.map((s) => ({
+        subTasks: validSubTasks.map((s, idx) => ({
           title: s.title.trim(),
+          description: s.description?.trim() || null,
           deadline: s.deadline ? new Date(s.deadline) : null,
+          priority: s.priority,
+          order: s.order ?? idx + 1,
+          dependsOnOrders: s.dependsOnOrders,
         })),
       });
     } catch (err) {
@@ -633,7 +753,7 @@ function AddTargetForm({
   return (
     <form
       onSubmit={submit}
-      className="rounded-2xl border border-purple-200/80 dark:border-white/10 p-5 bg-gradient-to-br from-white/95 via-indigo-50/70 to-purple-50/50 dark:from-white/[0.06] dark:to-white/[0.02] backdrop-blur-xl shadow-xl space-y-3"
+      className="rounded-2xl border border-[#6B7F67]/80 dark:border-white/10 p-5 bg-gradient-to-br from-white/95 via-[#C7CBB8]/70 dark:via-[#1B3328] to-[#6B7F67]/20 dark:from-white/[0.06] dark:to-white/[0.02] backdrop-blur-xl shadow-xl space-y-3"
     >
       <h3 className="text-lg font-bold text-slate-900 dark:text-white">New Target</h3>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -689,15 +809,54 @@ function AddTargetForm({
               * at least 1 required
             </span>
           </div>
-          <button
-            type="button"
-            onClick={addSubTaskRow}
-            className="inline-flex items-center gap-1 h-8 px-3 rounded-full bg-purple-600/20 hover:bg-purple-600/30 text-purple-900 dark:text-purple-200 text-xs font-bold border border-purple-400/30 transition-colors"
-          >
-            <PlusIcon />
-            Add row
-          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={handleAutoGenerate}
+              disabled={!title.trim() || aiGenerating}
+              title={!title.trim() ? 'Enter a target title first' : 'Generate sequential tasks with Edith AI'}
+              className="inline-flex items-center gap-1.5 h-8 px-3.5 rounded-full bg-gradient-to-r from-indigo-600 to-[#6B7F67] hover:from-[#C7CBB8]0 hover:to-[#6B7F67] text-white text-xs font-bold shadow disabled:opacity-45 transition-all"
+            >
+              {aiGenerating ? '✦ Generating…' : '✦ Auto Add Tasks with Edith'}
+            </button>
+            <button
+              type="button"
+              onClick={addSubTaskRow}
+              className="inline-flex items-center gap-1 h-8 px-3 rounded-full bg-[#3E5A3F]/20 hover:bg-[#3E5A3F]/30 text-[#0F1F17] dark:text-[#C7CBB8] text-xs font-bold border border-[#6B7F67]/30 transition-colors"
+            >
+              <PlusIcon />
+              Add row
+            </button>
+          </div>
         </div>
+
+        <AnimatePresence>
+          {aiPreview && (
+            <AiTasksPreviewModal
+              initialTasks={aiPreview.tasks}
+              deadlineWarning={aiPreview.deadlineWarning}
+              isRegenerating={aiGenerating}
+              isConfirming={false}
+              onRegenerate={handleAutoGenerate}
+              onCancel={() => setAiPreview(null)}
+              onConfirm={(selected) => {
+                const drafts: SubTaskDraft[] = selected.map((t) => ({
+                  title: t.title,
+                  description: t.description,
+                  deadline: t.suggestedDeadline ?? '',
+                  priority: t.suggestedPriority,
+                  order: t.order,
+                  dependsOnOrders: t.dependsOnOrders,
+                }));
+                setSubTasks((prev) => {
+                  const existingNonEmpty = prev.filter((p) => p.title.trim().length > 0);
+                  return [...existingNonEmpty, ...drafts];
+                });
+                setAiPreview(null);
+              }}
+            />
+          )}
+        </AnimatePresence>
 
         <ul className="space-y-2">
           {subTasks.map((s, idx) => {
@@ -709,7 +868,7 @@ function AddTargetForm({
                   'rounded-lg border p-2 flex flex-col sm:flex-row sm:items-center gap-2 ' +
                   (empty
                     ? 'border-rose-500/40 bg-rose-500/5'
-                    : 'border-purple-200/80 dark:border-white/10 bg-white/60 dark:bg-white/5')
+                    : 'border-[#6B7F67]/80 dark:border-white/10 bg-white/60 dark:bg-white/5')
                 }
               >
                 <div className="flex-1">
@@ -719,14 +878,14 @@ function AddTargetForm({
                     onChange={(e) => setSubTask(idx, { title: e.target.value })}
                     placeholder={`Sub-task #${idx + 1} — e.g. Watch Module 1 lectures`}
                     maxLength={200}
-                    className="h-9 w-full px-3 rounded-md bg-white/80 dark:bg-white/5 border border-slate-300 dark:border-white/10 text-gray-900 dark:text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-500/50"
+                    className="h-9 w-full px-3 rounded-md bg-white/80 dark:bg-white/5 border border-slate-300 dark:border-white/10 text-gray-900 dark:text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-[#3E5A3F]/50"
                   />
                 </div>
                 <input
                   type="date"
                   value={s.deadline}
                   onChange={(e) => setSubTask(idx, { deadline: e.target.value })}
-                  className="h-9 px-3 rounded-md bg-white/80 dark:bg-white/5 border border-slate-300 dark:border-white/10 text-gray-900 dark:text-white text-xs focus:outline-none focus:ring-2 focus:ring-purple-500/50 sm:w-44"
+                  className="h-9 px-3 rounded-md bg-white/80 dark:bg-white/5 border border-slate-300 dark:border-white/10 text-gray-900 dark:text-white text-xs focus:outline-none focus:ring-2 focus:ring-[#3E5A3F]/50 sm:w-44"
                 />
                 <button
                   type="button"
@@ -756,7 +915,7 @@ function AddTargetForm({
         <button
           type="submit"
           disabled={saving || !canSubmit}
-          className="h-10 px-4 rounded-lg bg-gradient-to-r from-purple-600 to-fuchsia-500 text-white font-bold disabled:opacity-50 text-sm shadow-md shadow-purple-600/30"
+          className="h-10 px-4 rounded-lg bg-gradient-to-r from-[#3E5A3F] to-[#6B7F67] text-white font-bold disabled:opacity-50 text-sm shadow-md shadow-[#3E5A3F]/30"
         >
           {saving ? 'Creating…' : 'Create Target'}
         </button>
@@ -777,7 +936,7 @@ function TargetCard({
   onOpenProgress: () => void;
 }) {
   return (
-    <article className="group rounded-2xl border border-purple-200/80 dark:border-purple-500/20 bg-gradient-to-br from-white/95 via-indigo-50/60 to-purple-50/40 dark:from-white/[0.06] dark:to-white/[0.02] backdrop-blur-xl p-5 shadow-md dark:shadow-xl hover:border-purple-400/50 dark:hover:border-purple-400/40 transition-all">
+    <article className="group rounded-2xl border border-[#6B7F67]/80 dark:border-[#3E5A3F]/20 bg-gradient-to-br from-white/95 via-[#C7CBB8]/60 dark:via-[#1B3328] to-[#6B7F67]/20 dark:from-white/[0.06] dark:to-white/[0.02] backdrop-blur-xl p-5 shadow-md dark:shadow-xl hover:border-[#6B7F67]/50 dark:hover:border-[#6B7F67]/40 transition-all">
       <header className="flex items-start justify-between gap-2 mb-2">
         <div className="min-w-0">
           <h3 className="text-base font-bold text-gray-900 dark:text-white truncate">
@@ -814,7 +973,7 @@ function TargetCard({
         <button
           type="button"
           onClick={onOpenProgress}
-          className="flex-1 h-9 rounded-lg bg-purple-600/15 hover:bg-purple-600/25 text-purple-900 dark:text-purple-200 font-bold text-sm border border-purple-400/30 transition-colors"
+          className="flex-1 h-9 rounded-lg bg-[#3E5A3F]/15 hover:bg-[#3E5A3F]/25 text-[#0F1F17] dark:text-[#C7CBB8] font-bold text-sm border border-[#6B7F67]/30 transition-colors"
         >
           View Progress
         </button>
@@ -822,7 +981,7 @@ function TargetCard({
           type="button"
           onClick={onDelete}
           aria-label="Delete target"
-          className="h-9 w-9 inline-flex items-center justify-center rounded-lg text-gray-400 hover:text-rose-400 hover:bg-rose-500/10 border border-purple-200/60 dark:border-white/10 transition-colors"
+          className="h-9 w-9 inline-flex items-center justify-center rounded-lg text-gray-400 hover:text-rose-400 hover:bg-rose-500/10 border border-[#6B7F67]/60 dark:border-white/10 transition-colors"
         >
           <TrashIcon />
         </button>
@@ -848,7 +1007,7 @@ function SubTaskRow({
           ? 'bg-emerald-500/10 dark:bg-emerald-500/5 ring-1 ring-emerald-500/30 border-emerald-500/20'
           : task.isBlocked
             ? 'bg-amber-500/5 ring-1 ring-amber-500/25 border-amber-500/20'
-            : 'bg-white/90 dark:bg-white/5 ring-1 ring-slate-200/80 dark:ring-white/10 border-slate-200/90 dark:border-white/10 hover:border-purple-400/40 shadow-xs')
+            : 'bg-white/90 dark:bg-white/5 ring-1 ring-slate-200/80 dark:ring-white/10 border-slate-200/90 dark:border-white/10 hover:border-[#6B7F67]/40 shadow-xs')
       }
     >
       <button
@@ -866,7 +1025,7 @@ function SubTaskRow({
             ? 'bg-emerald-500 border-emerald-400 text-white'
             : task.isBlocked
               ? 'border-amber-500/60 bg-amber-500/10 text-amber-600 dark:text-amber-300'
-              : 'border-slate-400 dark:border-white/30 bg-white/50 dark:bg-transparent hover:border-purple-500 hover:bg-purple-500/10')
+              : 'border-slate-400 dark:border-white/30 bg-white/50 dark:bg-transparent hover:border-[#3E5A3F] hover:bg-[#3E5A3F]/10')
         }
       >
         {task.isCompleted ? <CheckIcon /> : task.isBlocked ? <span className="text-[10px]">🔒</span> : null}
@@ -902,7 +1061,7 @@ function SubTaskRow({
 /* ─────────────────────────── shared bits ─────────────────────────── */
 
 const inputCls =
-  'h-10 w-full px-3 rounded-lg bg-slate-100/90 dark:bg-white/5 border border-slate-300 dark:border-white/10 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-500/50';
+  'h-10 w-full px-3 rounded-lg bg-slate-100/90 dark:bg-white/5 border border-slate-300 dark:border-white/10 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-[#3E5A3F]/50';
 
 function Field({
   label,
@@ -948,7 +1107,7 @@ function SkeletonGrid() {
       {[0, 1, 2].map((i) => (
         <div
           key={i}
-          className="rounded-2xl border border-purple-200/80 dark:border-white/10 bg-gradient-to-br from-white/95 to-purple-50/50 dark:from-white/[0.06] dark:to-white/[0.02] p-5 h-40 animate-pulse"
+          className="rounded-2xl border border-[#6B7F67]/80 dark:border-white/10 bg-gradient-to-br from-white/95 to-[#6B7F67]/20 dark:from-white/[0.06] dark:to-white/[0.02] p-5 h-40 animate-pulse"
         />
       ))}
     </div>
@@ -957,8 +1116,8 @@ function SkeletonGrid() {
 
 function EmptyState({ filterStatus }: { filterStatus?: string }) {
   return (
-    <div className="rounded-2xl border border-dashed border-purple-200 dark:border-white/10 p-10 text-center bg-white/50 dark:bg-white/[0.02]">
-      <div className="mx-auto mb-3 h-12 w-12 rounded-2xl bg-purple-500/15 ring-1 ring-purple-400/30 inline-flex items-center justify-center text-purple-600 dark:text-purple-300">
+    <div className="rounded-2xl border border-dashed border-[#6B7F67]/50 dark:border-white/10 p-10 text-center bg-white/50 dark:bg-white/[0.02]">
+      <div className="mx-auto mb-3 h-12 w-12 rounded-2xl bg-[#3E5A3F]/15 ring-1 ring-[#6B7F67]/30 inline-flex items-center justify-center text-[#3E5A3F] dark:text-[#6B7F67]">
         <TargetIcon />
       </div>
       <h3 className="text-lg font-bold text-slate-900 dark:text-white">
@@ -1060,5 +1219,288 @@ function TargetIcon() {
       <circle cx="12" cy="12" r="5" />
       <circle cx="12" cy="12" r="1" fill="currentColor" />
     </svg>
+  );
+}
+
+/* ─────────────────────────── AI Tasks Preview Modal ─────────────────────────── */
+
+type PreviewDraftRow = GeneratedSubTaskPreview & {
+  key: string;
+  selected: boolean;
+};
+
+function AiTasksPreviewModal({
+  initialTasks,
+  deadlineWarning,
+  isRegenerating,
+  isConfirming,
+  onRegenerate,
+  onCancel,
+  onConfirm,
+}: {
+  initialTasks: GeneratedSubTaskPreview[];
+  deadlineWarning: string | null;
+  isRegenerating: boolean;
+  isConfirming: boolean;
+  onRegenerate: () => void;
+  onCancel: () => void;
+  onConfirm: (selectedTasks: GeneratedSubTaskPreview[]) => void;
+}) {
+  const [rows, setRows] = useState<PreviewDraftRow[]>(() =>
+    initialTasks.map((t, i) => ({
+      ...t,
+      key: `ai-${i}-${t.order}`,
+      selected: true,
+    })),
+  );
+
+  useEffect(() => {
+    setRows(
+      initialTasks.map((t, i) => ({
+        ...t,
+        key: `ai-${i}-${t.order}`,
+        selected: true,
+      })),
+    );
+  }, [initialTasks]);
+
+  const allSelected = rows.length > 0 && rows.every((r) => r.selected);
+  const selectedRows = rows.filter((r) => r.selected && r.title.trim().length > 0);
+
+  function toggleAll() {
+    const next = !allSelected;
+    setRows((prev) => prev.map((r) => ({ ...r, selected: next })));
+  }
+
+  function addManualRow() {
+    const nextOrder = rows.length > 0 ? Math.max(...rows.map((r) => r.order)) + 1 : 1;
+    setRows((prev) => [
+      ...prev,
+      {
+        key: `manual-${Date.now()}`,
+        order: nextOrder,
+        title: '',
+        description: '',
+        suggestedDeadline: null,
+        suggestedPriority: 'MEDIUM',
+        estimatedDuration: null,
+        dependsOnOrders: [],
+        selected: true,
+      },
+    ]);
+  }
+
+  function handleConfirmClick() {
+    if (selectedRows.length === 0) return;
+    const selectedOrderSet = new Set(selectedRows.map((r) => r.order));
+    const cleaned = selectedRows.map((r) => ({
+      order: r.order,
+      title: r.title.trim(),
+      description: r.description.trim(),
+      suggestedDeadline: r.suggestedDeadline || null,
+      suggestedPriority: r.suggestedPriority,
+      estimatedDuration: r.estimatedDuration,
+      dependsOnOrders: r.dependsOnOrders.filter(
+        (dep) => dep < r.order && selectedOrderSet.has(dep),
+      ),
+    }));
+    onConfirm(cleaned);
+  }
+
+  return createPortal(
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/65 backdrop-blur-sm p-4"
+      onClick={onCancel}
+    >
+      <motion.div
+        initial={{ opacity: 0, scale: 0.96, y: 12 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        exit={{ opacity: 0, scale: 0.96, y: 12 }}
+        onClick={(e) => e.stopPropagation()}
+        className="w-full max-w-3xl max-h-[88vh] flex flex-col rounded-2xl border border-[#6B7F67]/60 dark:border-[#3E5A3F]/30 bg-white dark:bg-[#1E3A2E] shadow-2xl overflow-hidden"
+      >
+        <div className="p-5 border-b border-[#C7CBB8] dark:border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 className="text-lg font-extrabold text-slate-900 dark:text-white">
+              ✦ Edith AI Suggested Tasks
+            </h3>
+            <p className="text-xs text-slate-600 dark:text-gray-400">
+              Review, edit, reorder, or uncheck tasks before adding them to your target.
+            </p>
+          </div>
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={toggleAll}
+              className="rounded-lg border border-[#6B7F67]/50 dark:border-white/15 px-2.5 py-1 text-xs font-bold text-slate-700 dark:text-gray-200"
+            >
+              {allSelected ? 'Unselect All' : 'Select All'}
+            </button>
+            <button
+              type="button"
+              onClick={addManualRow}
+              className="rounded-lg border border-[#6B7F67] dark:border-[#3E5A3F]/30 bg-purple-50 dark:bg-[#3E5A3F]/15 px-2.5 py-1 text-xs font-bold text-[#3E5A3F] dark:text-[#C7CBB8]"
+            >
+              + Add Task
+            </button>
+            <button
+              type="button"
+              onClick={onRegenerate}
+              disabled={isRegenerating}
+              className="rounded-lg border border-indigo-300 dark:border-indigo-500/30 bg-indigo-50 dark:bg-indigo-500/15 px-2.5 py-1 text-xs font-bold text-indigo-700 dark:text-indigo-200 disabled:opacity-50"
+            >
+              {isRegenerating ? 'Regenerating…' : '↻ Regenerate'}
+            </button>
+          </div>
+        </div>
+
+        {deadlineWarning && (
+          <div className="mx-5 mt-4 rounded-xl border border-amber-500/40 bg-amber-500/10 px-3.5 py-2.5 text-xs font-semibold text-amber-800 dark:text-amber-200">
+            ⚠️ {deadlineWarning}
+          </div>
+        )}
+
+        <div className="flex-1 overflow-y-auto p-5 space-y-3">
+          {rows.map((row) => (
+            <div
+              key={row.key}
+              className={[
+                'rounded-xl border p-3.5 space-y-2 transition',
+                row.selected
+                  ? 'border-[#6B7F67]/80 dark:border-[#3E5A3F]/30 bg-purple-50/40 dark:bg-white/[0.03]'
+                  : 'border-slate-200 dark:border-white/10 opacity-60',
+              ].join(' ')}
+            >
+              <div className="flex items-start gap-2.5">
+                <input
+                  type="checkbox"
+                  checked={row.selected}
+                  onChange={() =>
+                    setRows((prev) =>
+                      prev.map((r) =>
+                        r.key === row.key ? { ...r, selected: !r.selected } : r,
+                      ),
+                    )
+                  }
+                  className="mt-1.5 h-4 w-4 rounded border-[#6B7F67] text-[#3E5A3F] dark:text-[#C7CBB8]"
+                />
+                <span className="mt-1 rounded-md bg-[#3E5A3F]/15 px-2 py-0.5 text-[10px] font-extrabold text-[#3E5A3F] dark:text-[#6B7F67] shrink-0">
+                  #{row.order}
+                </span>
+                <input
+                  type="text"
+                  value={row.title}
+                  placeholder="Task title"
+                  onChange={(e) =>
+                    setRows((prev) =>
+                      prev.map((r) =>
+                        r.key === row.key ? { ...r, title: e.target.value } : r,
+                      ),
+                    )
+                  }
+                  className="flex-1 rounded-lg border border-[#6B7F67]/50 dark:border-white/15 bg-white dark:bg-white/5 px-2.5 py-1 text-sm font-bold text-slate-900 dark:text-white outline-none focus:border-[#3E5A3F]"
+                />
+                <button
+                  type="button"
+                  onClick={() => setRows((prev) => prev.filter((r) => r.key !== row.key))}
+                  className="text-xs font-bold text-rose-500 hover:text-rose-700 px-1.5 py-1"
+                >
+                  Remove
+                </button>
+              </div>
+
+              <div className="pl-6 space-y-2">
+                <textarea
+                  rows={2}
+                  value={row.description}
+                  placeholder="Short description (optional)"
+                  onChange={(e) =>
+                    setRows((prev) =>
+                      prev.map((r) =>
+                        r.key === row.key ? { ...r, description: e.target.value } : r,
+                      ),
+                    )
+                  }
+                  className="w-full rounded-lg border border-[#6B7F67]/50 dark:border-white/15 bg-white dark:bg-white/5 px-2.5 py-1.5 text-xs text-slate-800 dark:text-gray-200 outline-none focus:border-[#3E5A3F] resize-none"
+                />
+                <div className="flex flex-wrap items-center gap-2">
+                  <select
+                    value={row.suggestedPriority}
+                    onChange={(e) =>
+                      setRows((prev) =>
+                        prev.map((r) =>
+                          r.key === row.key
+                            ? { ...r, suggestedPriority: e.target.value as Priority }
+                            : r,
+                        ),
+                      )
+                    }
+                    className="rounded-lg border border-[#6B7F67]/50 dark:border-white/15 bg-white dark:bg-[#1E3A2E] px-2 py-1 text-xs font-bold text-slate-800 dark:text-gray-200"
+                  >
+                    <option value="HIGH">HIGH</option>
+                    <option value="MEDIUM">MEDIUM</option>
+                    <option value="LOW">LOW</option>
+                  </select>
+                  <input
+                    type="date"
+                    value={row.suggestedDeadline ?? ''}
+                    onChange={(e) =>
+                      setRows((prev) =>
+                        prev.map((r) =>
+                          r.key === row.key
+                            ? { ...r, suggestedDeadline: e.target.value || null }
+                            : r,
+                        ),
+                      )
+                    }
+                    className="rounded-lg border border-[#6B7F67]/50 dark:border-white/15 bg-white dark:bg-white/5 px-2 py-1 text-xs text-slate-800 dark:text-gray-200"
+                  />
+                  {row.estimatedDuration && (
+                    <span className="rounded-full bg-slate-200/80 dark:bg-white/10 px-2 py-0.5 text-[10px] font-semibold text-slate-700 dark:text-gray-300">
+                      ⏱ {row.estimatedDuration}
+                    </span>
+                  )}
+                  {row.dependsOnOrders.length > 0 && (
+                    <span className="rounded-full bg-amber-500/15 border border-amber-500/25 px-2 py-0.5 text-[10px] font-bold text-amber-800 dark:text-amber-300">
+                      🔒 Depends on #{row.dependsOnOrders.join(', #')}
+                    </span>
+                  )}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="p-4 border-t border-[#C7CBB8] dark:border-white/10 flex items-center justify-between gap-3">
+          <span className="text-xs font-semibold text-slate-600 dark:text-gray-400">
+            {selectedRows.length} of {rows.length} tasks selected
+          </span>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={onCancel}
+              disabled={isConfirming}
+              className="rounded-xl border border-slate-300 dark:border-white/15 px-4 py-2 text-xs font-bold text-slate-700 dark:text-gray-300"
+            >
+              Cancel
+            </button>
+            <button
+              type="button"
+              onClick={handleConfirmClick}
+              disabled={isConfirming || selectedRows.length === 0}
+              className="rounded-xl bg-gradient-to-r from-[#3E5A3F] to-[#6B7F67] px-5 py-2 text-xs font-bold text-white shadow disabled:opacity-50"
+            >
+              {isConfirming
+                ? 'Saving Tasks…'
+                : `Add Selected Tasks (${selectedRows.length})`}
+            </button>
+          </div>
+        </div>
+      </motion.div>
+    </motion.div>,
+    document.body,
   );
 }

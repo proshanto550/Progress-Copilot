@@ -55,7 +55,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -20, scale: 0.9 }}
               transition={{ duration: 0.25, ease: 'easeOut' }}
-              className="pointer-events-auto rounded-2xl border border-purple-200/80 dark:border-purple-500/30 bg-white/95 dark:bg-[#160e2e]/95 backdrop-blur-xl p-4 shadow-xl flex items-start gap-3 text-slate-900 dark:text-white"
+              className="pointer-events-auto rounded-2xl border border-[#6B7F67]/80 dark:border-[#3E5A3F]/30 bg-white/95 dark:bg-[#1E3A2E]/95 backdrop-blur-xl p-4 shadow-xl flex items-start gap-3 text-slate-900 dark:text-white"
             >
               <div
                 className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${
@@ -64,8 +64,8 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                     : toast.type === 'warning'
                     ? 'bg-amber-500/15 text-amber-600 dark:text-amber-400'
                     : toast.type === 'reminder'
-                    ? 'bg-fuchsia-500/15 text-fuchsia-600 dark:text-fuchsia-400 animate-pulse'
-                    : 'bg-purple-500/15 text-purple-600 dark:text-purple-400'
+                    ? 'bg-[#6B7F67]/15 text-fuchsia-600 dark:text-[#6B7F67] animate-pulse'
+                    : 'bg-[#3E5A3F]/15 text-[#3E5A3F] dark:text-[#6B7F67]'
                 }`}
               >
                 {toast.type === 'success' && <CheckCircle2 size={18} />}
@@ -79,7 +79,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                   {toast.title}
                 </h4>
                 {toast.message && (
-                  <p className="text-xs text-slate-600 dark:text-violet-300/80 mt-0.5 leading-relaxed">
+                  <p className="text-xs text-slate-600 dark:text-[#6B7F67]/80 mt-0.5 leading-relaxed">
                     {toast.message}
                   </p>
                 )}

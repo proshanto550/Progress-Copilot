@@ -60,8 +60,9 @@ export function Sidebar({
     <aside
       className={
         'fixed inset-y-0 left-0 z-30 hidden md:flex md:flex-col ' +
-        'border-r border-purple-200/80 dark:border-white/10 ' +
-        'bg-gradient-to-b from-slate-50/95 via-indigo-50/90 to-purple-50/80 dark:from-[#140b2a]/95 dark:via-[#0e0720]/95 dark:to-[#070312]/95 backdrop-blur-xl ' +
+        'border-r border-[#6B7F67]/40 dark:border-[#C7CBB8]/15 ' +
+        'bg-gradient-to-b from-[#E5E8DA] via-[#D8DCCB] to-[#C7CBB8] dark:from-[#060D09]/95 dark:via-[#07100B]/95 dark:to-[#050A07]/98 backdrop-blur-xl ' +
+        'shadow-[4px_0_24px_-8px_rgba(15,31,23,0.14)] dark:shadow-[6px_0_30px_-6px_rgba(0,0,0,0.75)] ' +
         'transition-[width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ' +
         (collapsed ? 'w-[78px]' : 'w-64')
       }
@@ -70,27 +71,25 @@ export function Sidebar({
       {/* ───────── Brand + collapse ───────── */}
       <div
         className={
-          'flex items-center h-16 shrink-0 border-b border-purple-200/70 dark:border-white/10 ' +
+          'flex items-center h-16 shrink-0 border-b border-[#6B7F67]/35 dark:border-[#1E3A2E] ' +
           (collapsed ? 'justify-center px-2' : 'justify-between px-4')
         }
       >
-        {/* Brand links back to home; only the inline logo icon is shown when
-            collapsed. Clicking either logo returns the user to the landing. */}
         <Link
           to="/"
           aria-label="Go to home page"
           className="flex items-center gap-3 group"
         >
-          <div className="relative w-9 h-9 rounded-full overflow-hidden shadow-lg shadow-purple-900/30 shrink-0 border border-purple-500/30">
+          <div className="relative w-9 h-9 rounded-full overflow-hidden shadow-lg shadow-[#0F1F17]/25 shrink-0 border border-[#6B7F67]/40">
             <img src="/logo.svg" alt="Progress Copilot Logo" className="w-full h-full object-cover rounded-full" />
-            <div className="absolute inset-0 bg-purple-500 blur-md opacity-25 rounded-full -z-10" />
+            <div className="absolute inset-0 bg-[#6B7F67] blur-md opacity-25 rounded-full -z-10" />
           </div>
           {!collapsed && (
             <div className="flex flex-col leading-tight">
-              <span className="font-extrabold text-sm text-slate-900 dark:text-white flex items-center gap-1">
-                Progress <span className="text-purple-600 dark:text-purple-300">Copilot</span>
+              <span className="font-extrabold text-sm text-[#0F1F17] dark:text-[#C7CBB8] flex items-center gap-1">
+                Progress <span className="text-[#3E5A3F] dark:text-[#6B7F67]">Copilot</span>
               </span>
-              <span className="text-[9px] uppercase tracking-[0.12em] font-bold text-slate-600 dark:text-gray-400 mt-0.5">
+              <span className="text-[9px] uppercase tracking-[0.12em] font-bold text-[#3E5A3F]/80 dark:text-[#6B7F67]/75 mt-0.5">
                 Smarter Progress
               </span>
             </div>
@@ -102,7 +101,7 @@ export function Sidebar({
             type="button"
             onClick={() => onCollapsedChange(true)}
             aria-label="Collapse sidebar"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-md text-slate-600 dark:text-gray-400 hover:text-slate-900 dark:hover:text-white hover:bg-purple-500/10 dark:hover:bg-white/5 transition-colors"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-md text-[#3E5A3F] dark:text-[#6B7F67] hover:text-[#0F1F17] dark:hover:text-[#C7CBB8] hover:bg-[#3E5A3F]/10 dark:hover:bg-[#1E3A2E] transition-colors"
           >
             <ChevronLeftIcon />
           </button>
@@ -115,7 +114,7 @@ export function Sidebar({
           type="button"
           onClick={() => onCollapsedChange(false)}
           aria-label="Expand sidebar"
-          className="absolute -right-3 top-6 z-10 h-7 w-7 rounded-full border border-purple-200 dark:border-white/10 bg-slate-50 dark:bg-[#0b0717] text-slate-700 dark:text-gray-400 hover:text-white hover:bg-purple-600 transition-colors flex items-center justify-center shadow-md"
+          className="absolute -right-3 top-6 z-10 h-7 w-7 rounded-full border border-[#6B7F67]/40 dark:border-[#3E5A3F] bg-[#C7CBB8] dark:bg-[#1E3A2E] text-[#0F1F17] dark:text-[#6B7F67] hover:text-[#C7CBB8] hover:bg-[#3E5A3F] transition-colors flex items-center justify-center shadow-md"
         >
           <ChevronRightIcon />
         </button>
@@ -131,7 +130,7 @@ export function Sidebar({
       </nav>
 
       {/* ───────── Settings pinned at bottom ───────── */}
-      <div className="border-t border-purple-200/70 dark:border-white/10 px-2.5 py-3">
+      <div className="border-t border-[#6B7F67]/35 dark:border-[#1E3A2E] px-2.5 py-3">
         <SidebarLink
           item={{ ...SETTINGS_ITEM, icon: <GearIcon /> }}
           collapsed={collapsed}
@@ -156,7 +155,7 @@ function NavGroup({ items, collapsed }: { items: Item[]; collapsed: boolean }) {
 }
 
 function Divider() {
-  return <hr className="my-3 border-purple-200/70 dark:border-white/10" />;
+  return <hr className="my-3 border-[#6B7F67]/35 dark:border-[#1E3A2E]" />;
 }
 
 function SidebarLink({ item, collapsed }: { item: Item; collapsed: boolean }) {
@@ -167,17 +166,17 @@ function SidebarLink({ item, collapsed }: { item: Item; collapsed: boolean }) {
       title={collapsed ? item.label : undefined}
       className={({ isActive }) =>
         [
-          'group relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition-all',
+          'group relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition-all duration-200',
           isActive
-            ? 'bg-gradient-to-r from-purple-600/20 via-purple-500/15 to-fuchsia-500/10 text-purple-900 dark:text-white border-l-4 border-fuchsia-500 shadow-sm font-bold'
-            : 'text-slate-700 dark:text-gray-300 hover:text-purple-900 dark:hover:text-white hover:bg-purple-500/10 dark:hover:bg-white/5 border border-transparent',
+            ? 'bg-[#3E5A3F] text-[#F1F3EB] border-l-4 border-[#0F1F17] shadow-md shadow-[#0F1F17]/20 dark:bg-[#1E3A2E]/75 dark:text-[#F1F3EB] dark:border-[#C7CBB8] dark:ring-1 dark:ring-[#C7CBB8]/20 font-bold'
+            : 'text-[#3D4337] dark:text-[#C7CBB8]/85 hover:text-[#0F1F17] dark:hover:text-[#F1F3EB] hover:bg-[#3E5A3F]/15 dark:hover:bg-[#1E3A2E]/45 border border-transparent',
           collapsed ? 'justify-center px-0' : '',
         ].join(' ')
       }
     >
       <span
         aria-hidden
-        className="inline-flex h-5 w-5 shrink-0 items-center justify-center text-purple-600 dark:text-purple-400 group-hover:scale-110 transition-transform"
+        className="inline-flex h-5 w-5 shrink-0 items-center justify-center text-current group-hover:scale-110 transition-transform duration-200"
       >
         {item.icon}
       </span>
@@ -279,22 +278,10 @@ function ChevronRightIcon() {
 
 /* ────────────────────── Group lists (icons defined above) ────────────────────── */
 
-const TrophyIcon = () =>
-  svg(
-    'M6 9H4.5a2.5 2.5 0 0 1 0-5H6|M18 9h1.5a2.5 2.5 0 0 0 0-5H18|M4 22h16|M10 14.66V17c0 .55-.45 1-1 1H8v4h8v-4h-1c-.55 0-1-.45-1-1v-2.34|M18 4H6v7a6 6 0 0 0 12 0V4z',
-  );
-
-const AwardIcon = () =>
-  svg(
-    'M12 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12z|M8.21 13.89 7 23l5-3 5 3-1.21-9.12',
-  );
-
 const GROUP_A_ITEMS: Item[] = [
   { ...GROUP_A[0], icon: <HomeIcon /> },
   { ...GROUP_A[1], icon: <ChartIcon /> },
   { ...GROUP_A[2], icon: <SparkleIcon /> },
-  { ...GROUP_A[3], icon: <TrophyIcon /> },
-  { ...GROUP_A[4], icon: <AwardIcon /> },
 ];
 
 const GROUP_B_ITEMS: Item[] = [

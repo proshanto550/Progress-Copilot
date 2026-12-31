@@ -69,18 +69,18 @@ export function ProfileDropdown({
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, y: -16, scale: 0.94 }}
       transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-      className="absolute right-4 top-[calc(100%+12px)] w-[19.5rem] rounded-2xl z-50 p-[1.5px] bg-gradient-to-br from-fuchsia-500/60 via-purple-500/40 to-sky-400/60 shadow-[0_20px_50px_rgba(99,102,241,0.25)] dark:shadow-[0_25px_60px_rgba(0,0,0,0.85)]"
+      className="absolute right-4 top-[calc(100%+12px)] w-[19.5rem] rounded-2xl z-50 p-[1.5px] bg-gradient-to-br from-[#6B7F67]/60 via-[#3E5A3F]/40 to-sky-400/60 shadow-[0_20px_50px_rgba(99,102,241,0.25)] dark:shadow-[0_25px_60px_rgba(0,0,0,0.85)]"
       style={{ transformOrigin: 'top right' }}
     >
-      <div className="relative w-full h-full rounded-[14px] overflow-hidden p-1 bg-gradient-to-b from-slate-50 via-indigo-50/90 to-purple-50 text-slate-900 dark:bg-gradient-to-b dark:from-[#160f2e] dark:via-[#110a24] dark:to-[#0b0718] dark:text-white backdrop-blur-xl border border-purple-200/80 dark:border-purple-500/25">
+      <div className="relative w-full h-full rounded-[14px] overflow-hidden p-1 bg-gradient-to-b from-slate-50 via-[#C7CBB8]/90 to-[#6B7F67]/20 text-slate-900 dark:bg-gradient-to-b dark:from-[#160f2e] dark:via-[#110a24] dark:to-[#0F1F17] dark:text-white backdrop-blur-xl border border-[#6B7F67]/80 dark:border-[#3E5A3F]/25">
         {/* ───── Header ───── */}
         <div className="relative px-5 pt-5 pb-4">
           <div className="flex flex-col items-center text-center">
-            <div className="relative h-16 w-16 shrink-0 rounded-full overflow-hidden border-2 border-purple-500/40 shadow-md">
+            <div className="relative h-16 w-16 shrink-0 rounded-full overflow-hidden border-2 border-[#3E5A3F]/40 shadow-md">
               {avatar ? (
                 <img src={avatar} alt={fullName} className="h-full w-full object-cover" />
               ) : (
-                <div className="h-full w-full flex items-center justify-center bg-gradient-to-tr from-purple-700 via-indigo-600 to-sky-500 text-white font-extrabold text-xl">
+                <div className="h-full w-full flex items-center justify-center bg-gradient-to-tr from-[#3E5A3F] via-[#3E5A3F] to-sky-500 text-white font-extrabold text-xl">
                   {initial}
                 </div>
               )}
@@ -89,7 +89,7 @@ export function ProfileDropdown({
               <div className="font-extrabold text-[15px] text-slate-900 dark:text-white truncate">
                 {fullName}
               </div>
-              <div className="text-xs text-slate-600 dark:text-violet-300/80 truncate mt-0.5 font-medium">
+              <div className="text-xs text-slate-600 dark:text-[#6B7F67]/80 truncate mt-0.5 font-medium">
                 {email}
               </div>
             </div>
@@ -98,7 +98,7 @@ export function ProfileDropdown({
               type="button"
               role="menuitem"
               onClick={go('/dashboard/profile')}
-              className="mt-4 w-full h-10 rounded-xl bg-gradient-to-r from-fuchsia-600 via-purple-600 to-sky-600 text-white text-sm font-bold tracking-wide shadow-md hover:brightness-110 active:scale-[0.98] transition"
+              className="mt-4 w-full h-10 rounded-xl bg-gradient-to-r from-[#3E5A3F] via-[#3E5A3F] to-sky-600 text-white text-sm font-bold tracking-wide shadow-md hover:brightness-110 active:scale-[0.98] transition"
             >
               View Profile
             </button>
@@ -114,10 +114,10 @@ export function ProfileDropdown({
             role="menuitemradio"
             aria-checked={theme === 'dark'}
             onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-            className="w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-lg text-sm text-slate-800 dark:text-white/90 hover:bg-purple-500/10 dark:hover:bg-white/10 transition-colors"
+            className="w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-lg text-sm text-slate-800 dark:text-white/90 hover:bg-[#3E5A3F]/10 dark:hover:bg-white/10 transition-colors"
           >
             <span className="flex items-center gap-3">
-              <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-purple-500/15 dark:bg-white/15 text-purple-700 dark:text-white">
+              <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#3E5A3F]/15 dark:bg-white/15 text-[#3E5A3F] dark:text-white">
                 {theme === 'dark' ? <MoonIcon /> : <SunIcon />}
               </span>
               <span className="font-semibold text-slate-900 dark:text-white">
@@ -126,7 +126,7 @@ export function ProfileDropdown({
             </span>
             <span
               className={`relative inline-flex h-6 w-11 items-center rounded-full p-0.5 transition-colors ${
-                theme === 'dark' ? 'bg-gradient-to-r from-purple-600 to-indigo-600 shadow-glow-indigo' : 'bg-slate-300'
+                theme === 'dark' ? 'bg-gradient-to-r from-[#3E5A3F] to-[#3E5A3F] shadow-glow-indigo' : 'bg-slate-300'
               }`}
             >
               <motion.span
@@ -152,8 +152,8 @@ export function ProfileDropdown({
           <MenuItem onClick={go('/dashboard/ai-assistant')} icon={<SparkIcon />}>
             Edith AI Assistant
           </MenuItem>
-          <MenuItem onClick={go('/dashboard/settings')} icon={<GearIcon />}>
-            Settings
+          <MenuItem onClick={go('/dashboard/achievements')} icon={<AwardIcon />}>
+            Achievements
           </MenuItem>
         </div>
 
@@ -190,7 +190,7 @@ function MenuItem({
   const toneClass =
     tone === 'danger'
       ? 'text-rose-600 dark:text-pink-300 hover:bg-rose-500/10 hover:text-rose-700 dark:hover:bg-pink-500/20 dark:hover:text-white'
-      : 'text-slate-700 dark:text-white/90 hover:bg-purple-500/10 hover:text-slate-900 dark:hover:bg-white/10 dark:hover:text-white';
+      : 'text-slate-700 dark:text-white/90 hover:bg-[#3E5A3F]/10 hover:text-slate-900 dark:hover:bg-white/10 dark:hover:text-white';
   return (
     <button
       type="button"
@@ -201,7 +201,7 @@ function MenuItem({
       {icon && (
         <span
           aria-hidden
-          className="inline-flex h-7 w-7 items-center justify-center rounded-md bg-purple-500/10 dark:bg-white/10 text-purple-700 dark:text-white"
+          className="inline-flex h-7 w-7 items-center justify-center rounded-md bg-[#3E5A3F]/10 dark:bg-white/10 text-[#3E5A3F] dark:text-white"
         >
           {icon}
         </span>
@@ -242,9 +242,9 @@ const SparkIcon = () =>
     'M12 3v4|M12 17v4|M5 12H1|M23 12h-4|M6.34 6.34 4.22 4.22|M19.78 19.78l-2.12-2.12|M6.34 17.66l-2.12 2.12|M19.78 4.22l-2.12 2.12',
     15,
   );
-const GearIcon = () =>
+const AwardIcon = () =>
   svg(
-    'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z|M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z',
+    'M12 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12z|M8.21 13.89 7 23l5-3 5 3-1.21-9.12',
     15,
   );
 const LogoutIcon = () =>

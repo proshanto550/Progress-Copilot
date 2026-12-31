@@ -16,7 +16,7 @@ export function TargetProgressBars({
 }) {
   if (!targets.length) {
     return (
-      <p className="text-sm text-slate-500 dark:text-violet-300/70 italic py-4">{emptyMessage}</p>
+      <p className="text-sm text-slate-500 dark:text-[#6B7F67]/70 italic py-4">{emptyMessage}</p>
     );
   }
 
@@ -29,10 +29,10 @@ export function TargetProgressBars({
           isDone
             ? 'from-emerald-400 to-emerald-600'
             : pct >= 60
-            ? 'from-sky-400 to-indigo-500'
+            ? 'from-sky-400 to-[#6B7F67]'
             : pct >= 30
             ? 'from-amber-400 to-orange-500'
-            : 'from-purple-500 to-fuchsia-600';
+            : 'from-[#3E5A3F] to-[#6B7F67]';
 
         return (
           <Link
@@ -41,7 +41,7 @@ export function TargetProgressBars({
             className={`block group rounded-xl p-3 border transition-all ${
               isDone
                 ? 'bg-slate-100/50 dark:bg-white/[0.01] border-emerald-500/30'
-                : 'bg-slate-50/80 dark:bg-white/[0.02] border-purple-200/50 dark:border-white/5 hover:border-purple-400/50'
+                : 'bg-slate-50/80 dark:bg-white/[0.02] border-[#6B7F67]/50 dark:border-white/5 hover:border-[#6B7F67]/50'
             }`}
             title={t.title}
           >
@@ -50,13 +50,13 @@ export function TargetProgressBars({
                 {isDone ? (
                   <CheckCircle2 size={16} className="text-emerald-500 shrink-0" />
                 ) : (
-                  <TargetIcon size={16} className="text-purple-600 dark:text-fuchsia-400 shrink-0" />
+                  <TargetIcon size={16} className="text-[#3E5A3F] dark:text-[#6B7F67] shrink-0" />
                 )}
                 <span
                   className={`truncate text-sm font-bold transition-colors ${
                     isDone
-                      ? 'line-through text-slate-500 dark:text-violet-300/60'
-                      : 'text-slate-900 dark:text-white group-hover:text-purple-600 dark:group-hover:text-fuchsia-300'
+                      ? 'line-through text-slate-500 dark:text-[#6B7F67]/60'
+                      : 'text-slate-900 dark:text-white group-hover:text-[#3E5A3F] dark:group-hover:text-[#6B7F67]'
                   }`}
                 >
                   {t.title}
@@ -76,7 +76,7 @@ export function TargetProgressBars({
                   {t.priority}
                 </span>
 
-                <span className="text-xs font-bold tabular-nums text-slate-500 dark:text-violet-300/70">
+                <span className="text-xs font-bold tabular-nums text-slate-500 dark:text-[#6B7F67]/70">
                   {t.doneTotal}/{t.taskTotal} ({pct}%)
                 </span>
               </div>

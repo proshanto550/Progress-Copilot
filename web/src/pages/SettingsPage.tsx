@@ -200,11 +200,11 @@ export function SettingsPage() {
   return (
     <div className="space-y-6 max-w-5xl mx-auto">
       {/* Header Bar */}
-      <div className="rounded-2xl border border-purple-200/80 dark:border-cardBorder bg-gradient-to-br from-slate-50/95 via-indigo-50/70 to-purple-50/60 dark:from-[#160e2e]/90 dark:to-[#0c071a]/95 p-5 sm:p-6 shadow-md">
+      <div className="rounded-2xl border border-[#6B7F67]/80 dark:border-cardBorder bg-gradient-to-br from-slate-50/95 via-[#C7CBB8]/70 dark:via-[#1B3328] to-[#6B7F67]/20 dark:from-[#1E3A2E] dark:to-[#162B22] p-5 sm:p-6 shadow-md">
         <h1 className="text-2xl font-black text-slate-900 dark:text-white flex items-center gap-2">
-          <Sliders className="text-purple-600 dark:text-fuchsia-400" size={26} /> Application Settings
+          <Sliders className="text-[#3E5A3F] dark:text-[#6B7F67]" size={26} /> Application Settings
         </h1>
-        <p className="text-xs sm:text-sm text-slate-600 dark:text-violet-300/80 mt-1">
+        <p className="text-xs sm:text-sm text-slate-600 dark:text-[#6B7F67]/80 mt-1">
           Manage your app preferences, notifications, integrations, and account safety.
         </p>
       </div>
@@ -241,7 +241,7 @@ export function SettingsPage() {
         </aside>
 
         {/* Right Content View */}
-        <main className="flex-1 rounded-2xl border border-purple-200/80 dark:border-cardBorder bg-gradient-to-br from-slate-50/95 via-indigo-50/70 to-purple-50/60 dark:from-[#160e2e]/90 dark:to-[#0c071a]/95 p-6 sm:p-8 shadow-md">
+        <main className="flex-1 rounded-2xl border border-[#6B7F67]/80 dark:border-cardBorder bg-gradient-to-br from-slate-50/95 via-[#C7CBB8]/70 dark:via-[#1B3328] to-[#6B7F67]/20 dark:from-[#1E3A2E] dark:to-[#162B22] p-6 sm:p-8 shadow-md">
           {isLoading && (
             <div className="space-y-4 py-8">
               {[1, 2, 3].map((i) => (
@@ -263,7 +263,7 @@ export function SettingsPage() {
                 >
                   <div>
                     <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-1">Theme Mode</h2>
-                    <p className="text-xs text-slate-500 dark:text-violet-300/70 mb-4">
+                    <p className="text-xs text-slate-500 dark:text-[#6B7F67]/70 mb-4">
                       Select your preferred UI appearance theme.
                     </p>
                     <div className="grid grid-cols-2 gap-4">
@@ -272,8 +272,8 @@ export function SettingsPage() {
                         onClick={() => handleThemeChange('light')}
                         className={`p-4 rounded-xl border flex flex-col items-center justify-center gap-2 transition-all transform active:scale-95 font-bold text-sm ${
                           activeTheme === 'light'
-                            ? 'bg-gradient-to-br from-indigo-600 to-purple-600 text-white border-purple-500 shadow-glow-indigo ring-2 ring-purple-400'
-                            : 'border-slate-300 dark:border-cardBorder text-slate-700 dark:text-violet-200 hover:bg-purple-500/10 bg-white dark:bg-[#161F30]'
+                            ? 'bg-gradient-to-br from-indigo-600 to-[#6B7F67] text-white border-[#3E5A3F] shadow-glow-indigo ring-2 ring-[#6B7F67]'
+                            : 'border-slate-300 dark:border-cardBorder text-slate-700 dark:text-[#C7CBB8] hover:bg-[#3E5A3F]/10 bg-white dark:bg-[#161F30]'
                         }`}
                       >
                         <Sun size={24} className={activeTheme === 'light' ? 'text-amber-300' : 'text-amber-500'} />
@@ -286,22 +286,22 @@ export function SettingsPage() {
                         onClick={() => handleThemeChange('dark')}
                         className={`p-4 rounded-xl border flex flex-col items-center justify-center gap-2 transition-all transform active:scale-95 font-bold text-sm ${
                           activeTheme === 'dark'
-                            ? 'bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-600 text-white border-purple-500 shadow-glow-purple ring-2 ring-purple-400'
-                            : 'border-slate-300 dark:border-cardBorder text-slate-700 dark:text-violet-200 hover:bg-purple-500/10 bg-white dark:bg-[#161F30]'
+                            ? 'bg-gradient-to-br from-indigo-600 via-[#3E5A3F] to-pink-600 text-white border-[#3E5A3F] shadow-glow-purple ring-2 ring-[#6B7F67]'
+                            : 'border-slate-300 dark:border-cardBorder text-slate-700 dark:text-[#C7CBB8] hover:bg-[#3E5A3F]/10 bg-white dark:bg-[#161F30]'
                         }`}
                       >
-                        <Moon size={24} className={activeTheme === 'dark' ? 'text-purple-200' : 'text-purple-400'} />
+                        <Moon size={24} className={activeTheme === 'dark' ? 'text-[#C7CBB8]' : 'text-[#6B7F67]'} />
                         <span>Dark Mode</span>
                         <span className="text-[10px] opacity-80 font-normal">Deep Obsidian & Neon Glows</span>
                       </button>
                     </div>
                   </div>
 
-                  <div className="pt-6 border-t border-purple-200/60 dark:border-cardBorder/40">
+                  <div className="pt-6 border-t border-[#6B7F67]/60 dark:border-cardBorder/40">
                     <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-1 flex items-center gap-2">
-                      <Globe size={20} className="text-purple-600 dark:text-fuchsia-400" /> Timezone Setting
+                      <Globe size={20} className="text-[#3E5A3F] dark:text-[#6B7F67]" /> Timezone Setting
                     </h2>
-                    <p className="text-xs text-slate-500 dark:text-violet-300/70 mb-4">
+                    <p className="text-xs text-slate-500 dark:text-[#6B7F67]/70 mb-4">
                       Ensure your reminders and target deadlines trigger at the exact right local time.
                     </p>
 
@@ -309,7 +309,7 @@ export function SettingsPage() {
                       <select
                         value={settings.timezone}
                         onChange={(e) => updateMutation.mutate({ timezone: e.target.value })}
-                        className="w-full sm:flex-1 rounded-xl bg-slate-100 dark:bg-[#0c0a17] border border-purple-200 dark:border-cardBorder px-4 py-2.5 text-slate-900 dark:text-white font-medium text-sm focus:outline-none focus:border-purple-500 transition"
+                        className="w-full sm:flex-1 rounded-xl bg-slate-100 dark:bg-[#0c0a17] border border-[#6B7F67]/50 dark:border-cardBorder px-4 py-2.5 text-slate-900 dark:text-white font-medium text-sm focus:outline-none focus:border-[#3E5A3F] transition"
                       >
                         {COMMON_TIMEZONES.map((tz) => (
                           <option key={tz} value={tz}>
@@ -321,7 +321,7 @@ export function SettingsPage() {
                       <button
                         type="button"
                         onClick={handleAutoDetectTimezone}
-                        className="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-purple-500/15 hover:bg-purple-500/25 text-purple-700 dark:text-fuchsia-300 font-bold text-xs transition border border-purple-500/20 shrink-0"
+                        className="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-[#3E5A3F]/15 hover:bg-[#3E5A3F]/25 text-[#3E5A3F] dark:text-[#6B7F67] font-bold text-xs transition border border-[#3E5A3F]/20 shrink-0"
                       >
                         Auto-Detect Timezone
                       </button>
@@ -340,7 +340,7 @@ export function SettingsPage() {
                   className="space-y-6"
                 >
                   <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-1">Notification Preferences</h2>
-                  <p className="text-xs text-slate-500 dark:text-violet-300/70 mb-6">
+                  <p className="text-xs text-slate-500 dark:text-[#6B7F67]/70 mb-6">
                     Control how and when Progress Copilot alerts you.
                   </p>
 
@@ -382,15 +382,15 @@ export function SettingsPage() {
                   className="space-y-6"
                 >
                   {/* GitHub Card */}
-                  <div className="p-5 rounded-2xl bg-white/70 dark:bg-white/[0.02] border border-purple-200/80 dark:border-cardBorder space-y-4">
+                  <div className="p-5 rounded-2xl bg-white/70 dark:bg-white/[0.02] border border-[#6B7F67]/80 dark:border-cardBorder space-y-4">
                     <div className="flex items-center justify-between gap-4">
                       <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-xl bg-purple-600 text-white flex items-center justify-center shadow-md">
+                        <div className="w-10 h-10 rounded-xl bg-[#3E5A3F] text-white flex items-center justify-center shadow-md">
                           <GithubIcon size={22} />
                         </div>
                         <div>
                           <h3 className="font-bold text-base text-slate-900 dark:text-white">GitHub Integration</h3>
-                          <p className="text-xs text-slate-500 dark:text-violet-300/70">
+                          <p className="text-xs text-slate-500 dark:text-[#6B7F67]/70">
                             {settings.githubConnected
                               ? `Connected as @${settings.githubHandle}`
                               : 'Not connected to any GitHub profile'}
@@ -408,7 +408,7 @@ export function SettingsPage() {
                           {disconnectGithubMutation.isPending ? <Loader2 size={14} className="animate-spin" /> : 'Disconnect'}
                         </button>
                       ) : (
-                        <span className="text-xs font-semibold text-slate-400 dark:text-violet-300/50">
+                        <span className="text-xs font-semibold text-slate-400 dark:text-[#6B7F67]/50">
                           Use Projects page to connect
                         </span>
                       )}
@@ -416,21 +416,21 @@ export function SettingsPage() {
                   </div>
 
                   {/* AI Assistant (Edith) Card */}
-                  <div className="p-5 rounded-2xl bg-white/70 dark:bg-white/[0.02] border border-purple-200/80 dark:border-cardBorder space-y-5">
+                  <div className="p-5 rounded-2xl bg-white/70 dark:bg-white/[0.02] border border-[#6B7F67]/80 dark:border-cardBorder space-y-5">
                     <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-fuchsia-600 to-indigo-600 text-white flex items-center justify-center shadow-md">
+                      <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#3E5A3F] to-[#3E5A3F] text-white flex items-center justify-center shadow-md">
                         <Cpu size={22} />
                       </div>
                       <div>
                         <h3 className="font-bold text-base text-slate-900 dark:text-white">Edith AI Assistant Settings</h3>
-                        <p className="text-xs text-slate-500 dark:text-violet-300/70">
+                        <p className="text-xs text-slate-500 dark:text-[#6B7F67]/70">
                           Customize your AI Copilot responses and voice mode.
                         </p>
                       </div>
                     </div>
 
                     <ToggleCard
-                      icon={<Mic size={18} className="text-purple-500" />}
+                      icon={<Mic size={18} className="text-[#3E5A3F] dark:text-[#C7CBB8]" />}
                       title="AI Voice Mode"
                       subtitle="Allow Edith AI assistant to answer using voice speech output."
                       checked={aiVoiceMode}
@@ -438,7 +438,7 @@ export function SettingsPage() {
                     />
 
                     <div>
-                      <label className="block text-xs font-bold text-slate-600 dark:text-violet-300/80 mb-2 flex items-center gap-1.5">
+                      <label className="block text-xs font-bold text-slate-600 dark:text-[#6B7F67]/80 mb-2 flex items-center gap-1.5">
                         <MessageSquare size={14} /> AI Response Style
                       </label>
                       <div className="grid grid-cols-3 gap-3">
@@ -449,8 +449,8 @@ export function SettingsPage() {
                             onClick={() => setAiPromptStyle(style)}
                             className={`py-2 rounded-xl text-xs font-bold capitalize transition border ${
                               aiPromptStyle === style
-                                ? 'bg-purple-600 text-white border-purple-600 shadow-sm'
-                                : 'border-purple-200 dark:border-cardBorder text-slate-700 dark:text-violet-200 hover:bg-purple-500/10'
+                                ? 'bg-[#3E5A3F] text-white border-purple-600 shadow-sm'
+                                : 'border-[#6B7F67]/50 dark:border-cardBorder text-slate-700 dark:text-[#C7CBB8] hover:bg-[#3E5A3F]/10'
                             }`}
                           >
                             {style}
@@ -472,18 +472,18 @@ export function SettingsPage() {
                   className="space-y-6"
                 >
                   {/* Export Data */}
-                  <div className="p-5 rounded-2xl bg-white/70 dark:bg-white/[0.02] border border-purple-200/80 dark:border-cardBorder space-y-3">
+                  <div className="p-5 rounded-2xl bg-white/70 dark:bg-white/[0.02] border border-[#6B7F67]/80 dark:border-cardBorder space-y-3">
                     <h3 className="font-bold text-base text-slate-900 dark:text-white flex items-center gap-2">
-                      <Download size={18} className="text-purple-600 dark:text-fuchsia-400" /> Export Personal Data
+                      <Download size={18} className="text-[#3E5A3F] dark:text-[#6B7F67]" /> Export Personal Data
                     </h3>
-                    <p className="text-xs text-slate-500 dark:text-violet-300/70 leading-relaxed">
+                    <p className="text-xs text-slate-500 dark:text-[#6B7F67]/70 leading-relaxed">
                       Download a complete backup JSON file containing all your targets, tasks, study notes, courses, reminders, and profile records.
                     </p>
                     <button
                       type="button"
                       onClick={() => exportMutation.mutate()}
                       disabled={exportMutation.isPending}
-                      className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-sky-600 text-white text-xs font-bold shadow-md hover:brightness-110 active:scale-[0.98] disabled:opacity-50 inline-flex items-center gap-2 transition"
+                      className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#3E5A3F] to-sky-600 text-white text-xs font-bold shadow-md hover:brightness-110 active:scale-[0.98] disabled:opacity-50 inline-flex items-center gap-2 transition"
                     >
                       {exportMutation.isPending ? <Loader2 size={16} className="animate-spin" /> : <Download size={16} />}
                       Export My Data (JSON)
@@ -522,7 +522,7 @@ export function SettingsPage() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.9, y: 15 }}
               transition={{ duration: 0.2 }}
-              className="w-full max-w-md rounded-2xl border-2 border-rose-500/40 bg-gradient-to-b from-slate-50 via-rose-50/50 to-purple-50 dark:from-[#1d0b17] dark:via-[#150711] dark:to-[#0b0617] p-6 shadow-2xl space-y-5"
+              className="w-full max-w-md rounded-2xl border-2 border-rose-500/40 bg-gradient-to-b from-slate-50 via-rose-50/50 to-[#6B7F67]/20 dark:from-[#1d0b17] dark:via-[#150711] dark:to-[#0b0617] p-6 shadow-2xl space-y-5"
             >
               <div className="flex items-center justify-between pb-3 border-b border-rose-500/20">
                 <h3 className="text-xl font-bold text-rose-600 dark:text-rose-400 flex items-center gap-2">
@@ -543,7 +543,7 @@ export function SettingsPage() {
 
               <div className="space-y-3">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 dark:text-violet-200 mb-1">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-[#C7CBB8] mb-1">
                     Your Password
                   </label>
                   <input
@@ -557,7 +557,7 @@ export function SettingsPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 dark:text-violet-200 mb-1">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-[#C7CBB8] mb-1">
                     Type "DELETE" to confirm
                   </label>
                   <input
@@ -575,7 +575,7 @@ export function SettingsPage() {
                 <button
                   type="button"
                   onClick={() => setDeleteModalOpen(false)}
-                  className="px-4 py-2 rounded-xl border border-slate-300 dark:border-cardBorder text-slate-700 dark:text-violet-200 text-xs font-bold hover:bg-slate-500/10"
+                  className="px-4 py-2 rounded-xl border border-slate-300 dark:border-cardBorder text-slate-700 dark:text-[#C7CBB8] text-xs font-bold hover:bg-slate-500/10"
                 >
                   Cancel
                 </button>
@@ -624,10 +624,10 @@ function TabButton({
         active
           ? danger
             ? 'bg-rose-600 text-white shadow-md'
-            : 'bg-purple-600 text-white shadow-md'
+            : 'bg-[#3E5A3F] text-white shadow-md'
           : danger
           ? 'text-rose-600 dark:text-rose-400 hover:bg-rose-500/10 border border-rose-500/20'
-          : 'text-slate-700 dark:text-violet-200 hover:bg-purple-500/10 border border-purple-200/50 dark:border-white/5'
+          : 'text-slate-700 dark:text-[#C7CBB8] hover:bg-[#3E5A3F]/10 border border-[#6B7F67]/50 dark:border-white/5'
       }`}
     >
       <span className="shrink-0">{icon}</span>
@@ -650,14 +650,14 @@ function ToggleCard({
   onChange: () => void;
 }) {
   return (
-    <div className="flex items-center justify-between gap-4 p-4 rounded-xl bg-white/70 dark:bg-white/[0.02] border border-purple-200/80 dark:border-cardBorder">
+    <div className="flex items-center justify-between gap-4 p-4 rounded-xl bg-white/70 dark:bg-white/[0.02] border border-[#6B7F67]/80 dark:border-cardBorder">
       <div className="flex items-center gap-3 min-w-0">
-        <div className="w-9 h-9 rounded-xl bg-purple-500/10 flex items-center justify-center shrink-0">
+        <div className="w-9 h-9 rounded-xl bg-[#3E5A3F]/10 flex items-center justify-center shrink-0">
           {icon}
         </div>
         <div className="min-w-0">
           <h4 className="font-bold text-sm text-slate-900 dark:text-white truncate">{title}</h4>
-          <p className="text-xs text-slate-500 dark:text-violet-300/70 truncate">{subtitle}</p>
+          <p className="text-xs text-slate-500 dark:text-[#6B7F67]/70 truncate">{subtitle}</p>
         </div>
       </div>
 
@@ -667,7 +667,7 @@ function ToggleCard({
         aria-checked={checked}
         onClick={onChange}
         className={`w-12 h-6 rounded-full p-1 transition-colors duration-200 relative shrink-0 cursor-pointer ${
-          checked ? 'bg-purple-600' : 'bg-slate-300 dark:bg-white/20'
+          checked ? 'bg-[#3E5A3F]' : 'bg-slate-300 dark:bg-white/20'
         }`}
       >
         <motion.div

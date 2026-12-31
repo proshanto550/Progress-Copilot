@@ -115,7 +115,26 @@ export type UpdateTaskInput = Partial<CreateTaskInput>;
 
 export type TargetSubTaskSeed = {
   title: string;
+  description?: string | null;
   deadline?: Date | string | null;
+  priority?: Priority;
+  order?: number;
+  dependsOnOrders?: number[];
+};
+
+export type GeneratedSubTaskPreview = {
+  order: number;
+  title: string;
+  description: string;
+  suggestedDeadline: string | null;
+  suggestedPriority: Priority;
+  estimatedDuration: string | null;
+  dependsOnOrders: number[];
+};
+
+export type AutoGenerateTasksResponse = {
+  deadlineWarning: string | null;
+  tasks: GeneratedSubTaskPreview[];
 };
 
 export type CreateTargetInput = {

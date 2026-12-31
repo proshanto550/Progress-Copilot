@@ -19,7 +19,7 @@ export function FloatingFocusWidget() {
 
   const modeBg =
     mode === 'work'
-      ? 'bg-purple-600'
+      ? 'bg-[#3E5A3F]'
       : mode === 'shortBreak'
       ? 'bg-emerald-600'
       : 'bg-sky-600';
@@ -34,11 +34,11 @@ export function FloatingFocusWidget() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 15, scale: 0.9 }}
             transition={{ duration: 0.2 }}
-            className="mb-3 w-72 rounded-2xl border border-purple-200/80 dark:border-cardBorder bg-white/95 dark:bg-[#160e2e]/95 backdrop-blur-xl p-4 shadow-2xl text-slate-900 dark:text-white"
+            className="mb-3 w-72 rounded-2xl border border-[#6B7F67]/80 dark:border-cardBorder bg-white/95 dark:bg-[#1E3A2E]/95 backdrop-blur-xl p-4 shadow-2xl text-slate-900 dark:text-white"
           >
-            <div className="flex items-center justify-between pb-2 border-b border-purple-200/60 dark:border-cardBorder/40 mb-3">
+            <div className="flex items-center justify-between pb-2 border-b border-[#6B7F67]/60 dark:border-cardBorder/40 mb-3">
               <div className="flex items-center gap-2">
-                <Brain className="text-purple-600 dark:text-fuchsia-400" size={18} />
+                <Brain className="text-[#3E5A3F] dark:text-[#6B7F67]" size={18} />
                 <span className="font-extrabold text-xs tracking-wide">Focus Timer</span>
               </div>
 
@@ -57,7 +57,7 @@ export function FloatingFocusWidget() {
                 type="button"
                 onClick={() => setMode('work')}
                 className={`py-1 rounded-lg transition ${
-                  mode === 'work' ? 'bg-purple-600 text-white shadow-sm' : 'text-slate-500 dark:text-violet-300/70'
+                  mode === 'work' ? 'bg-[#3E5A3F] text-white shadow-sm' : 'text-slate-500 dark:text-[#6B7F67]/70'
                 }`}
               >
                 Work
@@ -66,7 +66,7 @@ export function FloatingFocusWidget() {
                 type="button"
                 onClick={() => setMode('shortBreak')}
                 className={`py-1 rounded-lg transition ${
-                  mode === 'shortBreak' ? 'bg-emerald-600 text-white shadow-sm' : 'text-slate-500 dark:text-violet-300/70'
+                  mode === 'shortBreak' ? 'bg-emerald-600 text-white shadow-sm' : 'text-slate-500 dark:text-[#6B7F67]/70'
                 }`}
               >
                 Break
@@ -75,7 +75,7 @@ export function FloatingFocusWidget() {
                 type="button"
                 onClick={() => setMode('longBreak')}
                 className={`py-1 rounded-lg transition ${
-                  mode === 'longBreak' ? 'bg-sky-600 text-white shadow-sm' : 'text-slate-500 dark:text-violet-300/70'
+                  mode === 'longBreak' ? 'bg-sky-600 text-white shadow-sm' : 'text-slate-500 dark:text-[#6B7F67]/70'
                 }`}
               >
                 Rest
@@ -87,7 +87,7 @@ export function FloatingFocusWidget() {
               <div className="font-black text-3xl font-mono tracking-tight text-slate-900 dark:text-white">
                 {formattedTime}
               </div>
-              <div className="text-[10px] text-purple-600 dark:text-fuchsia-300 font-bold uppercase tracking-wider mt-0.5">
+              <div className="text-[10px] text-[#3E5A3F] dark:text-[#6B7F67] font-bold uppercase tracking-wider mt-0.5">
                 {mode === 'work' ? '+2 pts upon completion' : 'Resting'}
               </div>
             </div>
@@ -105,7 +105,7 @@ export function FloatingFocusWidget() {
               <button
                 type="button"
                 onClick={stop}
-                className="p-2 rounded-xl border border-purple-200 dark:border-cardBorder text-slate-500 dark:text-violet-300 hover:text-slate-900 dark:hover:text-white transition"
+                className="p-2 rounded-xl border border-[#6B7F67]/50 dark:border-cardBorder text-slate-500 dark:text-[#6B7F67] hover:text-slate-900 dark:hover:text-white transition"
               >
                 <RotateCcw size={14} />
               </button>
@@ -139,7 +139,7 @@ export function FloatingFocusWidget() {
         whileTap={{ scale: 0.96 }}
         onClick={() => setIsExpanded((prev) => !prev)}
         className={`px-4 py-2.5 rounded-full shadow-2xl border border-white/20 text-white font-bold text-xs flex items-center gap-2.5 backdrop-blur-xl ${
-          isRunning ? 'bg-gradient-to-r from-purple-600 via-fuchsia-600 to-indigo-600 animate-pulse' : 'bg-slate-900/90 dark:bg-purple-950/90'
+          isRunning ? 'bg-gradient-to-r from-[#3E5A3F] via-[#6B7F67] to-[#3E5A3F] animate-pulse' : 'bg-slate-900/90 dark:bg-purple-950/90'
         }`}
       >
         <div className="relative flex items-center justify-center">

@@ -17,6 +17,9 @@ export const GROUP_A: NavItem[] = [
   { to: '/dashboard', label: 'Dashboard', end: true },
   { to: '/dashboard/my-progress', label: 'My Progress' },
   { to: '/dashboard/ai-assistant', label: 'AI Assistant' },
+];
+
+export const PROFILE_MENU_ITEMS: NavItem[] = [
   { to: '/dashboard/leaderboard', label: 'Leaderboard' },
   { to: '/dashboard/achievements', label: 'Achievements' },
 ];
@@ -44,6 +47,7 @@ export const SETTINGS_ITEM: NavItem = {
 
 export const ALL_NAV_ITEMS: NavItem[] = [
   ...GROUP_A,
+  ...PROFILE_MENU_ITEMS,
   ...GROUP_B,
   ...GROUP_C,
   SETTINGS_ITEM,

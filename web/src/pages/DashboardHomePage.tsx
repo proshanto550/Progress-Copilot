@@ -16,6 +16,7 @@ import { useDashboard } from '../modules/dashboard/useDashboard';
 import { useTasks } from '../modules/tasks/useTasks';
 import { useTaskRecommendations } from '../modules/ai/useAi';
 import { DashboardCard } from '../components/dashboard/DashboardCard';
+import { LazyBox } from '../components/ui/LazySection';
 import { ContributionGrid } from '../components/dashboard/ContributionGrid';
 import { ProgressScore, ProductivityScore } from '../components/dashboard/ProductivityScore';
 import { TargetProgressBars } from '../components/dashboard/TargetProgressBars';
@@ -112,37 +113,37 @@ export function DashboardHomePage() {
   return (
     <div className="space-y-6">
       {/* ─── Premium Profile & Progress Score Banner (Reports-style) ─────────────────────────────────────────── */}
-      <div className="rounded-2xl border border-purple-200/80 dark:border-cardBorder bg-gradient-to-br from-slate-50/95 via-indigo-50/70 to-purple-50/60 dark:from-[#160e2e]/90 dark:to-[#0c071a]/95 p-6 shadow-md flex flex-col lg:flex-row items-center justify-center gap-8 lg:gap-20 xl:gap-32">
+      <div className="rounded-2xl border border-[#6B7F67]/80 dark:border-cardBorder bg-gradient-to-br from-slate-50/95 via-[#C7CBB8]/70 dark:via-[#1B3328] to-[#6B7F67]/20 dark:from-[#1E3A2E] dark:to-[#162B22] p-6 shadow-md flex flex-col lg:flex-row items-center justify-center gap-8 lg:gap-20 xl:gap-32">
         <div className="flex flex-col sm:flex-row items-center gap-5 text-center sm:text-left">
           {avatar ? (
             <img
               src={avatar}
               alt={user?.fullName || dashUser.fullName}
-              className="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover border-2 border-purple-400 shadow-md shrink-0"
+              className="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover border-2 border-[#6B7F67] shadow-md shrink-0"
             />
           ) : (
-            <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-gradient-to-tr from-purple-700 via-indigo-600 to-pink-500 text-white font-black text-2xl flex items-center justify-center shadow-md shrink-0">
+            <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-gradient-to-tr from-[#3E5A3F] via-[#3E5A3F] to-[#6B7F67] text-white font-black text-2xl flex items-center justify-center shadow-md shrink-0">
               {initial}
             </div>
           )}
           <div>
-            <span className="text-xs uppercase font-extrabold tracking-wider text-purple-600 dark:text-fuchsia-400">
+            <span className="text-xs uppercase font-extrabold tracking-wider text-[#3E5A3F] dark:text-[#6B7F67]">
               {dashUser.role || 'Official Progress Candidate'}
             </span>
             <h1 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white mt-0.5">
               {user?.fullName || dashUser.fullName}
             </h1>
-            <p className="text-xs text-slate-500 dark:text-violet-300/80 mt-0.5 font-medium">
+            <p className="text-xs text-slate-500 dark:text-[#6B7F67]/80 mt-0.5 font-medium">
               {user?.email || dashUser.email}
             </p>
 
             <div className="flex items-center justify-center sm:justify-start gap-3 mt-3">
-              <div className="px-3.5 py-1.5 rounded-xl bg-purple-500/15 border border-purple-500/20 text-center">
+              <div className="px-3.5 py-1.5 rounded-xl bg-[#3E5A3F]/15 border border-[#3E5A3F]/20 text-center">
                 <span className="text-xs font-black text-orange-600 dark:text-orange-400 inline-flex items-center gap-1">
                   <Flame size={14} /> {dashUser.dailyStreak} Days Streak
                 </span>
               </div>
-              <div className="px-3.5 py-1.5 rounded-xl bg-purple-500/15 border border-purple-500/20 text-center">
+              <div className="px-3.5 py-1.5 rounded-xl bg-[#3E5A3F]/15 border border-[#3E5A3F]/20 text-center">
                 <span className="text-xs font-black text-amber-600 dark:text-amber-400 inline-flex items-center gap-1">
                   <Star size={14} /> {dashUser.points} Points
                 </span>
@@ -152,15 +153,15 @@ export function DashboardHomePage() {
         </div>
 
         {/* ─── Progress Score (Old Ring) ─── */}
-        <div className="flex items-center gap-4 bg-white/70 dark:bg-white/[0.03] p-4 rounded-2xl border border-purple-200/60 dark:border-white/10 shadow-sm shrink-0">
+        <div className="flex items-center gap-4 bg-white/70 dark:bg-white/[0.03] p-4 rounded-2xl border border-[#6B7F67]/60 dark:border-white/10 shadow-sm shrink-0">
           <ProgressScore
             score={progressScoreVal}
             subtitle={`${dashUser.points} pts earned`}
           >
-            <div className="text-xs font-black uppercase tracking-wider text-purple-700 dark:text-fuchsia-400 flex items-center gap-1">
+            <div className="text-xs font-black uppercase tracking-wider text-[#3E5A3F] dark:text-[#6B7F67] flex items-center gap-1">
               <Zap size={14} /> Progress Score
             </div>
-            <div className="text-xs text-slate-600 dark:text-violet-200 mt-0.5 font-medium">
+            <div className="text-xs text-slate-600 dark:text-[#C7CBB8] mt-0.5 font-medium">
               {progressScoreVal >= 80 ? 'Mastery Pace' : progressScoreVal >= 50 ? 'Steady Growth' : 'Getting Started'}
             </div>
           </ProgressScore>
@@ -168,57 +169,62 @@ export function DashboardHomePage() {
       </div>
 
       {/* ─── Productivity Score (100-Point Gauge) ─── */}
-      <div className="rounded-2xl border border-purple-200/80 dark:border-cardBorder bg-gradient-to-br from-fuchsia-500/5 via-purple-500/5 to-indigo-500/5 dark:from-[#210d3d]/60 dark:to-[#0f0a24]/80 p-6 lg:px-12 xl:px-16 shadow-sm">
-        <div className="max-w-4xl mx-auto w-full">
-          <ProductivityScore
-            score={dashUser.productivityScore ?? 0}
-            breakdown={dashUser.scoreBreakdown}
-            subtitle={`${dashUser.points} total pts earned`}
-          >
-            <div className="text-xs font-black uppercase tracking-wider text-purple-700 dark:text-fuchsia-400 flex items-center gap-1">
-              <Zap size={14} /> Productivity Score
-            </div>
-            <div className="text-xs text-slate-600 dark:text-violet-200 mt-0.5 font-medium">
-              Completion (50%) + Priority (30%) + Streak (20%)
-            </div>
-          </ProductivityScore>
+      <LazyBox skeletonHeight="h-44">
+        <div className="rounded-2xl border border-[#3E5A3F]/25 dark:border-[#6B7F67]/15 bg-gradient-to-br from-[#C7CBB8]/40 via-[#6B7F67]/15 to-[#3E5A3F]/10 dark:from-[#3E5A3F]/45 dark:to-[#0F1F17]/85 p-6 lg:px-12 xl:px-16 shadow-sm">
+          <div className="max-w-4xl mx-auto w-full">
+            <ProductivityScore
+              score={dashUser.productivityScore ?? 0}
+              breakdown={dashUser.scoreBreakdown}
+              subtitle={`${dashUser.points} total pts earned`}
+            >
+              <div className="text-xs font-black uppercase tracking-wider text-[#3E5A3F] dark:text-[#6B7F67] flex items-center gap-1">
+                <Zap size={14} /> Productivity Score
+              </div>
+              <div className="text-xs text-[#3E5A3F] dark:text-[#6B7F67] mt-0.5 font-medium">
+                Completion (50%) + Priority (30%) + Streak (20%)
+              </div>
+            </ProductivityScore>
+          </div>
         </div>
-      </div>
+      </LazyBox>
 
       {/* ─── Active Targets ─── */}
-      <DashboardCard
-        title="Active Targets"
-        subtitle="Key milestones & sub-task progress."
-        action={
-          <Link
-            to="/dashboard/targets"
-            className="text-xs font-bold text-purple-600 dark:text-fuchsia-400 hover:underline transition"
-          >
-            View all →
-          </Link>
-        }
-      >
-        <TargetProgressBars
-          targets={topTargets}
-          emptyMessage="No active targets. Create one to start tracking."
-        />
-      </DashboardCard>
+      <LazyBox skeletonHeight="h-52" delay={0.04}>
+        <DashboardCard
+          title="Active Targets"
+          subtitle="Key milestones & sub-task progress."
+          action={
+            <Link
+              to="/dashboard/targets"
+              className="text-xs font-bold text-[#3E5A3F] dark:text-[#6B7F67] hover:underline transition"
+            >
+              View all →
+            </Link>
+          }
+        >
+          <TargetProgressBars
+            targets={topTargets}
+            emptyMessage="No active targets. Create one to start tracking."
+          />
+        </DashboardCard>
+      </LazyBox>
 
       {/* ─── Recent Tasks ─── */}
-      <DashboardCard
-        title="Recent Tasks"
-        subtitle="Recent standalone and target sub-tasks."
+      <LazyBox skeletonHeight="h-56" delay={0.06}>
+        <DashboardCard
+          title="Recent Tasks"
+          subtitle="Recent standalone and target sub-tasks."
         action={
           <Link
             to="/dashboard/tasks"
-            className="text-xs font-bold text-purple-600 dark:text-fuchsia-400 hover:underline transition"
+            className="text-xs font-bold text-[#3E5A3F] dark:text-[#6B7F67] hover:underline transition"
           >
             View all tasks →
           </Link>
         }
       >
         {pendingTasks.length === 0 ? (
-          <p className="text-sm text-slate-500 dark:text-violet-300/70 italic py-4">
+          <p className="text-sm text-slate-500 dark:text-[#6B7F67]/70 italic py-4">
             No tasks found. Create a task in the Tasks section!
           </p>
         ) : (
@@ -232,7 +238,7 @@ export function DashboardHomePage() {
                   className={`flex items-center justify-between gap-3 rounded-xl p-2.5 border transition ${
                     strikethrough
                       ? 'bg-slate-100/50 dark:bg-white/[0.01] border-slate-200 dark:border-white/5 opacity-70'
-                      : 'bg-slate-50/80 dark:bg-white/[0.02] border-purple-200/50 dark:border-white/5 hover:border-purple-400/50'
+                      : 'bg-slate-50/80 dark:bg-white/[0.02] border-[#6B7F67]/50 dark:border-white/5 hover:border-[#6B7F67]/50'
                   }`}
                 >
                   <div className="flex items-center gap-3 min-w-0">
@@ -273,7 +279,7 @@ export function DashboardHomePage() {
                     <span
                       className={`text-sm font-semibold truncate ${
                         strikethrough
-                          ? 'line-through text-slate-400 dark:text-violet-300/40'
+                          ? 'line-through text-slate-400 dark:text-[#6B7F67]/40'
                           : 'text-slate-900 dark:text-white'
                       }`}
                     >
@@ -300,8 +306,10 @@ export function DashboardHomePage() {
           <p className="text-xs text-rose-500 mt-2">{toggleError}</p>
         )}
       </DashboardCard>
+      </LazyBox>
 
       {/* ─── Recommended Next Tasks (Edith AI) ─────────────────────────── */}
+      <LazyBox skeletonHeight="h-44" delay={0.08}>
       <DashboardCard
         title="Recommended Next Tasks"
         subtitle="Edith analyzes deadlines, target priority, and task dependencies to suggest what to tackle next."
@@ -310,7 +318,7 @@ export function DashboardHomePage() {
             type="button"
             onClick={() => recMut.mutate()}
             disabled={recMut.isPending}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-purple-600 to-fuchsia-600 px-3.5 py-1.5 text-xs font-bold text-white shadow hover:from-purple-500 hover:to-fuchsia-500 transition disabled:opacity-60"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#3E5A3F] to-[#6B7F67] px-3.5 py-1.5 text-xs font-bold text-white shadow hover:from-[#3E5A3F] hover:to-[#6B7F67] transition disabled:opacity-60"
           >
             {recMut.isPending ? (
               <>
@@ -331,11 +339,11 @@ export function DashboardHomePage() {
             {getErrorMessage(recMut.error, 'Could not generate recommendations.')}
           </div>
         ) : !recMut.data ? (
-          <p className="text-sm text-slate-600 dark:text-violet-300/80 py-3">
-            Click <span className="font-bold text-purple-600 dark:text-fuchsia-300">Get AI Recommendations</span> to let Edith prioritize your available tasks.
+          <p className="text-sm text-slate-600 dark:text-[#6B7F67]/80 py-3">
+            Click <span className="font-bold text-[#3E5A3F] dark:text-[#6B7F67]">Get AI Recommendations</span> to let Edith prioritize your available tasks.
           </p>
         ) : recMut.data.source === 'EMPTY' ? (
-          <p className="text-sm text-slate-500 dark:text-violet-300/70 italic py-3">
+          <p className="text-sm text-slate-500 dark:text-[#6B7F67]/70 italic py-3">
             You have no pending tasks right now! Create a task or target to get personalized recommendations.
           </p>
         ) : recMut.data.source === 'ALL_BLOCKED' ? (
@@ -345,7 +353,7 @@ export function DashboardHomePage() {
         ) : (
           <div className="space-y-3">
             <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold text-slate-600 dark:text-gray-300">
-              <span className="rounded-full bg-purple-500/10 border border-purple-500/20 px-2.5 py-0.5">
+              <span className="rounded-full bg-[#3E5A3F]/10 border border-[#3E5A3F]/20 px-2.5 py-0.5">
                 {recMut.data.workload.availableCount} available
               </span>
               {recMut.data.workload.blockedCount > 0 && (
@@ -362,12 +370,12 @@ export function DashboardHomePage() {
               {recMut.data.recommendations.map((rec) => (
                 <div
                   key={rec.taskId}
-                  className="rounded-xl border border-purple-200/80 dark:border-white/10 bg-slate-50/80 dark:bg-white/[0.03] p-3.5 flex flex-col justify-between gap-2.5 hover:border-purple-400/60 transition"
+                  className="rounded-xl border border-[#6B7F67]/80 dark:border-white/10 bg-slate-50/80 dark:bg-white/[0.03] p-3.5 flex flex-col justify-between gap-2.5 hover:border-[#6B7F67]/60 transition"
                 >
                   <div className="space-y-1.5">
                     <div className="flex items-start justify-between gap-2">
                       <div className="flex items-center gap-2 min-w-0">
-                        <span className="h-6 w-6 rounded-lg bg-gradient-to-br from-purple-600 to-fuchsia-600 text-white text-xs font-extrabold flex items-center justify-center shrink-0">
+                        <span className="h-6 w-6 rounded-lg bg-gradient-to-br from-[#3E5A3F] to-[#6B7F67] text-white text-xs font-extrabold flex items-center justify-center shrink-0">
                           #{rec.recommendedRank}
                         </span>
                         <h4 className="text-sm font-bold text-slate-900 dark:text-white truncate">
@@ -389,7 +397,7 @@ export function DashboardHomePage() {
                     </div>
 
                     <p className="text-xs text-slate-700 dark:text-gray-300 leading-relaxed">
-                      <span className="font-bold text-purple-700 dark:text-fuchsia-300">Reason: </span>
+                      <span className="font-bold text-[#3E5A3F] dark:text-[#6B7F67]">Reason: </span>
                       {rec.reason}
                     </p>
 
@@ -403,7 +411,7 @@ export function DashboardHomePage() {
                         </span>
                       )}
                       {rec.target && (
-                        <span className="rounded-full bg-fuchsia-500/15 text-fuchsia-700 dark:text-fuchsia-300 px-2 py-0.5 truncate max-w-[160px]">
+                        <span className="rounded-full bg-[#6B7F67]/15 text-fuchsia-700 dark:text-[#6B7F67] px-2 py-0.5 truncate max-w-[160px]">
                           🎯 {rec.target.title}
                         </span>
                       )}
@@ -415,7 +423,7 @@ export function DashboardHomePage() {
                     </div>
                   </div>
 
-                  <div className="flex justify-end pt-1 border-t border-purple-100/70 dark:border-white/5">
+                  <div className="flex justify-end pt-1 border-t border-[#C7CBB8]/70 dark:border-white/5">
                     <button
                       type="button"
                       onClick={() =>
@@ -423,7 +431,7 @@ export function DashboardHomePage() {
                           ? navigate('/dashboard/targets', { state: { focusTargetId: rec.target.id } })
                           : navigate('/dashboard/tasks')
                       }
-                      className="text-[11px] font-bold text-purple-600 dark:text-fuchsia-400 hover:underline"
+                      className="text-[11px] font-bold text-[#3E5A3F] dark:text-[#6B7F67] hover:underline"
                     >
                       Open Task →
                     </button>
@@ -434,8 +442,10 @@ export function DashboardHomePage() {
           </div>
         )}
       </DashboardCard>
+      </LazyBox>
 
       {/* ─── Reminders + GitHub Projects strip ─────────────────────────── */}
+      <LazyBox skeletonHeight="h-48" delay={0.1}>
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <DashboardCard
           title="Upcoming Reminders"
@@ -443,14 +453,14 @@ export function DashboardHomePage() {
           action={
             <Link
               to="/dashboard/reminders"
-              className="text-xs font-bold text-purple-600 dark:text-fuchsia-400 hover:underline transition"
+              className="text-xs font-bold text-[#3E5A3F] dark:text-[#6B7F67] hover:underline transition"
             >
               Manage Reminders →
             </Link>
           }
         >
           {upcomingReminders.length === 0 ? (
-            <p className="text-sm text-slate-500 dark:text-violet-300/70 italic py-2">
+            <p className="text-sm text-slate-500 dark:text-[#6B7F67]/70 italic py-2">
               No pending reminders scheduled.
             </p>
           ) : (
@@ -458,17 +468,17 @@ export function DashboardHomePage() {
               {upcomingReminders.map((r: any) => (
                 <li
                   key={r.id}
-                  className="flex items-center justify-between gap-3 rounded-xl p-2.5 bg-slate-50/80 dark:bg-white/[0.02] border border-purple-200/50 dark:border-white/5"
+                  className="flex items-center justify-between gap-3 rounded-xl p-2.5 bg-slate-50/80 dark:bg-white/[0.02] border border-[#6B7F67]/50 dark:border-white/5"
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <div className="w-7 h-7 rounded-lg bg-purple-500/15 text-purple-700 dark:text-fuchsia-400 flex items-center justify-center shrink-0">
+                    <div className="w-7 h-7 rounded-lg bg-[#3E5A3F]/15 text-[#3E5A3F] dark:text-[#6B7F67] flex items-center justify-center shrink-0">
                       <Bell size={14} />
                     </div>
                     <div className="min-w-0">
                       <p className="text-sm font-bold text-slate-900 dark:text-white truncate">
                         {r.target?.title ?? r.task?.title ?? 'Reminder'}
                       </p>
-                      <p className="text-[11px] text-slate-500 dark:text-violet-300/70 flex items-center gap-1">
+                      <p className="text-[11px] text-slate-500 dark:text-[#6B7F67]/70 flex items-center gap-1">
                         <Clock size={11} /> {new Date(r.time).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}
                       </p>
                     </div>
@@ -485,37 +495,39 @@ export function DashboardHomePage() {
           action={
             <Link
               to="/dashboard/projects"
-              className="text-xs font-bold text-purple-600 dark:text-fuchsia-400 hover:underline transition"
+              className="text-xs font-bold text-[#3E5A3F] dark:text-[#6B7F67] hover:underline transition"
             >
               {projects.githubConnected ? 'View Projects →' : 'Connect GitHub →'}
             </Link>
           }
         >
-          <div className="flex items-center justify-between p-4 rounded-xl bg-purple-500/10 border border-purple-500/20">
+          <div className="flex items-center justify-between p-4 rounded-xl bg-[#3E5A3F]/10 border border-[#3E5A3F]/20">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-purple-600 text-white flex items-center justify-center shadow-md">
+              <div className="w-10 h-10 rounded-xl bg-[#3E5A3F] text-white flex items-center justify-center shadow-md">
                 <GithubIcon size={20} />
               </div>
               <div>
                 <h4 className="font-bold text-sm text-slate-900 dark:text-white">
                   {projects.githubConnected ? `@${projects.username}` : 'GitHub Not Connected'}
                 </h4>
-                <p className="text-xs text-slate-500 dark:text-violet-300/70">
+                <p className="text-xs text-slate-500 dark:text-[#6B7F67]/70">
                   {projects.githubConnected ? 'Live sync & contribution tracking active' : 'Connect to track repos & commits'}
                 </p>
               </div>
             </div>
             <Link
               to="/dashboard/projects"
-              className="px-3.5 py-1.5 rounded-lg bg-purple-600 text-white text-xs font-bold shadow hover:bg-purple-500 transition"
+              className="px-3.5 py-1.5 rounded-lg bg-[#3E5A3F] text-white text-xs font-bold shadow hover:bg-[#3E5A3F] transition"
             >
               {projects.githubConnected ? 'Explore' : 'Connect'}
             </Link>
           </div>
         </DashboardCard>
       </div>
+      </LazyBox>
 
       {/* ─── Courses & Notes Overview strip ─────────────────────────── */}
+      <LazyBox skeletonHeight="h-48" delay={0.12}>
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Recent Courses */}
         <DashboardCard
@@ -524,14 +536,14 @@ export function DashboardHomePage() {
           action={
             <Link
               to="/dashboard/courses"
-              className="text-xs font-bold text-purple-600 dark:text-fuchsia-400 hover:underline transition"
+              className="text-xs font-bold text-[#3E5A3F] dark:text-[#6B7F67] hover:underline transition"
             >
               All Courses →
             </Link>
           }
         >
           {recentCourses.length === 0 ? (
-            <p className="text-sm text-slate-500 dark:text-violet-300/70 italic py-2">
+            <p className="text-sm text-slate-500 dark:text-[#6B7F67]/70 italic py-2">
               No courses added yet. Add your curriculum courses to track them.
             </p>
           ) : (
@@ -539,7 +551,7 @@ export function DashboardHomePage() {
               {recentCourses.map((c: any) => (
                 <li
                   key={c.id}
-                  className="flex items-center justify-between gap-3 rounded-xl p-2.5 bg-slate-50/80 dark:bg-white/[0.02] border border-purple-200/50 dark:border-white/5"
+                  className="flex items-center justify-between gap-3 rounded-xl p-2.5 bg-slate-50/80 dark:bg-white/[0.02] border border-[#6B7F67]/50 dark:border-white/5"
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
                     <div className="w-7 h-7 rounded-lg bg-indigo-500/15 text-indigo-700 dark:text-indigo-400 flex items-center justify-center shrink-0">
@@ -547,7 +559,7 @@ export function DashboardHomePage() {
                     </div>
                     <div className="min-w-0">
                       <p className="text-sm font-bold text-slate-900 dark:text-white truncate">{c.title}</p>
-                      <p className="text-[10px] text-slate-500 dark:text-violet-300/70 font-semibold">{c.semester || 'Course'}</p>
+                      <p className="text-[10px] text-slate-500 dark:text-[#6B7F67]/70 font-semibold">{c.semester || 'Course'}</p>
                     </div>
                   </div>
                   {c.resourceLink && (
@@ -555,7 +567,7 @@ export function DashboardHomePage() {
                       href={c.resourceLink}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="p-1.5 rounded-lg text-purple-600 dark:text-fuchsia-400 hover:bg-purple-500/10 transition"
+                      className="p-1.5 rounded-lg text-[#3E5A3F] dark:text-[#6B7F67] hover:bg-[#3E5A3F]/10 transition"
                       title="Open Resource"
                     >
                       <ExternalLink size={14} />
@@ -574,14 +586,14 @@ export function DashboardHomePage() {
           action={
             <Link
               to="/dashboard/notes"
-              className="text-xs font-bold text-purple-600 dark:text-fuchsia-400 hover:underline transition"
+              className="text-xs font-bold text-[#3E5A3F] dark:text-[#6B7F67] hover:underline transition"
             >
               All Notes →
             </Link>
           }
         >
           {recentNotes.length === 0 ? (
-            <p className="text-sm text-slate-500 dark:text-violet-300/70 italic py-2">
+            <p className="text-sm text-slate-500 dark:text-[#6B7F67]/70 italic py-2">
               No notes saved yet. Capture thoughts in the Notes section.
             </p>
           ) : (
@@ -589,20 +601,20 @@ export function DashboardHomePage() {
               {recentNotes.map((n: any) => (
                 <li
                   key={n.id}
-                  className="flex items-center justify-between gap-3 rounded-xl p-2.5 bg-slate-50/80 dark:bg-white/[0.02] border border-purple-200/50 dark:border-white/5"
+                  className="flex items-center justify-between gap-3 rounded-xl p-2.5 bg-slate-50/80 dark:bg-white/[0.02] border border-[#6B7F67]/50 dark:border-white/5"
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <div className="w-7 h-7 rounded-lg bg-fuchsia-500/15 text-fuchsia-700 dark:text-fuchsia-400 flex items-center justify-center shrink-0">
+                    <div className="w-7 h-7 rounded-lg bg-[#6B7F67]/15 text-fuchsia-700 dark:text-[#6B7F67] flex items-center justify-center shrink-0">
                       <BookOpen size={14} />
                     </div>
                     <div className="min-w-0">
                       <p className="text-sm font-bold text-slate-900 dark:text-white truncate">{n.title}</p>
-                      <p className="text-[10px] text-slate-500 dark:text-violet-300/70 truncate">{n.content?.slice(0, 40) || 'Study note'}</p>
+                      <p className="text-[10px] text-slate-500 dark:text-[#6B7F67]/70 truncate">{n.content?.slice(0, 40) || 'Study note'}</p>
                     </div>
                   </div>
                   <Link
                     to="/dashboard/notes"
-                    className="text-xs font-bold text-purple-600 dark:text-fuchsia-400 hover:underline shrink-0"
+                    className="text-xs font-bold text-[#3E5A3F] dark:text-[#6B7F67] hover:underline shrink-0"
                   >
                     Read →
                   </Link>
@@ -612,14 +624,17 @@ export function DashboardHomePage() {
           )}
         </DashboardCard>
       </div>
+      </LazyBox>
 
       {/* ─── Realtime Streak + Centered Activity Calendar ─────────────────────────── */}
-      <DashboardCard
-        title={`Daily Streak & Activity Calendar (${activeDays} ${activeDays === 1 ? 'Day' : 'Days'} Active)`}
-        subtitle="Real-time 365-day task completions and streak consistency."
-      >
-        <ContributionGrid cells={contributionGrid.cells} />
-      </DashboardCard>
+      <LazyBox skeletonHeight="h-56" delay={0.14}>
+        <DashboardCard
+          title={`Daily Streak & Activity Calendar (${activeDays} ${activeDays === 1 ? 'Day' : 'Days'} Active)`}
+          subtitle="Real-time 365-day task completions and streak consistency."
+        >
+          <ContributionGrid cells={contributionGrid.cells} />
+        </DashboardCard>
+      </LazyBox>
     </div>
   );
 }
@@ -630,7 +645,7 @@ function DashboardSkeleton() {
       {[1, 2, 3].map((i) => (
         <div
           key={i}
-          className="h-32 rounded-2xl bg-slate-200/60 dark:bg-white/5 animate-pulse"
+          className="h-32 rounded-2xl border border-[#3E5A3F]/20 skeleton-shimmer"
           aria-label="Loading"
         />
       ))}

@@ -104,9 +104,9 @@ export function ConfettiCelebration({
             animate={{ scale: 1, y: 0, opacity: 1 }}
             exit={{ scale: 0.8, y: -20, opacity: 0 }}
             transition={{ type: 'spring', damping: 18, stiffness: 260 }}
-            className="relative pointer-events-auto max-w-sm w-full rounded-3xl border-2 border-purple-400/60 dark:border-fuchsia-500/50 bg-gradient-to-b from-white via-purple-50/90 to-indigo-50/90 dark:from-[#1b1037] dark:via-[#140b2b] dark:to-[#0c071a] p-6 text-center shadow-[0_0_50px_rgba(168,85,247,0.4)] backdrop-blur-xl"
+            className="relative pointer-events-auto max-w-sm w-full rounded-3xl border-2 border-[#6B7F67]/60 dark:border-[#6B7F67]/50 bg-gradient-to-b from-white via-purple-50/90 to-indigo-50/90 dark:from-[#1b1037] dark:via-[#140b2b] dark:to-[#0F1F17] p-6 text-center shadow-[0_0_50px_rgba(168,85,247,0.4)] backdrop-blur-xl"
           >
-            <div className="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-tr from-fuchsia-600 via-purple-600 to-amber-500 flex items-center justify-center text-white shadow-lg mb-4 ring-4 ring-purple-400/30">
+            <div className="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-tr from-[#3E5A3F] via-[#3E5A3F] to-amber-500 flex items-center justify-center text-white shadow-lg mb-4 ring-4 ring-[#6B7F67]/30">
               <Award size={32} />
             </div>
 
@@ -118,15 +118,15 @@ export function ConfettiCelebration({
               {title}
             </h3>
 
-            <p className="text-xs text-slate-600 dark:text-violet-300/80 mt-1.5 leading-relaxed">
+            <p className="text-xs text-slate-600 dark:text-[#6B7F67]/80 mt-1.5 leading-relaxed">
               {subtitle}
             </p>
 
-            <div className="mt-4 pt-3 border-t border-purple-200/60 dark:border-purple-500/20 flex justify-center">
+            <div className="mt-4 pt-3 border-t border-[#6B7F67]/60 dark:border-[#3E5A3F]/20 flex justify-center">
               <button
                 type="button"
                 onClick={onClose}
-                className="px-5 py-2 rounded-xl bg-gradient-to-r from-purple-600 to-fuchsia-600 text-white text-xs font-bold shadow-md hover:brightness-110 active:scale-95 transition"
+                className="px-5 py-2 rounded-xl bg-gradient-to-r from-[#3E5A3F] to-[#6B7F67] text-white text-xs font-bold shadow-md hover:brightness-110 active:scale-95 transition"
               >
                 Awesome!
               </button>

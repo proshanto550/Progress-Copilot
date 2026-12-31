@@ -40,9 +40,9 @@ export function ProductivityScoreGauge({
     }
     return {
       stroke: '#a855f7',
-      bg: 'from-purple-500/20 to-fuchsia-500/10',
-      text: 'text-purple-600 dark:text-fuchsia-400',
-      badge: 'bg-purple-500/15 border-purple-500/30 text-purple-700 dark:text-fuchsia-300',
+      bg: 'from-[#3E5A3F]/20 to-[#6B7F67]/10',
+      text: 'text-[#3E5A3F] dark:text-[#6B7F67]',
+      badge: 'bg-[#3E5A3F]/15 border-[#3E5A3F]/30 text-[#3E5A3F] dark:text-[#6B7F67]',
       label: 'Getting Started',
     };
   };
@@ -94,7 +94,7 @@ export function ProductivityScoreGauge({
           <span className="font-black text-2xl sm:text-3xl text-slate-900 dark:text-white font-mono tracking-tight">
             {safeScore}
           </span>
-          <span className="text-[10px] font-extrabold uppercase text-slate-400 dark:text-violet-300/60 tracking-wider">
+          <span className="text-[10px] font-extrabold uppercase text-slate-400 dark:text-[#6B7F67]/60 tracking-wider">
             out of 100
           </span>
         </div>
@@ -108,7 +108,7 @@ export function ProductivityScoreGauge({
         <button
           type="button"
           onClick={() => setShowTooltip((prev) => !prev)}
-          className="p-1 text-slate-400 hover:text-purple-600 dark:hover:text-white transition"
+          className="p-1 text-slate-400 hover:text-[#3E5A3F] dark:text-[#C7CBB8] dark:hover:text-white transition"
           title="Score Breakdown Formula"
         >
           <Info size={14} />
@@ -117,25 +117,25 @@ export function ProductivityScoreGauge({
 
       {/* Formula Breakdown Badge */}
       {showBreakdown && (
-        <div className="mt-3 w-full max-w-xs rounded-xl bg-slate-100/80 dark:bg-white/[0.03] border border-purple-200/60 dark:border-white/10 p-2.5 text-[11px] text-slate-600 dark:text-violet-200/90 font-medium">
+        <div className="mt-3 w-full max-w-xs rounded-xl bg-slate-100/80 dark:bg-white/[0.03] border border-[#6B7F67]/60 dark:border-white/10 p-2.5 text-[11px] text-slate-600 dark:text-[#C7CBB8]/90 font-medium">
           <div className="flex items-center justify-between font-bold text-slate-800 dark:text-white text-xs mb-1.5">
             <span className="flex items-center gap-1">
               <Zap size={13} className="text-amber-500" /> Score Breakdown
             </span>
-            <span className="font-mono text-purple-600 dark:text-fuchsia-400">{safeScore}/100</span>
+            <span className="font-mono text-[#3E5A3F] dark:text-[#6B7F67]">{safeScore}/100</span>
           </div>
 
           <div className="grid grid-cols-3 gap-1 text-center font-mono">
             <div className="p-1 rounded-lg bg-white/80 dark:bg-cardBg/60 border border-slate-200/60 dark:border-white/5">
-              <div className="text-[9px] uppercase font-bold text-slate-400 dark:text-violet-300/60">Completion</div>
+              <div className="text-[9px] uppercase font-bold text-slate-400 dark:text-[#6B7F67]/60">Completion</div>
               <div className="font-extrabold text-slate-900 dark:text-white">{compScore}/50</div>
             </div>
             <div className="p-1 rounded-lg bg-white/80 dark:bg-cardBg/60 border border-slate-200/60 dark:border-white/5">
-              <div className="text-[9px] uppercase font-bold text-slate-400 dark:text-violet-300/60">Priority</div>
+              <div className="text-[9px] uppercase font-bold text-slate-400 dark:text-[#6B7F67]/60">Priority</div>
               <div className="font-extrabold text-slate-900 dark:text-white">{prioScore}/30</div>
             </div>
             <div className="p-1 rounded-lg bg-white/80 dark:bg-cardBg/60 border border-slate-200/60 dark:border-white/5">
-              <div className="text-[9px] uppercase font-bold text-slate-400 dark:text-violet-300/60">Streak</div>
+              <div className="text-[9px] uppercase font-bold text-slate-400 dark:text-[#6B7F67]/60">Streak</div>
               <div className="font-extrabold text-slate-900 dark:text-white">{streakScore}/20</div>
             </div>
           </div>
@@ -150,9 +150,9 @@ export function ProductivityScoreGauge({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 10, scale: 0.95 }}
             transition={{ duration: 0.15 }}
-            className="mt-3 w-full max-w-sm rounded-2xl border border-purple-300 dark:border-cardBorder bg-white/95 dark:bg-[#150d2c]/95 backdrop-blur-xl p-4 shadow-2xl text-left text-xs text-slate-700 dark:text-violet-200"
+            className="mt-3 w-full max-w-sm rounded-2xl border border-[#6B7F67] dark:border-cardBorder bg-white/95 dark:bg-[#150d2c]/95 backdrop-blur-xl p-4 shadow-2xl text-left text-xs text-slate-700 dark:text-[#C7CBB8]"
           >
-            <div className="flex items-center justify-between pb-2 border-b border-purple-200 dark:border-cardBorder/40 mb-2.5">
+            <div className="flex items-center justify-between pb-2 border-b border-[#6B7F67]/50 dark:border-cardBorder/40 mb-2.5">
               <span className="font-black text-slate-900 dark:text-white flex items-center gap-1.5">
                 <Trophy size={14} className="text-amber-500" /> Productivity Engine Formula
               </span>
@@ -172,7 +172,7 @@ export function ProductivityScoreGauge({
                   <span className="font-bold text-slate-900 dark:text-white">Completion Rate (50%): </span>
                   <code>(Completed Tasks / Total Tasks) × 50</code>
                   {breakdown && (
-                    <span className="block text-[10px] text-slate-500 dark:text-violet-300/70">
+                    <span className="block text-[10px] text-slate-500 dark:text-[#6B7F67]/70">
                       Current: {breakdown.completedTasks}/{breakdown.totalTasks} tasks ({breakdown.completionRate}%) = {compScore} pts
                     </span>
                   )}
@@ -185,7 +185,7 @@ export function ProductivityScoreGauge({
                   <span className="font-bold text-slate-900 dark:text-white">Priority Focus (30%): </span>
                   <code>Bonus for HIGH priority completions</code>
                   {breakdown && (
-                    <span className="block text-[10px] text-slate-500 dark:text-violet-300/70">
+                    <span className="block text-[10px] text-slate-500 dark:text-[#6B7F67]/70">
                       High Priority: {breakdown.highPriorityCompleted}/{breakdown.highPriorityTotal} ({breakdown.highPriorityRate}%) = {prioScore} pts
                     </span>
                   )}
@@ -198,7 +198,7 @@ export function ProductivityScoreGauge({
                   <span className="font-bold text-slate-900 dark:text-white">Streak Consistency (20%): </span>
                   <code>Full 20 pts at 7+ days streak</code>
                   {breakdown && (
-                    <span className="block text-[10px] text-slate-500 dark:text-violet-300/70">
+                    <span className="block text-[10px] text-slate-500 dark:text-[#6B7F67]/70">
                       Current Streak: {breakdown.dailyStreak} days = {streakScore} pts
                     </span>
                   )}

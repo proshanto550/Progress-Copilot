@@ -25,7 +25,11 @@ const isoDateOptional = z
 
 const subTaskSeedSchema = z.object({
   title: z.string().trim().min(1, 'Sub-task title is required').max(200),
+  description: z.string().trim().max(1000).optional().nullable(),
   deadline: isoDateOptional,
+  priority: priority.optional(),
+  order: z.coerce.number().int().min(1).max(50).optional(),
+  dependsOnOrders: z.array(z.coerce.number().int().min(1).max(50)).max(20).optional(),
 });
 
 export const createTargetSchema = z.object({
@@ -51,5 +55,42 @@ export const updateTargetSchema = z
   })
   .strict();
 
+export const autoGeneratePreviewSchema = z.object({
+  title: z.string().trim().min(1, 'Target title is required').max(200).optional(),
+  description: z.string().trim().max(2000).optional().nullable(),
+  deadline: isoDateOptional,
+  priority: priority.optional(),
+});
+
+export const confirmAutoTaskItemSchema = z.object({
+  title: z.string().trim().min(1, 'Task title is required').max(200),
+  description: z.string().trim().max(1000).optional().nullable(),
+  deadline: isoDateOptional,
+  priority: priority.optional(),
+  order: z.coerce.number().int().min(1).max(50),
+  dependsOnOrders: z.array(z.coerce.number().int().min(1).max(50)).max(20).optional().default([]),
+});
+
+export const confirmAutoTasksSchema = z.object({
+  tasks: z.array(confirmAutoTaskItemSchema).min(1, 'Select at least one task').max(30),
+});
+
+export const aiAutoTaskItemSchema = z.object({
+  order: z.coerce.number().int().min(1).max(30),
+  title: z.string().trim().min(1).max(200),
+  description: z.string().trim().min(1).max(800),
+  suggestedDeadline: z.string().trim().nullable().optional(),
+  suggestedPriority: priority.optional().default('MEDIUM'),
+  estimatedDuration: z.string().trim().max(80).optional().nullable(),
+  dependsOnOrders: z.array(z.coerce.number().int().min(1).max(30)).max(10).optional().default([]),
+});
+
+export const aiAutoTasksOutputSchema = z.object({
+  deadlineWarning: z.string().trim().max(500).nullable().optional(),
+  tasks: z.array(aiAutoTaskItemSchema).min(1).max(20),
+});
+
 export type CreateTargetInput = z.infer<typeof createTargetSchema>;
 export type UpdateTargetInput = z.infer<typeof updateTargetSchema>;
+export type AutoGeneratePreviewInput = z.infer<typeof autoGeneratePreviewSchema>;
+export type ConfirmAutoTaskItem = z.infer<typeof confirmAutoTaskItemSchema>;

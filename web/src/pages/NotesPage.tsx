@@ -96,11 +96,11 @@ export function NotesPage() {
         animate={{ opacity: 1, y: 0 }}
         className="space-y-6 max-w-4xl mx-auto"
       >
-        <div className="flex items-center justify-between gap-4 pb-4 border-b border-purple-200/80 dark:border-cardBorder">
+        <div className="flex items-center justify-between gap-4 pb-4 border-b border-[#6B7F67]/80 dark:border-cardBorder">
           <button
             type="button"
             onClick={() => setPageMode('list')}
-            className="px-4 py-2 rounded-xl bg-purple-500/10 hover:bg-purple-500/20 text-purple-700 dark:text-fuchsia-300 font-bold text-sm transition inline-flex items-center gap-2 border border-purple-500/20"
+            className="px-4 py-2 rounded-xl bg-[#3E5A3F]/10 hover:bg-[#3E5A3F]/20 text-[#3E5A3F] dark:text-[#6B7F67] font-bold text-sm transition inline-flex items-center gap-2 border border-[#3E5A3F]/20"
           >
             <ArrowLeft size={16} /> Back to Notes
           </button>
@@ -109,7 +109,7 @@ export function NotesPage() {
             <button
               type="button"
               onClick={() => openEditor(selectedNote)}
-              className="px-5 py-2 rounded-xl bg-gradient-to-r from-fuchsia-600 via-purple-600 to-sky-600 text-white text-sm font-bold shadow-md hover:brightness-110 active:scale-[0.98] transition inline-flex items-center gap-2"
+              className="px-5 py-2 rounded-xl bg-gradient-to-r from-[#3E5A3F] via-[#3E5A3F] to-sky-600 text-white text-sm font-bold shadow-md hover:brightness-110 active:scale-[0.98] transition inline-flex items-center gap-2"
             >
               <Edit3 size={15} /> Edit Note
             </button>
@@ -124,15 +124,15 @@ export function NotesPage() {
           </div>
         </div>
 
-        <article className="rounded-2xl border border-purple-200/80 dark:border-cardBorder bg-gradient-to-br from-slate-50/95 via-indigo-50/70 to-purple-50/60 dark:from-[#160e2e]/90 dark:to-[#0c071a]/95 p-6 sm:p-10 shadow-md">
-          <header className="mb-8 pb-6 border-b border-purple-200/60 dark:border-cardBorder/50">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-500/15 text-purple-700 dark:text-fuchsia-300 font-semibold text-xs mb-3 border border-purple-500/20">
+        <article className="rounded-2xl border border-[#6B7F67]/80 dark:border-cardBorder bg-gradient-to-br from-slate-50/95 via-[#C7CBB8]/70 dark:via-[#1B3328] to-[#6B7F67]/20 dark:from-[#1E3A2E] dark:to-[#162B22] p-6 sm:p-10 shadow-md">
+          <header className="mb-8 pb-6 border-b border-[#6B7F67]/60 dark:border-cardBorder/50">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#3E5A3F]/15 text-[#3E5A3F] dark:text-[#6B7F67] font-semibold text-xs mb-3 border border-[#3E5A3F]/20">
               <BookOpen size={13} /> Reader Mode
             </span>
             <h1 className="text-2xl sm:text-4xl font-black text-slate-900 dark:text-white leading-tight">
               {selectedNote.title}
             </h1>
-            <div className="flex items-center gap-4 text-xs text-slate-500 dark:text-violet-300/70 mt-3 font-medium">
+            <div className="flex items-center gap-4 text-xs text-slate-500 dark:text-[#6B7F67]/70 mt-3 font-medium">
               <span className="flex items-center gap-1.5">
                 <Calendar size={13} /> Created {new Date(selectedNote.createdAt).toLocaleDateString()}
               </span>
@@ -161,24 +161,24 @@ export function NotesPage() {
         animate={{ opacity: 1, y: 0 }}
         className="space-y-6 max-w-4xl mx-auto"
       >
-        <div className="flex items-center justify-between gap-4 pb-4 border-b border-purple-200/80 dark:border-cardBorder">
+        <div className="flex items-center justify-between gap-4 pb-4 border-b border-[#6B7F67]/80 dark:border-cardBorder">
           <button
             type="button"
             onClick={() => setPageMode(selectedNote ? 'view' : 'list')}
-            className="px-4 py-2 rounded-xl bg-purple-500/10 hover:bg-purple-500/20 text-purple-700 dark:text-fuchsia-300 font-bold text-sm transition inline-flex items-center gap-2 border border-purple-500/20"
+            className="px-4 py-2 rounded-xl bg-[#3E5A3F]/10 hover:bg-[#3E5A3F]/20 text-[#3E5A3F] dark:text-[#6B7F67] font-bold text-sm transition inline-flex items-center gap-2 border border-[#3E5A3F]/20"
           >
             <ArrowLeft size={16} /> {selectedNote ? 'Cancel & View' : 'Back to Notes'}
           </button>
 
-          <span className="text-xs font-bold uppercase tracking-wider text-purple-600 dark:text-fuchsia-400">
+          <span className="text-xs font-bold uppercase tracking-wider text-[#3E5A3F] dark:text-[#6B7F67]">
             {isCreating ? 'Creating New Note' : 'Editing Note'}
           </span>
         </div>
 
         <form onSubmit={handleSave} className="space-y-6">
-          <div className="rounded-2xl border border-purple-200/80 dark:border-cardBorder bg-gradient-to-br from-slate-50/95 via-indigo-50/70 to-purple-50/60 dark:from-[#160e2e]/90 dark:to-[#0c071a]/95 p-6 sm:p-8 shadow-md space-y-6">
+          <div className="rounded-2xl border border-[#6B7F67]/80 dark:border-cardBorder bg-gradient-to-br from-slate-50/95 via-[#C7CBB8]/70 dark:via-[#1B3328] to-[#6B7F67]/20 dark:from-[#1E3A2E] dark:to-[#162B22] p-6 sm:p-8 shadow-md space-y-6">
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-violet-300/80 mb-2">
+              <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-[#6B7F67]/80 mb-2">
                 Note Title
               </label>
               <input
@@ -188,12 +188,12 @@ export function NotesPage() {
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="Give your note a meaningful title..."
-                className="w-full rounded-2xl bg-white/90 dark:bg-[#0c0a17] border border-purple-300 dark:border-cardBorder px-5 py-3.5 text-lg sm:text-xl font-bold text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-violet-300/40 focus:border-purple-500 focus:outline-none transition shadow-inner"
+                className="w-full rounded-2xl bg-white/90 dark:bg-[#0c0a17] border border-[#6B7F67] dark:border-cardBorder px-5 py-3.5 text-lg sm:text-xl font-bold text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-[#6B7F67]/40 focus:border-[#3E5A3F] focus:outline-none transition shadow-inner"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-violet-300/80 mb-2">
+              <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-[#6B7F67]/80 mb-2">
                 Note Content
               </label>
               <textarea
@@ -201,22 +201,22 @@ export function NotesPage() {
                 value={content}
                 onChange={(e) => setContent(e.target.value)}
                 placeholder="Write your study notes, code summaries, guides, or thoughts here in full detail..."
-                className="w-full rounded-2xl bg-white/90 dark:bg-[#0c0a17] border border-purple-300 dark:border-cardBorder p-5 text-base sm:text-lg leading-relaxed text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-violet-300/40 focus:border-purple-500 focus:outline-none transition shadow-inner"
+                className="w-full rounded-2xl bg-white/90 dark:bg-[#0c0a17] border border-[#6B7F67] dark:border-cardBorder p-5 text-base sm:text-lg leading-relaxed text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-[#6B7F67]/40 focus:border-[#3E5A3F] focus:outline-none transition shadow-inner"
               />
             </div>
 
-            <div className="flex items-center justify-end gap-3 pt-4 border-t border-purple-200/60 dark:border-cardBorder/40">
+            <div className="flex items-center justify-end gap-3 pt-4 border-t border-[#6B7F67]/60 dark:border-cardBorder/40">
               <button
                 type="button"
                 onClick={() => setPageMode(selectedNote ? 'view' : 'list')}
-                className="px-5 py-2.5 rounded-xl border border-purple-300 dark:border-cardBorder text-slate-700 dark:text-violet-200 text-sm font-semibold hover:bg-purple-500/10 dark:hover:bg-white/5 transition"
+                className="px-5 py-2.5 rounded-xl border border-[#6B7F67] dark:border-cardBorder text-slate-700 dark:text-[#C7CBB8] text-sm font-semibold hover:bg-[#3E5A3F]/10 dark:hover:bg-white/5 transition"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={saving || !title.trim()}
-                className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-fuchsia-600 via-purple-600 to-sky-600 text-white text-sm font-bold tracking-wide shadow-md hover:brightness-110 active:scale-[0.98] disabled:opacity-50 inline-flex items-center gap-2 transition"
+                className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#3E5A3F] via-[#3E5A3F] to-sky-600 text-white text-sm font-bold tracking-wide shadow-md hover:brightness-110 active:scale-[0.98] disabled:opacity-50 inline-flex items-center gap-2 transition"
               >
                 {saving && <Loader2 size={16} className="animate-spin" />}
                 <Save size={16} /> {isCreating ? 'Publish Note' : 'Save Changes'}
@@ -232,19 +232,19 @@ export function NotesPage() {
   return (
     <div className="space-y-6">
       {/* Header Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl border border-purple-200/80 dark:border-cardBorder bg-gradient-to-br from-slate-50/95 via-indigo-50/70 to-purple-50/60 dark:from-[#160e2e]/90 dark:to-[#0c071a]/95 p-5 sm:p-6 shadow-md dark:shadow-glow-purple">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl border border-[#6B7F67]/80 dark:border-cardBorder bg-gradient-to-br from-slate-50/95 via-[#C7CBB8]/70 dark:via-[#1B3328] to-[#6B7F67]/20 dark:from-[#1E3A2E] dark:to-[#162B22] p-5 sm:p-6 shadow-md dark:shadow-glow-purple">
         <div>
           <h1 className="text-2xl font-black text-slate-900 dark:text-white flex items-center gap-2">
-            <FileText className="text-purple-600 dark:text-fuchsia-400" size={26} /> My Notes
+            <FileText className="text-[#3E5A3F] dark:text-[#6B7F67]" size={26} /> My Notes
           </h1>
-          <p className="text-xs sm:text-sm text-slate-600 dark:text-violet-300/80 mt-1">
+          <p className="text-xs sm:text-sm text-slate-600 dark:text-[#6B7F67]/80 mt-1">
             Capture quick thoughts, study guides, and full documentation notes.
           </p>
         </div>
         <button
           type="button"
           onClick={openCreate}
-          className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-fuchsia-600 via-purple-600 to-sky-600 text-white text-sm font-bold tracking-wide shadow-md hover:brightness-110 active:scale-[0.98] transition inline-flex items-center gap-2 self-start sm:self-auto"
+          className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#3E5A3F] via-[#3E5A3F] to-sky-600 text-white text-sm font-bold tracking-wide shadow-md hover:brightness-110 active:scale-[0.98] transition inline-flex items-center gap-2 self-start sm:self-auto"
         >
           <Plus size={18} /> New Note
         </button>
@@ -267,10 +267,10 @@ export function NotesPage() {
 
       {/* Empty State */}
       {!loading && notes.length === 0 && (
-        <div className="rounded-2xl border border-dashed border-purple-300 dark:border-purple-500/30 p-12 text-center bg-slate-50/50 dark:bg-cardBg/40">
-          <FileText className="mx-auto text-purple-400 dark:text-purple-400/50 mb-3" size={42} />
+        <div className="rounded-2xl border border-dashed border-[#6B7F67] dark:border-[#3E5A3F]/30 p-12 text-center bg-slate-50/50 dark:bg-cardBg/40">
+          <FileText className="mx-auto text-[#6B7F67] dark:text-[#6B7F67]/50 mb-3" size={42} />
           <h3 className="text-lg font-bold text-slate-800 dark:text-white">No Notes Yet</h3>
-          <p className="text-xs sm:text-sm text-slate-500 dark:text-violet-300/70 mt-1 max-w-sm mx-auto">
+          <p className="text-xs sm:text-sm text-slate-500 dark:text-[#6B7F67]/70 mt-1 max-w-sm mx-auto">
             Click "+ New Note" above to open the full page note editor.
           </p>
         </div>
@@ -283,11 +283,11 @@ export function NotesPage() {
             <div
               key={note.id}
               onClick={() => openReader(note)}
-              className="group rounded-2xl border border-purple-200/80 dark:border-cardBorder bg-gradient-to-br from-slate-50/95 via-indigo-50/70 to-purple-50/60 dark:from-[#160e2e]/90 dark:to-[#0c071a]/95 p-5 shadow-sm hover:shadow-md dark:hover:border-purple-500/50 transition cursor-pointer flex flex-col justify-between"
+              className="group rounded-2xl border border-[#6B7F67]/80 dark:border-cardBorder bg-gradient-to-br from-slate-50/95 via-[#C7CBB8]/70 dark:via-[#1B3328] to-[#6B7F67]/20 dark:from-[#1E3A2E] dark:to-[#162B22] p-5 shadow-sm hover:shadow-md dark:hover:border-[#3E5A3F]/50 transition cursor-pointer flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-start justify-between gap-3 mb-3">
-                  <h3 className="font-bold text-base text-slate-900 dark:text-white truncate group-hover:text-purple-600 dark:group-hover:text-fuchsia-300 transition">
+                  <h3 className="font-bold text-base text-slate-900 dark:text-white truncate group-hover:text-[#3E5A3F] dark:group-hover:text-[#6B7F67] transition">
                     {note.title}
                   </h3>
                   <div className="flex items-center gap-1 shrink-0 opacity-80 group-hover:opacity-100 transition">
@@ -297,7 +297,7 @@ export function NotesPage() {
                         e.stopPropagation();
                         openEditor(note);
                       }}
-                      className="p-1.5 rounded-lg text-slate-500 dark:text-violet-300 hover:text-purple-600 dark:hover:text-white hover:bg-purple-500/10 transition"
+                      className="p-1.5 rounded-lg text-slate-500 dark:text-[#6B7F67] hover:text-[#3E5A3F] dark:hover:text-white hover:bg-[#3E5A3F]/10 transition"
                       title="Edit Note"
                     >
                       <Edit3 size={15} />
@@ -305,21 +305,21 @@ export function NotesPage() {
                     <button
                       type="button"
                       onClick={(e) => handleDelete(note.id, e)}
-                      className="p-1.5 rounded-lg text-slate-500 dark:text-violet-300 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-500/10 transition"
+                      className="p-1.5 rounded-lg text-slate-500 dark:text-[#6B7F67] hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-500/10 transition"
                       title="Delete Note"
                     >
                       <Trash2 size={15} />
                     </button>
                   </div>
                 </div>
-                <p className="text-xs sm:text-sm text-slate-600 dark:text-violet-200/80 line-clamp-4 leading-relaxed whitespace-pre-wrap">
+                <p className="text-xs sm:text-sm text-slate-600 dark:text-[#C7CBB8]/80 line-clamp-4 leading-relaxed whitespace-pre-wrap">
                   {note.content || <span className="italic text-slate-400 dark:text-violet-400/50">Empty content...</span>}
                 </p>
               </div>
 
-              <div className="mt-4 pt-3 border-t border-purple-200/60 dark:border-cardBorder/40 flex items-center justify-between text-[11px] text-slate-500 dark:text-violet-300/60 font-medium">
+              <div className="mt-4 pt-3 border-t border-[#6B7F67]/60 dark:border-cardBorder/40 flex items-center justify-between text-[11px] text-slate-500 dark:text-[#6B7F67]/60 font-medium">
                 <span>{new Date(note.updatedAt || note.createdAt).toLocaleDateString()}</span>
-                <span className="text-purple-600 dark:text-fuchsia-400 font-bold group-hover:underline inline-flex items-center gap-1">
+                <span className="text-[#3E5A3F] dark:text-[#6B7F67] font-bold group-hover:underline inline-flex items-center gap-1">
                   Read Note →
                 </span>
               </div>

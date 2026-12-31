@@ -439,7 +439,7 @@ export function ResumeBuilderPage() {
         <button
           type="button"
           onClick={() => setShowCreateModal(true)}
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-purple-600 to-fuchsia-600 px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-purple-900/25 hover:from-purple-500 hover:to-fuchsia-500 transition shrink-0"
+          className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#3E5A3F] to-[#6B7F67] px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-[#0F1F17]/25 hover:from-[#3E5A3F] hover:to-[#6B7F67] transition shrink-0"
         >
           <span className="text-base leading-none">+</span> Create New Resume
         </button>
@@ -485,8 +485,8 @@ export function ResumeBuilderPage() {
                 className={[
                   'shrink-0 rounded-xl border px-3.5 py-2 text-xs font-bold transition',
                   active
-                    ? 'border-purple-500 bg-purple-600/15 text-purple-800 dark:text-purple-200'
-                    : 'border-purple-200/80 dark:border-white/10 bg-white/80 dark:bg-white/[0.03] text-slate-700 dark:text-gray-300 hover:border-purple-400/50',
+                    ? 'border-[#3E5A3F] bg-[#3E5A3F]/15 text-[#0F1F17] dark:text-[#C7CBB8]'
+                    : 'border-[#6B7F67]/80 dark:border-white/10 bg-white/80 dark:bg-white/[0.03] text-slate-700 dark:text-gray-300 hover:border-[#6B7F67]/50',
                 ].join(' ')}
               >
                 {r.title}
@@ -499,10 +499,10 @@ export function ResumeBuilderPage() {
 
       {/* ───── Loading / Empty ───── */}
       {resumesQ.isLoading ? (
-        <div className="h-96 rounded-2xl border border-purple-200/70 dark:border-white/10 bg-white/60 dark:bg-white/5 animate-pulse" />
+        <div className="h-96 rounded-2xl border border-[#6B7F67]/70 dark:border-white/10 bg-white/60 dark:bg-white/5 animate-pulse" />
       ) : resumes.length === 0 ? (
-        <div className="rounded-2xl border border-purple-200/80 dark:border-purple-500/20 bg-gradient-to-br from-white/95 via-indigo-50/70 to-purple-50/60 dark:from-[#160e2e]/90 dark:via-[#100824]/85 dark:to-[#0c061a]/95 p-10 text-center shadow-sm">
-          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-purple-600 to-fuchsia-600 text-white text-2xl shadow-lg">
+        <div className="rounded-2xl border border-[#6B7F67]/80 dark:border-[#3E5A3F]/20 bg-gradient-to-br from-white/95 via-[#C7CBB8]/70 to-[#6B7F67]/20 dark:from-[#1E3A2E] dark:via-[#1E3A2E]/85 dark:to-[#162B22] p-10 text-center shadow-sm">
+          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-[#3E5A3F] to-[#6B7F67] text-white text-2xl shadow-lg">
             ▤
           </div>
           <h2 className="text-lg font-bold text-slate-900 dark:text-white">
@@ -515,13 +515,13 @@ export function ResumeBuilderPage() {
           <button
             type="button"
             onClick={() => setShowCreateModal(true)}
-            className="mt-5 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-purple-600 to-fuchsia-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg"
+            className="mt-5 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#3E5A3F] to-[#6B7F67] px-5 py-2.5 text-sm font-semibold text-white shadow-lg"
           >
             Create New Resume
           </button>
         </div>
       ) : !draftContent ? (
-        <div className="rounded-2xl border border-purple-200/80 dark:border-purple-500/20 bg-gradient-to-br from-white/95 via-indigo-50/70 to-purple-50/60 dark:from-[#160e2e]/90 dark:via-[#100824]/85 dark:to-[#0c061a]/95 p-8 text-center shadow-sm">
+        <div className="rounded-2xl border border-[#6B7F67]/80 dark:border-[#3E5A3F]/20 bg-gradient-to-br from-white/95 via-[#C7CBB8]/70 to-[#6B7F67]/20 dark:from-[#1E3A2E] dark:via-[#1E3A2E]/85 dark:to-[#162B22] p-8 text-center shadow-sm">
           <h2 className="text-lg font-bold text-slate-900 dark:text-white">
             Select a saved resume to edit
           </h2>
@@ -534,7 +534,7 @@ export function ResumeBuilderPage() {
                 key={r.id}
                 type="button"
                 onClick={() => selectResume(r)}
-                className="rounded-xl border border-purple-300 dark:border-purple-500/30 bg-white dark:bg-white/5 px-4 py-2 text-xs font-bold text-purple-800 dark:text-purple-200 hover:bg-purple-50 dark:hover:bg-white/10 transition"
+                className="rounded-xl border border-[#6B7F67] dark:border-[#3E5A3F]/30 bg-white dark:bg-white/5 px-4 py-2 text-xs font-bold text-[#0F1F17] dark:text-[#C7CBB8] hover:bg-purple-50 dark:hover:bg-white/10 transition"
               >
                 Open {r.title}
               </button>
@@ -544,7 +544,7 @@ export function ResumeBuilderPage() {
       ) : (
         <>
           {/* ───── Toolbar: Title, Templates, Save, PDF, Delete ───── */}
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 rounded-2xl border border-purple-200/80 dark:border-white/10 bg-white/90 dark:bg-[#140b2a]/85 p-3.5 shadow-sm">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 rounded-2xl border border-[#6B7F67]/80 dark:border-white/10 bg-white/90 dark:bg-[#1E3A2E]/85 p-3.5 shadow-sm">
             <div className="flex flex-col sm:flex-row sm:items-center gap-3 flex-1 min-w-0">
               <input
                 type="text"
@@ -554,7 +554,7 @@ export function ResumeBuilderPage() {
                   setDirty(true);
                 }}
                 aria-label="Resume title"
-                className="w-full sm:w-56 rounded-xl border border-purple-200 dark:border-white/15 bg-slate-50 dark:bg-white/5 px-3 py-1.5 text-sm font-bold text-slate-900 dark:text-white outline-none focus:border-purple-500"
+                className="w-full sm:w-56 rounded-xl border border-[#6B7F67]/50 dark:border-white/15 bg-slate-50 dark:bg-white/5 px-3 py-1.5 text-sm font-bold text-slate-900 dark:text-white outline-none focus:border-[#3E5A3F]"
               />
               <div className="flex items-center gap-1.5">
                 {TEMPLATES.map((t) => (
@@ -569,8 +569,8 @@ export function ResumeBuilderPage() {
                     className={[
                       'rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition',
                       draftTemplate === t.value
-                        ? 'border-purple-500 bg-purple-600 text-white'
-                        : 'border-purple-200 dark:border-white/10 text-slate-700 dark:text-gray-300 hover:bg-purple-50 dark:hover:bg-white/5',
+                        ? 'border-[#3E5A3F] bg-[#3E5A3F] text-white'
+                        : 'border-[#6B7F67]/50 dark:border-white/10 text-slate-700 dark:text-gray-300 hover:bg-purple-50 dark:hover:bg-white/5',
                     ].join(' ')}
                   >
                     {t.label}
@@ -584,7 +584,7 @@ export function ResumeBuilderPage() {
                 type="button"
                 onClick={handleSave}
                 disabled={updateMut.isPending}
-                className="rounded-xl border border-purple-300 dark:border-purple-500/40 bg-purple-50 dark:bg-purple-500/15 px-3.5 py-1.5 text-xs font-bold text-purple-800 dark:text-purple-200 hover:bg-purple-100 disabled:opacity-50"
+                className="rounded-xl border border-[#6B7F67] dark:border-[#3E5A3F]/40 bg-purple-50 dark:bg-[#3E5A3F]/15 px-3.5 py-1.5 text-xs font-bold text-[#0F1F17] dark:text-[#C7CBB8] hover:bg-purple-100 disabled:opacity-50"
               >
                 {updateMut.isPending ? 'Saving...' : dirty ? 'Save Changes *' : 'Saved'}
               </button>
@@ -592,7 +592,7 @@ export function ResumeBuilderPage() {
                 type="button"
                 onClick={handleDownloadPdf}
                 disabled={downloadingPdf}
-                className="rounded-xl bg-gradient-to-r from-purple-600 to-fuchsia-600 px-3.5 py-1.5 text-xs font-bold text-white shadow hover:from-purple-500 hover:to-fuchsia-500 disabled:opacity-50"
+                className="rounded-xl bg-gradient-to-r from-[#3E5A3F] to-[#6B7F67] px-3.5 py-1.5 text-xs font-bold text-white shadow hover:from-[#3E5A3F] hover:to-[#6B7F67] disabled:opacity-50"
               >
                 {downloadingPdf ? 'Exporting...' : 'Download PDF'}
               </button>
@@ -622,8 +622,8 @@ export function ResumeBuilderPage() {
               className={[
                 'flex-1 rounded-xl py-2 text-xs font-bold border',
                 mobileTab === 'edit'
-                  ? 'border-purple-500 bg-purple-600 text-white'
-                  : 'border-purple-200 dark:border-white/10 text-slate-700 dark:text-gray-300',
+                  ? 'border-[#3E5A3F] bg-[#3E5A3F] text-white'
+                  : 'border-[#6B7F67]/50 dark:border-white/10 text-slate-700 dark:text-gray-300',
               ].join(' ')}
             >
               Editor
@@ -634,8 +634,8 @@ export function ResumeBuilderPage() {
               className={[
                 'flex-1 rounded-xl py-2 text-xs font-bold border',
                 mobileTab === 'preview'
-                  ? 'border-purple-500 bg-purple-600 text-white'
-                  : 'border-purple-200 dark:border-white/10 text-slate-700 dark:text-gray-300',
+                  ? 'border-[#3E5A3F] bg-[#3E5A3F] text-white'
+                  : 'border-[#6B7F67]/50 dark:border-white/10 text-slate-700 dark:text-gray-300',
               ].join(' ')}
             >
               Live Preview
@@ -759,7 +759,7 @@ export function ResumeBuilderPage() {
                         type="button"
                         onClick={() => pdfInputRef.current?.click()}
                         disabled={linkedinPdfMut.isPending}
-                        className="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-indigo-600 to-purple-600 px-3 py-1.5 text-[11px] font-bold text-white shadow hover:from-indigo-500 hover:to-purple-500 disabled:opacity-50"
+                        className="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-indigo-600 to-[#6B7F67] px-3 py-1.5 text-[11px] font-bold text-white shadow hover:from-[#C7CBB8]0 hover:to-[#6B7F67]/200 disabled:opacity-50"
                       >
                         {linkedinPdfMut.isPending ? (
                           <>
@@ -808,7 +808,7 @@ export function ResumeBuilderPage() {
                       value={linkedinText}
                       onChange={(e) => setLinkedinText(e.target.value)}
                       placeholder="Only needed if LinkedIn blocks automatic fetching: paste your Headline, About, Posts, Skills, Experience, or Certifications text (NOT the URL)..."
-                      className="w-full rounded-lg border border-indigo-200 dark:border-white/15 bg-white dark:bg-[#140b2a] px-2.5 py-2 text-xs text-slate-900 dark:text-white outline-none focus:border-indigo-500 resize-y"
+                      className="w-full rounded-lg border border-indigo-200 dark:border-white/15 bg-white dark:bg-[#1E3A2E] px-2.5 py-2 text-xs text-slate-900 dark:text-white outline-none focus:border-indigo-500 resize-y"
                     />
                   )}
                 </div>
@@ -823,7 +823,7 @@ export function ResumeBuilderPage() {
                       disabled={idx === 0}
                       onClick={() => moveSection(idx, -1)}
                       title="Move section up"
-                      className="rounded border border-purple-200 dark:border-white/10 px-1.5 py-0.5 text-[10px] font-bold text-slate-600 dark:text-gray-300 disabled:opacity-30"
+                      className="rounded border border-[#6B7F67]/50 dark:border-white/10 px-1.5 py-0.5 text-[10px] font-bold text-slate-600 dark:text-gray-300 disabled:opacity-30"
                     >
                       ↑
                     </button>
@@ -832,7 +832,7 @@ export function ResumeBuilderPage() {
                       disabled={idx === draftContent.sectionOrder.length - 1}
                       onClick={() => moveSection(idx, 1)}
                       title="Move section down"
-                      className="rounded border border-purple-200 dark:border-white/10 px-1.5 py-0.5 text-[10px] font-bold text-slate-600 dark:text-gray-300 disabled:opacity-30"
+                      className="rounded border border-[#6B7F67]/50 dark:border-white/10 px-1.5 py-0.5 text-[10px] font-bold text-slate-600 dark:text-gray-300 disabled:opacity-30"
                     >
                       ↓
                     </button>
@@ -853,7 +853,7 @@ export function ResumeBuilderPage() {
                           patchContent((p) => ({ ...p, summary: e.target.value }))
                         }
                         placeholder="Write a concise professional summary or let Edith generate one from your factual resume details..."
-                        className="w-full rounded-xl border border-purple-200 dark:border-white/15 bg-slate-50 dark:bg-white/5 px-3 py-2 text-sm text-slate-900 dark:text-white outline-none focus:border-purple-500 resize-y"
+                        className="w-full rounded-xl border border-[#6B7F67]/50 dark:border-white/15 bg-slate-50 dark:bg-white/5 px-3 py-2 text-sm text-slate-900 dark:text-white outline-none focus:border-[#3E5A3F] resize-y"
                       />
                       <div className="mt-2 flex flex-wrap gap-2">
                         <AiButton
@@ -901,11 +901,11 @@ export function ResumeBuilderPage() {
                         {draftContent.education.map((item, i) => (
                           <div
                             key={item.id}
-                            className="rounded-xl border border-purple-100 dark:border-white/10 p-3 space-y-2 bg-purple-50/30 dark:bg-white/[0.02]"
+                            className="rounded-xl border border-[#C7CBB8] dark:border-white/10 p-3 space-y-2 bg-purple-50/30 dark:bg-white/[0.02]"
                           >
                             <div className="flex justify-between items-center gap-2">
                               <div className="flex items-center gap-2">
-                                <span className="text-[11px] font-bold text-purple-600 dark:text-purple-300">
+                                <span className="text-[11px] font-bold text-[#3E5A3F] dark:text-[#6B7F67]">
                                   Education #{i + 1}
                                 </span>
                                 <select
@@ -920,7 +920,7 @@ export function ResumeBuilderPage() {
                                       ),
                                     }))
                                   }
-                                  className="rounded border border-purple-200 dark:border-white/15 bg-white dark:bg-[#140b2a] px-2 py-0.5 text-[10px] font-bold text-slate-700 dark:text-gray-200"
+                                  className="rounded border border-[#6B7F67]/50 dark:border-white/15 bg-white dark:bg-[#1E3A2E] px-2 py-0.5 text-[10px] font-bold text-slate-700 dark:text-gray-200"
                                 >
                                   <option value="UNIVERSITY">University</option>
                                   <option value="HSC">HSC</option>
@@ -1063,12 +1063,12 @@ export function ResumeBuilderPage() {
                             }
                           }}
                           placeholder="Add a skill (press Enter)..."
-                          className="flex-1 rounded-xl border border-purple-200 dark:border-white/15 bg-slate-50 dark:bg-white/5 px-3 py-2 text-sm text-slate-900 dark:text-white outline-none focus:border-purple-500"
+                          className="flex-1 rounded-xl border border-[#6B7F67]/50 dark:border-white/15 bg-slate-50 dark:bg-white/5 px-3 py-2 text-sm text-slate-900 dark:text-white outline-none focus:border-[#3E5A3F]"
                         />
                         <button
                           type="button"
                           onClick={addSkill}
-                          className="rounded-xl bg-purple-600 px-3.5 py-2 text-xs font-bold text-white"
+                          className="rounded-xl bg-[#3E5A3F] px-3.5 py-2 text-xs font-bold text-white"
                         >
                           Add
                         </button>
@@ -1077,7 +1077,7 @@ export function ResumeBuilderPage() {
                         {draftContent.skills.map((skill, i) => (
                           <span
                             key={`${skill}-${i}`}
-                            className="inline-flex items-center gap-1.5 rounded-lg border border-purple-200 dark:border-purple-500/30 bg-purple-50 dark:bg-purple-500/10 px-2.5 py-1 text-xs font-semibold text-purple-800 dark:text-purple-200"
+                            className="inline-flex items-center gap-1.5 rounded-lg border border-[#6B7F67]/50 dark:border-[#3E5A3F]/30 bg-purple-50 dark:bg-[#3E5A3F]/10 px-2.5 py-1 text-xs font-semibold text-[#0F1F17] dark:text-[#C7CBB8]"
                           >
                             {skill}
                             <button
@@ -1088,7 +1088,7 @@ export function ResumeBuilderPage() {
                                   skills: p.skills.filter((_, idx2) => idx2 !== i),
                                 }))
                               }
-                              className="text-purple-500 hover:text-rose-500"
+                              className="text-[#3E5A3F] dark:text-[#C7CBB8] hover:text-rose-500"
                             >
                               ×
                             </button>
@@ -1129,10 +1129,10 @@ export function ResumeBuilderPage() {
                         {draftContent.experience.map((item, i) => (
                           <div
                             key={item.id}
-                            className="rounded-xl border border-purple-100 dark:border-white/10 p-3 space-y-2 bg-purple-50/30 dark:bg-white/[0.02]"
+                            className="rounded-xl border border-[#C7CBB8] dark:border-white/10 p-3 space-y-2 bg-purple-50/30 dark:bg-white/[0.02]"
                           >
                             <div className="flex justify-between items-center">
-                              <span className="text-[11px] font-bold text-purple-600 dark:text-purple-300">
+                              <span className="text-[11px] font-bold text-[#3E5A3F] dark:text-[#6B7F67]">
                                 Experience #{i + 1}
                               </span>
                               <RemoveBtn
@@ -1206,7 +1206,7 @@ export function ResumeBuilderPage() {
                                 }))
                               }
                               placeholder="Describe your responsibilities and achievements..."
-                              className="w-full rounded-xl border border-purple-200 dark:border-white/15 bg-white dark:bg-white/5 px-3 py-2 text-xs text-slate-900 dark:text-white outline-none focus:border-purple-500 resize-y"
+                              className="w-full rounded-xl border border-[#6B7F67]/50 dark:border-white/15 bg-white dark:bg-white/5 px-3 py-2 text-xs text-slate-900 dark:text-white outline-none focus:border-[#3E5A3F] resize-y"
                             />
                             <div className="flex flex-wrap gap-2">
                               <AiButton
@@ -1285,8 +1285,8 @@ export function ResumeBuilderPage() {
                     >
                       <div className="space-y-3">
                         {/* GitHub Auto-Add Most-Committed Projects */}
-                        <div className="rounded-xl border border-purple-200/80 dark:border-purple-500/25 bg-purple-50/50 dark:bg-purple-500/10 p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                          <div className="text-[11px] font-bold text-purple-800 dark:text-purple-200">
+                        <div className="rounded-xl border border-[#6B7F67]/80 dark:border-[#3E5A3F]/25 bg-purple-50/50 dark:bg-[#3E5A3F]/10 p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                          <div className="text-[11px] font-bold text-[#0F1F17] dark:text-[#C7CBB8]">
                             Auto-add top committed GitHub projects (AI descriptions):
                           </div>
                           <div className="flex items-center gap-2 shrink-0">
@@ -1295,7 +1295,7 @@ export function ResumeBuilderPage() {
                               onChange={(e) =>
                                 setGithubCount(Number(e.target.value) as 0 | 1 | 2)
                               }
-                              className="rounded-lg border border-purple-200 dark:border-white/15 bg-white dark:bg-[#140b2a] px-2 py-1 text-[11px] font-bold text-slate-800 dark:text-gray-200"
+                              className="rounded-lg border border-[#6B7F67]/50 dark:border-white/15 bg-white dark:bg-[#1E3A2E] px-2 py-1 text-[11px] font-bold text-slate-800 dark:text-gray-200"
                             >
                               <option value={2}>Top 2</option>
                               <option value={1}>Top 1</option>
@@ -1305,7 +1305,7 @@ export function ResumeBuilderPage() {
                               type="button"
                               onClick={handleImportGithub}
                               disabled={githubMut.isPending}
-                              className="inline-flex items-center gap-1 rounded-lg bg-gradient-to-r from-purple-600 to-fuchsia-600 px-2.5 py-1 text-[11px] font-bold text-white hover:from-purple-500 hover:to-fuchsia-500 disabled:opacity-50"
+                              className="inline-flex items-center gap-1 rounded-lg bg-gradient-to-r from-[#3E5A3F] to-[#6B7F67] px-2.5 py-1 text-[11px] font-bold text-white hover:from-[#3E5A3F] hover:to-[#6B7F67] disabled:opacity-50"
                             >
                               {githubMut.isPending ? 'Importing...' : '✦ Auto-Add from GitHub'}
                             </button>
@@ -1315,10 +1315,10 @@ export function ResumeBuilderPage() {
                         {draftContent.projects.map((item, i) => (
                           <div
                             key={item.id}
-                            className="rounded-xl border border-purple-100 dark:border-white/10 p-3 space-y-2 bg-purple-50/30 dark:bg-white/[0.02]"
+                            className="rounded-xl border border-[#C7CBB8] dark:border-white/10 p-3 space-y-2 bg-purple-50/30 dark:bg-white/[0.02]"
                           >
                             <div className="flex justify-between items-center">
-                              <span className="text-[11px] font-bold text-purple-600 dark:text-purple-300">
+                              <span className="text-[11px] font-bold text-[#3E5A3F] dark:text-[#6B7F67]">
                                 Project #{i + 1}
                               </span>
                               <RemoveBtn
@@ -1380,7 +1380,7 @@ export function ResumeBuilderPage() {
                                 }))
                               }
                               placeholder="Describe what you built and the outcome..."
-                              className="w-full rounded-xl border border-purple-200 dark:border-white/15 bg-white dark:bg-white/5 px-3 py-2 text-xs text-slate-900 dark:text-white outline-none focus:border-purple-500 resize-y"
+                              className="w-full rounded-xl border border-[#6B7F67]/50 dark:border-white/15 bg-white dark:bg-white/5 px-3 py-2 text-xs text-slate-900 dark:text-white outline-none focus:border-[#3E5A3F] resize-y"
                             />
                             <AiButton
                               label="Improve Project Description"
@@ -1448,7 +1448,7 @@ export function ResumeBuilderPage() {
                                   ),
                                 }))
                               }
-                              className="sm:col-span-5 rounded-lg border border-purple-200 dark:border-white/15 bg-slate-50 dark:bg-white/5 px-2.5 py-1.5 text-xs text-slate-900 dark:text-white"
+                              className="sm:col-span-5 rounded-lg border border-[#6B7F67]/50 dark:border-white/15 bg-slate-50 dark:bg-white/5 px-2.5 py-1.5 text-xs text-slate-900 dark:text-white"
                             />
                             <input
                               placeholder="Issuer"
@@ -1461,7 +1461,7 @@ export function ResumeBuilderPage() {
                                   ),
                                 }))
                               }
-                              className="sm:col-span-4 rounded-lg border border-purple-200 dark:border-white/15 bg-slate-50 dark:bg-white/5 px-2.5 py-1.5 text-xs text-slate-900 dark:text-white"
+                              className="sm:col-span-4 rounded-lg border border-[#6B7F67]/50 dark:border-white/15 bg-slate-50 dark:bg-white/5 px-2.5 py-1.5 text-xs text-slate-900 dark:text-white"
                             />
                             <input
                               placeholder="Year"
@@ -1474,7 +1474,7 @@ export function ResumeBuilderPage() {
                                   ),
                                 }))
                               }
-                              className="sm:col-span-2 rounded-lg border border-purple-200 dark:border-white/15 bg-slate-50 dark:bg-white/5 px-2.5 py-1.5 text-xs text-slate-900 dark:text-white"
+                              className="sm:col-span-2 rounded-lg border border-[#6B7F67]/50 dark:border-white/15 bg-slate-50 dark:bg-white/5 px-2.5 py-1.5 text-xs text-slate-900 dark:text-white"
                             />
                             <div className="sm:col-span-1 text-right">
                               <RemoveBtn
@@ -1514,7 +1514,7 @@ export function ResumeBuilderPage() {
                     >
                       <div className="space-y-2.5">
                         {draftContent.achievements.map((a) => (
-                          <div key={a.id} className="space-y-1.5 rounded-xl border border-purple-100 dark:border-white/10 p-2.5">
+                          <div key={a.id} className="space-y-1.5 rounded-xl border border-[#C7CBB8] dark:border-white/10 p-2.5">
                             <div className="flex justify-between gap-2">
                               <input
                                 placeholder="Achievement title"
@@ -1527,7 +1527,7 @@ export function ResumeBuilderPage() {
                                     ),
                                   }))
                                 }
-                                className="flex-1 rounded-lg border border-purple-200 dark:border-white/15 bg-slate-50 dark:bg-white/5 px-2.5 py-1.5 text-xs text-slate-900 dark:text-white"
+                                className="flex-1 rounded-lg border border-[#6B7F67]/50 dark:border-white/15 bg-slate-50 dark:bg-white/5 px-2.5 py-1.5 text-xs text-slate-900 dark:text-white"
                               />
                               <RemoveBtn
                                 onClick={() =>
@@ -1549,7 +1549,7 @@ export function ResumeBuilderPage() {
                                   ),
                                 }))
                               }
-                              className="w-full rounded-lg border border-purple-200 dark:border-white/15 bg-slate-50 dark:bg-white/5 px-2.5 py-1.5 text-xs text-slate-900 dark:text-white"
+                              className="w-full rounded-lg border border-[#6B7F67]/50 dark:border-white/15 bg-slate-50 dark:bg-white/5 px-2.5 py-1.5 text-xs text-slate-900 dark:text-white"
                             />
                           </div>
                         ))}
@@ -1591,7 +1591,7 @@ export function ResumeBuilderPage() {
                                   ),
                                 }))
                               }
-                              className="flex-1 rounded-lg border border-purple-200 dark:border-white/15 bg-slate-50 dark:bg-white/5 px-2.5 py-1.5 text-xs text-slate-900 dark:text-white"
+                              className="flex-1 rounded-lg border border-[#6B7F67]/50 dark:border-white/15 bg-slate-50 dark:bg-white/5 px-2.5 py-1.5 text-xs text-slate-900 dark:text-white"
                             />
                             <input
                               placeholder="Proficiency (e.g. Fluent)"
@@ -1604,7 +1604,7 @@ export function ResumeBuilderPage() {
                                   ),
                                 }))
                               }
-                              className="flex-1 rounded-lg border border-purple-200 dark:border-white/15 bg-slate-50 dark:bg-white/5 px-2.5 py-1.5 text-xs text-slate-900 dark:text-white"
+                              className="flex-1 rounded-lg border border-[#6B7F67]/50 dark:border-white/15 bg-slate-50 dark:bg-white/5 px-2.5 py-1.5 text-xs text-slate-900 dark:text-white"
                             />
                             <RemoveBtn
                               onClick={() =>
@@ -1695,7 +1695,7 @@ function SectionCard({
   children: React.ReactNode;
 }) {
   return (
-    <div className="rounded-2xl border border-purple-200/80 dark:border-white/10 bg-white/90 dark:bg-[#140b2a]/85 p-4 shadow-sm">
+    <div className="rounded-2xl border border-[#6B7F67]/80 dark:border-white/10 bg-white/90 dark:bg-[#1E3A2E]/85 p-4 shadow-sm">
       <div className="flex items-center justify-between gap-2 mb-3">
         <h3 className="text-sm font-extrabold text-slate-900 dark:text-white">
           {title}
@@ -1725,7 +1725,7 @@ function InputField({
         type="text"
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full rounded-lg border border-purple-200 dark:border-white/15 bg-slate-50 dark:bg-white/5 px-2.5 py-1.5 text-xs text-slate-900 dark:text-white outline-none focus:border-purple-500"
+        className="w-full rounded-lg border border-[#6B7F67]/50 dark:border-white/15 bg-slate-50 dark:bg-white/5 px-2.5 py-1.5 text-xs text-slate-900 dark:text-white outline-none focus:border-[#3E5A3F]"
       />
     </div>
   );
@@ -1747,10 +1747,10 @@ function AiButton({
       type="button"
       onClick={onClick}
       disabled={disabled || busy}
-      className="inline-flex items-center gap-1.5 rounded-lg border border-purple-300 dark:border-purple-500/35 bg-purple-50/90 dark:bg-purple-500/15 px-2.5 py-1 text-[11px] font-bold text-purple-700 dark:text-purple-200 hover:bg-purple-100 dark:hover:bg-purple-500/25 transition disabled:opacity-45"
+      className="inline-flex items-center gap-1.5 rounded-lg border border-[#6B7F67] dark:border-[#3E5A3F]/35 bg-purple-50/90 dark:bg-[#3E5A3F]/15 px-2.5 py-1 text-[11px] font-bold text-[#3E5A3F] dark:text-[#C7CBB8] hover:bg-purple-100 dark:hover:bg-[#3E5A3F]/25 transition disabled:opacity-45"
     >
       {busy ? (
-        <span className="h-3 w-3 animate-spin rounded-full border-2 border-purple-400 border-t-purple-700" />
+        <span className="h-3 w-3 animate-spin rounded-full border-2 border-[#6B7F67] border-t-purple-700" />
       ) : (
         <span>✦</span>
       )}
@@ -1764,7 +1764,7 @@ function AddRowBtn({ label, onClick }: { label: string; onClick: () => void }) {
     <button
       type="button"
       onClick={onClick}
-      className="w-full rounded-xl border border-dashed border-purple-300 dark:border-purple-500/30 py-2 text-xs font-bold text-purple-700 dark:text-purple-300 hover:bg-purple-50 dark:hover:bg-purple-500/10 transition"
+      className="w-full rounded-xl border border-dashed border-[#6B7F67] dark:border-[#3E5A3F]/30 py-2 text-xs font-bold text-[#3E5A3F] dark:text-[#6B7F67] hover:bg-purple-50 dark:hover:bg-[#3E5A3F]/10 transition"
     >
       {label}
     </button>
@@ -1819,7 +1819,7 @@ function CreateResumeModal({
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.96, y: 12 }}
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-md rounded-2xl border border-purple-300/60 dark:border-purple-500/30 bg-white dark:bg-[#140b2a] p-6 shadow-2xl"
+        className="w-full max-w-md rounded-2xl border border-[#6B7F67]/60 dark:border-[#3E5A3F]/30 bg-white dark:bg-[#1E3A2E] p-6 shadow-2xl"
       >
         <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">
           Create New Resume
@@ -1834,7 +1834,7 @@ function CreateResumeModal({
               required
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              className="w-full rounded-xl border border-purple-200 dark:border-white/15 bg-slate-50 dark:bg-white/5 px-3 py-2 text-sm text-slate-900 dark:text-white outline-none focus:border-purple-500"
+              className="w-full rounded-xl border border-[#6B7F67]/50 dark:border-white/15 bg-slate-50 dark:bg-white/5 px-3 py-2 text-sm text-slate-900 dark:text-white outline-none focus:border-[#3E5A3F]"
             />
           </div>
           <div>
@@ -1850,8 +1850,8 @@ function CreateResumeModal({
                   className={[
                     'rounded-xl border px-2 py-2 text-center transition',
                     template === t.value
-                      ? 'border-purple-500 bg-purple-600/15 text-purple-800 dark:text-purple-200'
-                      : 'border-purple-200 dark:border-white/10 text-slate-600 dark:text-gray-400',
+                      ? 'border-[#3E5A3F] bg-[#3E5A3F]/15 text-[#0F1F17] dark:text-[#C7CBB8]'
+                      : 'border-[#6B7F67]/50 dark:border-white/10 text-slate-600 dark:text-gray-400',
                   ].join(' ')}
                 >
                   <div className="text-xs font-bold">{t.label}</div>
@@ -1864,7 +1864,7 @@ function CreateResumeModal({
               type="checkbox"
               checked={seedFromProfile}
               onChange={(e) => setSeedFromProfile(e.target.checked)}
-              className="rounded border-purple-300 text-purple-600"
+              className="rounded border-[#6B7F67] text-[#3E5A3F] dark:text-[#C7CBB8]"
             />
             Pre-fill available info from my Progress Copilot Profile
           </label>
@@ -1872,14 +1872,14 @@ function CreateResumeModal({
             <button
               type="button"
               onClick={onClose}
-              className="rounded-xl border border-purple-200 dark:border-white/15 px-4 py-2 text-sm font-semibold text-slate-700 dark:text-gray-300"
+              className="rounded-xl border border-[#6B7F67]/50 dark:border-white/15 px-4 py-2 text-sm font-semibold text-slate-700 dark:text-gray-300"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={isSubmitting}
-              className="rounded-xl bg-gradient-to-r from-purple-600 to-fuchsia-600 px-5 py-2 text-sm font-semibold text-white disabled:opacity-60"
+              className="rounded-xl bg-gradient-to-r from-[#3E5A3F] to-[#6B7F67] px-5 py-2 text-sm font-semibold text-white disabled:opacity-60"
             >
               {isSubmitting ? 'Creating...' : 'Create Resume'}
             </button>

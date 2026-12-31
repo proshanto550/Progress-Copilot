@@ -9,56 +9,96 @@
  */
 
 :root {
-  --bg-primary: #F8FAFC;
-  --bg-secondary: #F1F5F9;
+  --bg-primary: #F4F5EF;
+  --bg-secondary: #C7CBB8;
   --card-bg: #FFFFFF;
-  --text-primary: #0F172A;
-  --text-secondary: #475569;
-  --text-muted: #64748B;
-  --border-main: #E2E8F0;
-  --ambient-glow: radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.08), transparent 70%);
+  --text-primary: #0F1F17;
+  --text-secondary: #3D4337;
+  --text-muted: #5A6B56;
+  --border-main: rgba(107, 127, 103, 0.40);
+  --ambient-glow: radial-gradient(circle at 50% 0%, rgba(199, 203, 184, 0.28), transparent 70%);
 }
 
 html.dark {
-  --bg-primary: #0B0F19;
-  --bg-secondary: #111827;
-  --card-bg: #161F30;
-  --text-primary: #F9FAFB;
-  --text-secondary: #9CA3AF;
-  --text-muted: #6B7280;
-  --border-main: #1F293D;
-  --ambient-glow: radial-gradient(circle at 50% 0%, rgba(124, 58, 237, 0.18), transparent 70%);
+  --bg-primary: #09130E;
+  --bg-secondary: #060D09;
+  --card-bg: rgba(30, 58, 46, 0.45);
+  --text-primary: #F1F3EB;
+  --text-secondary: #C7CBB8;
+  --text-muted: #95A690;
+  --border-main: rgba(199, 203, 184, 0.20);
+  --ambient-glow: radial-gradient(circle at 50% 0%, rgba(62, 90, 63, 0.22), transparent 70%);
 }
 
 html, body, #root { 
   height: 100%; 
+  scroll-behavior: smooth;
 }
 
 body {
   margin: 0;
   background-color: var(--bg-primary);
   background-image: 
-    radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.12) 0px, transparent 55%),
-    radial-gradient(at 100% 0%, rgba(168, 85, 247, 0.12) 0px, transparent 55%),
-    radial-gradient(at 50% 100%, rgba(56, 189, 248, 0.1) 0px, transparent 60%);
+    radial-gradient(at 0% 0%, rgba(199, 203, 184, 0.35) 0px, transparent 55%),
+    radial-gradient(at 100% 0%, rgba(107, 127, 103, 0.16) 0px, transparent 55%),
+    radial-gradient(at 50% 100%, rgba(199, 203, 184, 0.24) 0px, transparent 60%);
   background-attachment: fixed;
   color: var(--text-primary);
   font-family: 'Inter', sans-serif;
   overflow-x: hidden;
-  transition: background-color 300ms ease-in-out, color 300ms ease-in-out, border-color 300ms ease-in-out;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 300ms cubic-bezier(0.22, 1, 0.36, 1), color 300ms ease, border-color 300ms ease;
 }
 
 html.dark body {
-  background-color: #0B0F19;
+  background-color: #09130E;
   background-image: 
-    radial-gradient(at 0% 0%, rgba(124, 58, 237, 0.20) 0px, transparent 60%),
-    radial-gradient(at 100% 0%, rgba(79, 70, 229, 0.20) 0px, transparent 60%),
-    radial-gradient(at 50% 90%, rgba(14, 165, 233, 0.12) 0px, transparent 60%);
+    radial-gradient(at 0% 0%, rgba(62, 90, 63, 0.24) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(30, 58, 46, 0.28) 0px, transparent 50%),
+    radial-gradient(at 50% 95%, rgba(6, 13, 9, 0.85) 0px, transparent 65%);
+}
+
+/* Global Dark Mode Readability & Contrast Safeguards */
+html.dark .text-gray-400,
+html.dark .text-slate-400,
+html.dark .dark\:text-gray-400,
+html.dark .dark\:text-slate-400 {
+  color: #B4BCAA !important;
+}
+
+html.dark .text-gray-500,
+html.dark .text-slate-500,
+html.dark .dark\:text-gray-500,
+html.dark .dark\:text-slate-500 {
+  color: #95A690 !important;
+}
+
+html.dark .text-gray-300,
+html.dark .text-slate-300,
+html.dark .dark\:text-gray-300,
+html.dark .dark\:text-gray-200 {
+  color: #E3E6DA !important;
+}
+
+html.dark .dark\:text-white {
+  color: #F3F5EE;
+}
+
+/* Subtle glass border polish across dark mode */
+html.dark .border-white\/10,
+html.dark .dark\:border-white\/10 {
+  border-color: rgba(199, 203, 184, 0.22) !important;
+}
+
+html.dark .border-white\/5,
+html.dark .dark\:border-white\/5 {
+  border-color: rgba(199, 203, 184, 0.14) !important;
 }
 
 ::selection { 
-  background: rgba(168, 85, 247, 0.6); 
-  color: #ffffff; 
+  background: rgba(62, 90, 63, 0.65); 
+  color: #F1F3EB; 
 }
 
 select,
@@ -71,90 +111,122 @@ select optgroup {
 html.dark select,
 html.dark select option,
 html.dark select optgroup {
-  background-color: #161F30;
-  color: #F9FAFB;
+  background-color: #1E3A2E;
+  color: #F1F3EB;
 }
 
 html.dark select option:checked {
-  background-color: #212B42;
-  color: #FFFFFF;
+  background-color: #3E5A3F;
+  color: #F1F3EB;
 }
 
 /* Light & Dark Form Elements Contrast */
 input, textarea, select {
   color: var(--text-primary);
+  transition: border-color 200ms ease, box-shadow 200ms ease, background-color 200ms ease;
 }
 
 html:not(.dark) input,
 html:not(.dark) textarea,
 html:not(.dark) select {
-  color: #0F172A !important;
-  background-color: rgba(255, 255, 255, 0.95);
-  border-color: #CBD5E1;
+  color: #0F1F17 !important;
+  background-color: rgba(255, 255, 255, 0.96);
+  border-color: #B4BAAC;
 }
 
 html:not(.dark) input::placeholder,
 html:not(.dark) textarea::placeholder {
-  color: #64748B !important;
+  color: #5A6B56 !important;
 }
 
 html.dark input,
 html.dark textarea,
 html.dark select {
-  color: #F9FAFB;
-  background-color: rgba(22, 31, 48, 0.75);
-  border-color: #1F293D;
+  color: #F1F3EB !important;
+  background-color: rgba(15, 31, 23, 0.72);
+  border-color: rgba(107, 127, 103, 0.45);
 }
 
-/* ───────────────────── Utility Gradient & Glass Classes ───────────────────── */
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: rgba(199, 203, 184, 0.65) !important;
+}
+
+/* ───────────────────── Utility Gradient, Glass & Shimmer Classes ───────────────────── */
 
 .gradient-text-hero {
-  background: linear-gradient(135deg, #6366F1 0%, #A855F7 50%, #EC4899 100%);
+  background: linear-gradient(135deg, #3E5A3F 0%, #6B7F67 55%, #C7CBB8 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .gradient-btn-primary {
-  background: linear-gradient(135deg, #7C3AED 0%, #4F46E5 100%);
-  box-shadow: 0 4px 20px -2px rgba(99, 102, 241, 0.45);
-  transition: all 250ms ease-in-out;
+  background: linear-gradient(135deg, #3E5A3F 0%, #1E3A2E 100%);
+  box-shadow: 0 4px 20px -2px rgba(62, 90, 63, 0.45);
+  transition: all 250ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .gradient-btn-primary:hover {
   filter: brightness(1.12);
   transform: translateY(-1px);
-  box-shadow: 0 6px 24px -1px rgba(99, 102, 241, 0.6);
+  box-shadow: 0 6px 24px -1px rgba(107, 127, 103, 0.45);
 }
 
 .glass-nav {
-  background: rgba(248, 250, 252, 0.85);
+  background: rgba(199, 203, 184, 0.78);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(226, 232, 240, 0.8);
-  color: #0F172A;
+  border: 1px solid rgba(107, 127, 103, 0.35);
+  color: #0F1F17;
 }
 
 html.dark .glass-nav {
-  background: rgba(11, 15, 25, 0.85);
+  background: rgba(15, 31, 23, 0.90);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(31, 41, 61, 0.8);
-  color: #F9FAFB;
+  border: 1px solid rgba(107, 127, 103, 0.25);
+  color: #F1F3EB;
 }
 
 .dark-card {
-  background: linear-gradient(145deg, #161F30 0%, #0F172A 100%);
-  border: 1px solid rgba(31, 41, 61, 0.8);
-  transition: all 0.3s ease;
+  background: linear-gradient(145deg, rgba(30, 58, 46, 0.48) 0%, rgba(15, 31, 23, 0.55) 100%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(199, 203, 184, 0.18);
+  box-shadow: inset 0 1px 0 rgba(241, 243, 235, 0.08), 0 12px 32px -8px rgba(0, 0, 0, 0.55);
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .dark-card:hover {
-  border-color: rgba(168, 85, 247, 0.4);
+  border-color: rgba(199, 203, 184, 0.38);
+  background: linear-gradient(145deg, rgba(30, 58, 46, 0.62) 0%, rgba(15, 31, 23, 0.68) 100%);
   transform: translateY(-2px);
 }
 
 .resource-card {
-  background: linear-gradient(180deg, rgba(22, 31, 48, 0.95), rgba(11, 15, 25, 0.98));
-  border: 1px solid rgba(168, 85, 247, 0.25);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 20px 40px rgba(11, 15, 25, 0.45);
+  background: linear-gradient(180deg, rgba(61, 67, 55, 0.85), rgba(15, 31, 23, 0.96));
+  border: 1px solid rgba(107, 127, 103, 0.35);
+  box-shadow: inset 0 1px 0 rgba(241, 243, 235, 0.08), 0 20px 40px rgba(15, 31, 23, 0.50);
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(107, 127, 103, 0.14) 0%,
+    rgba(199, 203, 184, 0.42) 50%,
+    rgba(107, 127, 103, 0.14) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.6s linear infinite;
+}
+
+html.dark .skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(30, 58, 46, 0.65) 0%,
+    rgba(62, 90, 63, 0.60) 50%,
+    rgba(30, 58, 46, 0.65) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.6s linear infinite;
 }
 
 @keyframes badgeFloat {

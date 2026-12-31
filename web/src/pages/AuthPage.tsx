@@ -44,7 +44,7 @@ export default function AuthPage({
       <SiteHeader isAuthed={isAuthed} />
 
       <div className="flex-1 flex items-center justify-center px-4 py-10 relative">
-        <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[520px] h-[320px] bg-purple-500/30 rounded-full blur-[140px] pointer-events-none" />
+        <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[520px] h-[320px] bg-[#3E5A3F]/30 rounded-full blur-[140px] pointer-events-none" />
         <div className="absolute bottom-0 right-0 w-96 h-96 bg-pink-600/20 rounded-full blur-3xl pointer-events-none" />
 
         <div className="relative w-full max-w-5xl rounded-3xl border border-white/10 bg-[#0e0a1c]/80 backdrop-blur-xl shadow-2xl grid grid-cols-1 md:grid-cols-2 overflow-hidden">
@@ -53,7 +53,7 @@ export default function AuthPage({
           <Logo />
           <div className="relative flex-1 flex items-center justify-center">
             <div className="absolute inset-0 flex items-center justify-center">
-              <div className="w-72 h-72 rounded-full border border-purple-500/20" />
+              <div className="w-72 h-72 rounded-full border border-[#3E5A3F]/20" />
             </div>
             <motion.img
               src="/mascot.png"
@@ -141,14 +141,14 @@ function LoginForm({ onSwitch }: { onSwitch: () => void }) {
         whileTap={{ scale: 0.97 }}
         disabled={loading}
         type="submit"
-        className="w-full rounded-full bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 disabled:opacity-60 text-white font-semibold py-3 shadow-glow-purple transition-all"
+        className="w-full rounded-full bg-gradient-to-r from-[#3E5A3F] to-[#3E5A3F] hover:from-[#3E5A3F] hover:to-[#6B7F67] disabled:opacity-60 text-white font-semibold py-3 shadow-glow-purple transition-all"
       >
         {loading ? 'Signing in…' : 'Login'}
       </motion.button>
 
       <p className="text-center text-sm text-gray-400">
         Create new account or{' '}
-        <button type="button" onClick={onSwitch} className="text-purple-300 hover:text-purple-200 font-semibold">
+        <button type="button" onClick={onSwitch} className="text-[#6B7F67] hover:text-[#C7CBB8] font-semibold">
           Signup
         </button>
       </p>
@@ -211,7 +211,7 @@ function SignupForm({ onSwitch }: { onSwitch: () => void }) {
 
       <p className="text-center text-sm text-gray-400">
         Already have an account?{' '}
-        <button type="button" onClick={onSwitch} className="text-purple-300 hover:text-purple-200 font-semibold">
+        <button type="button" onClick={onSwitch} className="text-[#6B7F67] hover:text-[#C7CBB8] font-semibold">
           Login
         </button>
       </p>
@@ -240,13 +240,13 @@ function Field({
           placeholder={placeholder}
           required={required}
           autoComplete={autoComplete}
-          className="w-full px-4 py-3 pr-11 rounded-xl bg-[#120e22] border border-white/10 text-white placeholder-gray-500 text-sm focus:outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500/30 transition"
+          className="w-full px-4 py-3 pr-11 rounded-xl bg-[#120e22] border border-white/10 text-white placeholder-gray-500 text-sm focus:outline-none focus:border-[#3E5A3F] focus:ring-2 focus:ring-[#3E5A3F]/30 transition"
         />
         {isPasswordField && (
           <button
             type="button"
             onClick={() => setShowPassword((prev) => !prev)}
-            className="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-purple-300 transition-colors focus:outline-none p-1 rounded-md"
+            className="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#6B7F67] transition-colors focus:outline-none p-1 rounded-md"
             title={showPassword ? 'Hide password' : 'Show password'}
             aria-label={showPassword ? 'Hide password' : 'Show password'}
           >

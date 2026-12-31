@@ -63,10 +63,10 @@ const LEAGUES: {
     key: 'DIAMOND',
     label: 'Diamond League',
     icon: '👑',
-    badgeBg: 'bg-fuchsia-500/20 dark:bg-fuchsia-950/50',
-    borderColor: 'border-fuchsia-500/60',
+    badgeBg: 'bg-[#6B7F67]/20 dark:bg-fuchsia-950/50',
+    borderColor: 'border-[#6B7F67]/60',
     glowColor: 'shadow-[0_0_30px_rgba(217,70,239,0.5)]',
-    textColor: 'text-fuchsia-600 dark:text-fuchsia-300',
+    textColor: 'text-fuchsia-600 dark:text-[#6B7F67]',
   },
 ];
 
@@ -100,19 +100,19 @@ export function LeaderboardPage() {
   return (
     <div className="relative min-h-screen pb-24 space-y-8 px-2 sm:px-4 md:px-6 max-w-7xl mx-auto">
       {/* ────────────────────── Banner Header ────────────────────── */}
-      <div className="relative overflow-hidden rounded-3xl p-6 sm:p-8 bg-gradient-to-r from-purple-900/90 via-indigo-900/80 to-slate-900/90 border border-purple-500/30 text-white shadow-2xl">
-        <div className="absolute top-0 right-0 -mt-12 -mr-12 w-64 h-64 bg-fuchsia-500/20 rounded-full blur-3xl pointer-events-none" />
+      <div className="relative overflow-hidden rounded-3xl p-6 sm:p-8 bg-gradient-to-r from-purple-900/90 via-indigo-900/80 to-slate-900/90 border border-[#3E5A3F]/30 text-white shadow-2xl">
+        <div className="absolute top-0 right-0 -mt-12 -mr-12 w-64 h-64 bg-[#6B7F67]/20 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute bottom-0 left-1/3 -mb-12 w-64 h-64 bg-indigo-500/20 rounded-full blur-3xl pointer-events-none" />
 
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/20 border border-purple-400/30 text-purple-300 text-xs font-bold tracking-wide uppercase">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#3E5A3F]/20 border border-[#6B7F67]/30 text-[#6B7F67] text-xs font-bold tracking-wide uppercase">
               <Trophy size={14} className="text-yellow-400" /> Arena & League Standings
             </div>
             <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight bg-gradient-to-r from-white via-purple-100 to-fuchsia-300 bg-clip-text text-transparent">
               Weekly Leaderboards
             </h1>
-            <p className="text-sm text-purple-200/80 max-w-xl">
+            <p className="text-sm text-[#C7CBB8]/80 max-w-xl">
               Earn weekly points by completing tasks and targets. The top 20% get promoted to higher leagues every Sunday at midnight!
             </p>
           </div>
@@ -120,11 +120,11 @@ export function LeaderboardPage() {
           {/* Current User League Card */}
           {currentUserInfo && (
             <div className="shrink-0 p-4 rounded-2xl bg-white/10 backdrop-blur-xl border border-white/15 shadow-xl flex items-center gap-4">
-              <div className="w-12 h-12 rounded-xl flex items-center justify-center text-2xl bg-purple-500/20 border border-purple-400/40 shadow-inner">
+              <div className="w-12 h-12 rounded-xl flex items-center justify-center text-2xl bg-[#3E5A3F]/20 border border-[#6B7F67]/40 shadow-inner">
                 {activeLeagueMeta.icon}
               </div>
               <div>
-                <p className="text-[11px] font-extrabold text-purple-300 uppercase tracking-wider">
+                <p className="text-[11px] font-extrabold text-[#6B7F67] uppercase tracking-wider">
                   Your Current Standing
                 </p>
                 <div className="flex items-center gap-2">
@@ -135,7 +135,7 @@ export function LeaderboardPage() {
                     <Zap size={12} /> {currentUserInfo.weeklyPoints} pts
                   </span>
                 </div>
-                <p className="text-xs text-purple-200/70 mt-0.5">{currentUserInfo.league} League</p>
+                <p className="text-xs text-[#C7CBB8]/70 mt-0.5">{currentUserInfo.league} League</p>
               </div>
             </div>
           )}
@@ -154,13 +154,13 @@ export function LeaderboardPage() {
               className={`relative flex items-center gap-2.5 px-4 sm:px-5 py-3 rounded-2xl font-bold text-xs sm:text-sm transition-all shrink-0 border ${
                 isActive
                   ? `${league.badgeBg} ${league.borderColor} ${league.textColor} ${league.glowColor} border-2 scale-105`
-                  : 'bg-white/70 dark:bg-white/[0.03] border-purple-200/60 dark:border-white/10 text-slate-600 dark:text-gray-400 hover:border-purple-400'
+                  : 'bg-white/70 dark:bg-white/[0.03] border-[#6B7F67]/60 dark:border-white/10 text-slate-600 dark:text-gray-400 hover:border-[#6B7F67]'
               }`}
             >
               <span className="text-lg">{league.icon}</span>
               <span>{league.label}</span>
               {data?.currentUser?.league === league.key && (
-                <span className="text-[10px] px-1.5 py-0.5 rounded-md bg-purple-500/20 text-purple-700 dark:text-purple-300 font-extrabold uppercase">
+                <span className="text-[10px] px-1.5 py-0.5 rounded-md bg-[#3E5A3F]/20 text-[#3E5A3F] dark:text-[#6B7F67] font-extrabold uppercase">
                   You
                 </span>
               )}
@@ -172,8 +172,8 @@ export function LeaderboardPage() {
       {/* Loading state */}
       {isLoading && (
         <div className="space-y-4 py-12 text-center">
-          <div className="inline-block w-10 h-10 border-4 border-purple-500 border-t-transparent rounded-full animate-spin" />
-          <p className="text-sm font-semibold text-slate-500 dark:text-purple-300">
+          <div className="inline-block w-10 h-10 border-4 border-[#3E5A3F] border-t-transparent rounded-full animate-spin" />
+          <p className="text-sm font-semibold text-slate-500 dark:text-[#6B7F67]">
             Loading leaderboard standings...
           </p>
         </div>
@@ -248,8 +248,8 @@ export function LeaderboardPage() {
 
             {/* Empty state */}
             {leaderboard.length === 0 && (
-              <div className="p-12 text-center rounded-3xl bg-white/70 dark:bg-white/[0.02] border border-purple-200/60 dark:border-white/10">
-                <Shield size={40} className="mx-auto text-purple-400/60 mb-3" />
+              <div className="p-12 text-center rounded-3xl bg-white/70 dark:bg-white/[0.02] border border-[#6B7F67]/60 dark:border-white/10">
+                <Shield size={40} className="mx-auto text-[#6B7F67]/60 mb-3" />
                 <h3 className="font-bold text-base text-slate-900 dark:text-white">
                   No competitors in this league yet
                 </h3>
@@ -276,8 +276,8 @@ export function LeaderboardPage() {
                         key={user.id}
                         className={`flex items-center justify-between gap-4 p-3.5 rounded-2xl transition-all ${
                           isSelf
-                            ? 'bg-gradient-to-r from-purple-900/40 via-fuchsia-900/30 to-purple-900/40 border-2 border-fuchsia-500 shadow-[0_0_20px_rgba(217,70,239,0.35)]'
-                            : 'bg-white/80 dark:bg-white/[0.03] border border-purple-200/60 dark:border-white/10 hover:border-purple-400'
+                            ? 'bg-gradient-to-r from-purple-900/40 via-fuchsia-900/30 to-purple-900/40 border-2 border-[#6B7F67] shadow-[0_0_20px_rgba(217,70,239,0.35)]'
+                            : 'bg-white/80 dark:bg-white/[0.03] border border-[#6B7F67]/60 dark:border-white/10 hover:border-[#6B7F67]'
                         }`}
                       >
                         {/* Left: Rank + Avatar + Name */}
@@ -285,14 +285,14 @@ export function LeaderboardPage() {
                           <span
                             className={`w-8 h-8 rounded-xl flex items-center justify-center font-extrabold text-xs shrink-0 ${
                               isSelf
-                                ? 'bg-fuchsia-500 text-white shadow-md'
-                                : 'bg-purple-500/10 text-purple-700 dark:text-violet-300'
+                                ? 'bg-[#6B7F67] text-white shadow-md'
+                                : 'bg-[#3E5A3F]/10 text-[#3E5A3F] dark:text-[#6B7F67]'
                             }`}
                           >
                             #{user.rank}
                           </span>
 
-                          <div className="relative w-10 h-10 rounded-full overflow-hidden shrink-0 border border-purple-500/30">
+                          <div className="relative w-10 h-10 rounded-full overflow-hidden shrink-0 border border-[#3E5A3F]/30">
                             {user.avatar ? (
                               <img
                                 src={user.avatar}
@@ -300,7 +300,7 @@ export function LeaderboardPage() {
                                 className="w-full h-full object-cover"
                               />
                             ) : (
-                              <div className="w-full h-full flex items-center justify-center bg-gradient-to-tr from-purple-600 to-indigo-600 text-white font-bold text-sm">
+                              <div className="w-full h-full flex items-center justify-center bg-gradient-to-tr from-[#3E5A3F] to-[#3E5A3F] text-white font-bold text-sm">
                                 {initial}
                               </div>
                             )}
@@ -312,19 +312,19 @@ export function LeaderboardPage() {
                               {user.badgeCount > 0 && (
                                 <span
                                   title={`${user.badgeCount} badge${user.badgeCount > 1 ? 's' : ''}${user.topBadgeTitle ? ` • Latest: ${user.topBadgeTitle}` : ''}`}
-                                  className="inline-flex items-center gap-0.5 rounded-full border border-purple-300/60 dark:border-purple-500/30 bg-purple-500/10 px-1.5 py-0.2 text-[10px] font-bold text-purple-700 dark:text-purple-200 shrink-0"
+                                  className="inline-flex items-center gap-0.5 rounded-full border border-[#6B7F67]/60 dark:border-[#3E5A3F]/30 bg-[#3E5A3F]/10 px-1.5 py-0.2 text-[10px] font-bold text-[#3E5A3F] dark:text-[#C7CBB8] shrink-0"
                                 >
                                   <span>{user.topBadgeIcon || '🏅'}</span>
                                   <span>{user.badgeCount}</span>
                                 </span>
                               )}
                               {isSelf && (
-                                <span className="text-[10px] px-1.5 py-0.2 rounded bg-fuchsia-500/20 text-fuchsia-300 font-extrabold">
+                                <span className="text-[10px] px-1.5 py-0.2 rounded bg-[#6B7F67]/20 text-[#6B7F67] font-extrabold">
                                   YOU
                                 </span>
                               )}
                             </p>
-                            <p className="text-[11px] text-slate-500 dark:text-violet-300/70 flex items-center gap-2 mt-0.5">
+                            <p className="text-[11px] text-slate-500 dark:text-[#6B7F67]/70 flex items-center gap-2 mt-0.5">
                               <span className="flex items-center gap-1">
                                 <Flame size={12} className="text-orange-400" /> {user.dailyStreak}d streak
                               </span>
@@ -336,7 +336,7 @@ export function LeaderboardPage() {
 
                         {/* Right: Weekly & Total Points */}
                         <div className="shrink-0 text-right space-y-1">
-                          <div className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-purple-500/15 text-purple-700 dark:text-fuchsia-300 font-extrabold text-xs border border-purple-500/20 shadow-sm">
+                          <div className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#3E5A3F]/15 text-[#3E5A3F] dark:text-[#6B7F67] font-extrabold text-xs border border-[#3E5A3F]/20 shadow-sm">
                             <Zap size={13} className="text-yellow-400" />
                             {user.weeklyPoints} wk pts
                           </div>
@@ -357,13 +357,13 @@ export function LeaderboardPage() {
       {/* ────────────────────── Sticky Bottom User Standing Bar ────────────────────── */}
       {currentUserInList && (
         <div className="fixed bottom-4 left-4 right-4 md:left-72 md:right-8 z-40">
-          <div className="p-3.5 rounded-2xl bg-gradient-to-r from-purple-900/95 via-indigo-900/95 to-slate-900/95 backdrop-blur-xl border-2 border-fuchsia-500 text-white shadow-[0_10px_40px_rgba(0,0,0,0.8)] flex items-center justify-between gap-4">
+          <div className="p-3.5 rounded-2xl bg-gradient-to-r from-purple-900/95 via-indigo-900/95 to-slate-900/95 backdrop-blur-xl border-2 border-[#6B7F67] text-white shadow-[0_10px_40px_rgba(0,0,0,0.8)] flex items-center justify-between gap-4">
             <div className="flex items-center gap-3 min-w-0">
-              <div className="w-10 h-10 rounded-xl bg-fuchsia-500/20 border border-fuchsia-400/40 flex items-center justify-center text-lg font-bold text-fuchsia-300 shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-[#6B7F67]/20 border border-[#6B7F67]/40 flex items-center justify-center text-lg font-bold text-[#6B7F67] shrink-0">
                 #{currentUserInfo.rank}
               </div>
               <div className="min-w-0">
-                <p className="font-extrabold text-xs text-fuchsia-300 flex items-center gap-1 uppercase tracking-wider">
+                <p className="font-extrabold text-xs text-[#6B7F67] flex items-center gap-1 uppercase tracking-wider">
                   <UserCheck size={14} /> Your Standing
                 </p>
                 <p className="text-sm font-bold text-white truncate">
@@ -406,7 +406,7 @@ function PodiumCard({
   if (!user) {
     return (
       <div
-        className={`flex flex-col items-center justify-end p-4 rounded-3xl bg-white/40 dark:bg-white/[0.02] border border-dashed border-purple-300/40 dark:border-white/10 ${heightClass}`}
+        className={`flex flex-col items-center justify-end p-4 rounded-3xl bg-white/40 dark:bg-white/[0.02] border border-dashed border-[#6B7F67]/40 dark:border-white/10 ${heightClass}`}
       >
         <span className="text-2xl opacity-40">{icon}</span>
         <span className="text-xs text-slate-400 mt-2 font-medium">Empty</span>
@@ -418,7 +418,7 @@ function PodiumCard({
 
   return (
     <div
-      className={`relative flex flex-col items-center justify-between p-3 sm:p-4 rounded-3xl bg-gradient-to-b from-white/90 via-purple-50/80 to-indigo-100/90 dark:from-[#1d143a]/90 dark:via-[#160e2e]/90 dark:to-[#0f0920]/90 backdrop-blur-xl border border-purple-200/80 dark:border-purple-500/30 shadow-xl transition-transform ${heightClass}`}
+      className={`relative flex flex-col items-center justify-between p-3 sm:p-4 rounded-3xl bg-gradient-to-b from-white/90 via-purple-50/80 to-indigo-100/90 dark:from-[#3E5A3F]/90 dark:via-[#1E3A2E]/90 dark:to-[#0F1F17]/90 backdrop-blur-xl border border-[#6B7F67]/80 dark:border-[#3E5A3F]/30 shadow-xl transition-transform ${heightClass}`}
     >
       {/* Crown */}
       <div className="absolute -top-4 left-1/2 -translate-x-1/2">
@@ -431,7 +431,7 @@ function PodiumCard({
           {user.avatar ? (
             <img src={user.avatar} alt={user.fullName} className="w-full h-full object-cover" />
           ) : (
-            <div className="w-full h-full flex items-center justify-center bg-gradient-to-tr from-purple-600 via-indigo-600 to-fuchsia-600 text-white font-extrabold text-base sm:text-xl">
+            <div className="w-full h-full flex items-center justify-center bg-gradient-to-tr from-[#3E5A3F] via-[#3E5A3F] to-[#6B7F67] text-white font-extrabold text-base sm:text-xl">
               {initial}
             </div>
           )}
@@ -452,14 +452,14 @@ function PodiumCard({
           {user.badgeCount > 0 && (
             <span
               title={`${user.badgeCount} badge${user.badgeCount > 1 ? 's' : ''}`}
-              className="inline-flex items-center gap-0.5 rounded-full border border-purple-300/60 dark:border-purple-500/30 bg-purple-500/15 px-1.5 py-0.2 text-[10px] font-bold text-purple-700 dark:text-purple-200 shrink-0"
+              className="inline-flex items-center gap-0.5 rounded-full border border-[#6B7F67]/60 dark:border-[#3E5A3F]/30 bg-[#3E5A3F]/15 px-1.5 py-0.2 text-[10px] font-bold text-[#3E5A3F] dark:text-[#C7CBB8] shrink-0"
             >
               {user.topBadgeIcon || '🏅'} {user.badgeCount}
             </span>
           )}
         </p>
         <div className="flex flex-col items-center gap-1">
-          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-purple-500/15 text-purple-700 dark:text-fuchsia-300 font-extrabold text-[11px]">
+          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#3E5A3F]/15 text-[#3E5A3F] dark:text-[#6B7F67] font-extrabold text-[11px]">
             <Zap size={11} className="text-yellow-400" />
             {user.weeklyPoints} wk pts
           </span>

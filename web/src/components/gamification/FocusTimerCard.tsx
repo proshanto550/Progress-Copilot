@@ -55,8 +55,8 @@ export function FocusTimerCard() {
       title: 'Deep Focus Session',
       color: '#a855f7',
       glow: 'rgba(168, 85, 247, 0.35)',
-      gradient: 'from-purple-600 via-fuchsia-600 to-indigo-600',
-      border: 'border-purple-500/30',
+      gradient: 'from-[#3E5A3F] via-[#6B7F67] to-[#3E5A3F]',
+      border: 'border-[#3E5A3F]/30',
       icon: Brain,
     },
     shortBreak: {
@@ -71,7 +71,7 @@ export function FocusTimerCard() {
       title: 'Extended Rest',
       color: '#3b82f6',
       glow: 'rgba(59, 130, 246, 0.35)',
-      gradient: 'from-sky-600 via-blue-600 to-indigo-600',
+      gradient: 'from-sky-600 via-blue-600 to-[#3E5A3F]',
       border: 'border-blue-500/30',
       icon: Coffee,
     },
@@ -87,7 +87,7 @@ export function FocusTimerCard() {
   };
 
   return (
-    <div className="relative overflow-hidden rounded-3xl border border-purple-200/80 dark:border-cardBorder bg-gradient-to-br from-slate-50/95 via-indigo-50/70 to-purple-50/60 dark:from-[#160e2e]/90 dark:to-[#0c071a]/95 p-6 shadow-xl dark:shadow-glow-purple">
+    <div className="relative overflow-hidden rounded-3xl border border-[#6B7F67]/80 dark:border-cardBorder bg-gradient-to-br from-slate-50/95 via-[#C7CBB8]/70 dark:via-[#1B3328] to-[#6B7F67]/20 dark:from-[#1E3A2E] dark:to-[#162B22] p-6 shadow-xl dark:shadow-glow-purple">
       {/* Top Header */}
       <div className="flex items-center justify-between gap-3 mb-4">
         <div className="flex items-center gap-2.5">
@@ -100,7 +100,7 @@ export function FocusTimerCard() {
             <h3 className="font-extrabold text-base text-slate-900 dark:text-white leading-tight">
               {currentTheme.title}
             </h3>
-            <p className="text-[11px] text-slate-500 dark:text-violet-300/70">
+            <p className="text-[11px] text-slate-500 dark:text-[#6B7F67]/70">
               {mode === 'work'
                 ? `Earn +2 points per ${durationsInMinutes.work}-min focus session`
                 : 'Rest your eyes & refresh'}
@@ -115,8 +115,8 @@ export function FocusTimerCard() {
             title="Custom Timer Durations"
             className={`p-2 rounded-xl transition ${
               showSettings
-                ? 'bg-purple-600 text-white shadow-sm'
-                : 'text-slate-500 dark:text-violet-300 hover:text-purple-600 dark:hover:text-white hover:bg-purple-500/10'
+                ? 'bg-[#3E5A3F] text-white shadow-sm'
+                : 'text-slate-500 dark:text-[#6B7F67] hover:text-[#3E5A3F] dark:hover:text-white hover:bg-[#3E5A3F]/10'
             }`}
           >
             <Settings2 size={16} />
@@ -126,7 +126,7 @@ export function FocusTimerCard() {
             type="button"
             onClick={toggleMute}
             title={isMuted ? 'Unmute chimes' : 'Mute chimes'}
-            className="p-2 rounded-xl text-slate-500 dark:text-violet-300 hover:text-purple-600 dark:hover:text-white hover:bg-purple-500/10 transition"
+            className="p-2 rounded-xl text-slate-500 dark:text-[#6B7F67] hover:text-[#3E5A3F] dark:hover:text-white hover:bg-[#3E5A3F]/10 transition"
           >
             {isMuted ? <VolumeX size={16} /> : <Volume2 size={16} />}
           </button>
@@ -141,16 +141,16 @@ export function FocusTimerCard() {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.2 }}
-            className="overflow-hidden mb-5 rounded-2xl bg-white/90 dark:bg-[#100922] border border-purple-200/80 dark:border-cardBorder p-4 shadow-lg"
+            className="overflow-hidden mb-5 rounded-2xl bg-white/90 dark:bg-[#100922] border border-[#6B7F67]/80 dark:border-cardBorder p-4 shadow-lg"
           >
-            <div className="flex items-center justify-between pb-2 mb-3 border-b border-purple-200/60 dark:border-cardBorder/40">
+            <div className="flex items-center justify-between pb-2 mb-3 border-b border-[#6B7F67]/60 dark:border-cardBorder/40">
               <span className="text-xs font-black text-slate-900 dark:text-white flex items-center gap-1.5">
-                <Settings2 size={14} className="text-purple-500" /> Custom Timer Durations
+                <Settings2 size={14} className="text-[#3E5A3F] dark:text-[#C7CBB8]" /> Custom Timer Durations
               </span>
               <button
                 type="button"
                 onClick={resetAllDurationsToDefault}
-                className="text-[10px] font-bold text-slate-500 dark:text-violet-300/70 hover:text-purple-600 dark:hover:text-white flex items-center gap-1 hover:underline"
+                className="text-[10px] font-bold text-slate-500 dark:text-[#6B7F67]/70 hover:text-[#3E5A3F] dark:hover:text-white flex items-center gap-1 hover:underline"
               >
                 <RotateCw size={11} /> Reset Defaults
               </button>
@@ -159,7 +159,7 @@ export function FocusTimerCard() {
             {/* Duration inputs */}
             <div className="grid grid-cols-3 gap-2 mb-3">
               <div>
-                <label className="block text-[10px] font-extrabold text-purple-700 dark:text-fuchsia-300 mb-1">
+                <label className="block text-[10px] font-extrabold text-[#3E5A3F] dark:text-[#6B7F67] mb-1">
                   Focus (min)
                 </label>
                 <input
@@ -170,7 +170,7 @@ export function FocusTimerCard() {
                   onChange={(e) =>
                     setCustomDurationInMinutes('work', parseInt(e.target.value) || 25)
                   }
-                  className="w-full text-center py-1.5 px-2 rounded-xl bg-slate-100 dark:bg-white/5 border border-purple-200 dark:border-cardBorder text-slate-900 dark:text-white font-extrabold text-xs focus:outline-none focus:border-purple-500"
+                  className="w-full text-center py-1.5 px-2 rounded-xl bg-slate-100 dark:bg-white/5 border border-[#6B7F67]/50 dark:border-cardBorder text-slate-900 dark:text-white font-extrabold text-xs focus:outline-none focus:border-[#3E5A3F]"
                 />
               </div>
 
@@ -186,7 +186,7 @@ export function FocusTimerCard() {
                   onChange={(e) =>
                     setCustomDurationInMinutes('shortBreak', parseInt(e.target.value) || 5)
                   }
-                  className="w-full text-center py-1.5 px-2 rounded-xl bg-slate-100 dark:bg-white/5 border border-purple-200 dark:border-cardBorder text-slate-900 dark:text-white font-extrabold text-xs focus:outline-none focus:border-emerald-500"
+                  className="w-full text-center py-1.5 px-2 rounded-xl bg-slate-100 dark:bg-white/5 border border-[#6B7F67]/50 dark:border-cardBorder text-slate-900 dark:text-white font-extrabold text-xs focus:outline-none focus:border-emerald-500"
                 />
               </div>
 
@@ -202,33 +202,33 @@ export function FocusTimerCard() {
                   onChange={(e) =>
                     setCustomDurationInMinutes('longBreak', parseInt(e.target.value) || 15)
                   }
-                  className="w-full text-center py-1.5 px-2 rounded-xl bg-slate-100 dark:bg-white/5 border border-purple-200 dark:border-cardBorder text-slate-900 dark:text-white font-extrabold text-xs focus:outline-none focus:border-sky-500"
+                  className="w-full text-center py-1.5 px-2 rounded-xl bg-slate-100 dark:bg-white/5 border border-[#6B7F67]/50 dark:border-cardBorder text-slate-900 dark:text-white font-extrabold text-xs focus:outline-none focus:border-sky-500"
                 />
               </div>
             </div>
 
             {/* Quick Presets */}
-            <div className="flex items-center justify-between gap-1 pt-2 border-t border-purple-200/50 dark:border-cardBorder/40">
-              <span className="text-[10px] font-bold text-slate-400 dark:text-violet-300/60">Presets:</span>
+            <div className="flex items-center justify-between gap-1 pt-2 border-t border-[#6B7F67]/50 dark:border-cardBorder/40">
+              <span className="text-[10px] font-bold text-slate-400 dark:text-[#6B7F67]/60">Presets:</span>
               <div className="flex items-center gap-1.5">
                 <button
                   type="button"
                   onClick={() => applyPreset(25, 5, 15)}
-                  className="px-2 py-0.5 rounded-lg text-[10px] font-extrabold bg-purple-500/10 text-purple-700 dark:text-fuchsia-300 hover:bg-purple-500/20 transition border border-purple-500/20"
+                  className="px-2 py-0.5 rounded-lg text-[10px] font-extrabold bg-[#3E5A3F]/10 text-[#3E5A3F] dark:text-[#6B7F67] hover:bg-[#3E5A3F]/20 transition border border-[#3E5A3F]/20"
                 >
                   25/5/15m
                 </button>
                 <button
                   type="button"
                   onClick={() => applyPreset(50, 10, 20)}
-                  className="px-2 py-0.5 rounded-lg text-[10px] font-extrabold bg-purple-500/10 text-purple-700 dark:text-fuchsia-300 hover:bg-purple-500/20 transition border border-purple-500/20"
+                  className="px-2 py-0.5 rounded-lg text-[10px] font-extrabold bg-[#3E5A3F]/10 text-[#3E5A3F] dark:text-[#6B7F67] hover:bg-[#3E5A3F]/20 transition border border-[#3E5A3F]/20"
                 >
                   50/10/20m
                 </button>
                 <button
                   type="button"
                   onClick={() => applyPreset(15, 3, 10)}
-                  className="px-2 py-0.5 rounded-lg text-[10px] font-extrabold bg-purple-500/10 text-purple-700 dark:text-fuchsia-300 hover:bg-purple-500/20 transition border border-purple-500/20"
+                  className="px-2 py-0.5 rounded-lg text-[10px] font-extrabold bg-[#3E5A3F]/10 text-[#3E5A3F] dark:text-[#6B7F67] hover:bg-[#3E5A3F]/20 transition border border-[#3E5A3F]/20"
                 >
                   15/3/10m
                 </button>
@@ -239,7 +239,7 @@ export function FocusTimerCard() {
       </AnimatePresence>
 
       {/* Mode Selector Tabs */}
-      <div className="grid grid-cols-3 gap-1.5 p-1 rounded-2xl bg-slate-200/70 dark:bg-[#0c0819] border border-purple-200/60 dark:border-cardBorder/40 mb-6">
+      <div className="grid grid-cols-3 gap-1.5 p-1 rounded-2xl bg-slate-200/70 dark:bg-[#0c0819] border border-[#6B7F67]/60 dark:border-cardBorder/40 mb-6">
         {(['work', 'shortBreak', 'longBreak'] as TimerMode[]).map((m) => (
           <button
             key={m}
@@ -247,8 +247,8 @@ export function FocusTimerCard() {
             onClick={() => setMode(m)}
             className={`py-1.5 px-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1 ${
               mode === m
-                ? 'bg-white dark:bg-purple-600 text-purple-700 dark:text-white shadow-sm'
-                : 'text-slate-600 dark:text-violet-300/70 hover:text-slate-900 dark:hover:text-white'
+                ? 'bg-white dark:bg-[#3E5A3F] text-[#3E5A3F] dark:text-white shadow-sm'
+                : 'text-slate-600 dark:text-[#6B7F67]/70 hover:text-slate-900 dark:hover:text-white'
             }`}
           >
             {m === 'work'
@@ -294,7 +294,7 @@ export function FocusTimerCard() {
             <span className="font-black text-4xl sm:text-5xl text-slate-900 dark:text-white tracking-tight font-mono">
               {formattedTime}
             </span>
-            <span className="text-[11px] font-bold text-purple-600 dark:text-fuchsia-300 mt-1 uppercase tracking-wider">
+            <span className="text-[11px] font-bold text-[#3E5A3F] dark:text-[#6B7F67] mt-1 uppercase tracking-wider">
               {isRunning ? 'Running' : 'Paused'}
             </span>
           </div>
@@ -307,7 +307,7 @@ export function FocusTimerCard() {
           type="button"
           onClick={stop}
           title="Reset Timer"
-          className="p-3 rounded-2xl border border-purple-200 dark:border-cardBorder text-slate-600 dark:text-violet-300 hover:text-slate-900 dark:hover:text-white hover:bg-purple-500/10 transition active:scale-95"
+          className="p-3 rounded-2xl border border-[#6B7F67]/50 dark:border-cardBorder text-slate-600 dark:text-[#6B7F67] hover:text-slate-900 dark:hover:text-white hover:bg-[#3E5A3F]/10 transition active:scale-95"
         >
           <RotateCcw size={18} />
         </button>
@@ -324,7 +324,7 @@ export function FocusTimerCard() {
           <button
             type="button"
             onClick={start}
-            className={`px-8 py-3.5 rounded-2xl bg-gradient-to-r ${currentTheme.gradient} text-white font-bold text-sm shadow-lg shadow-purple-500/25 flex items-center gap-2 hover:brightness-110 active:scale-95 transition`}
+            className={`px-8 py-3.5 rounded-2xl bg-gradient-to-r ${currentTheme.gradient} text-white font-bold text-sm shadow-lg shadow-[#6B7F67]/25 flex items-center gap-2 hover:brightness-110 active:scale-95 transition`}
           >
             <Play size={18} /> Start Focus
           </button>
@@ -334,18 +334,18 @@ export function FocusTimerCard() {
           type="button"
           onClick={skip}
           title="Skip to next session"
-          className="p-3 rounded-2xl border border-purple-200 dark:border-cardBorder text-slate-600 dark:text-violet-300 hover:text-slate-900 dark:hover:text-white hover:bg-purple-500/10 transition active:scale-95"
+          className="p-3 rounded-2xl border border-[#6B7F67]/50 dark:border-cardBorder text-slate-600 dark:text-[#6B7F67] hover:text-slate-900 dark:hover:text-white hover:bg-[#3E5A3F]/10 transition active:scale-95"
         >
           <SkipForward size={18} />
         </button>
       </div>
 
       {/* Bottom Session Stats & Fast-Forward shortcut */}
-      <div className="mt-6 pt-4 border-t border-purple-200/60 dark:border-cardBorder/40 flex items-center justify-between text-xs">
-        <div className="flex items-center gap-1.5 font-bold text-purple-700 dark:text-fuchsia-300">
+      <div className="mt-6 pt-4 border-t border-[#6B7F67]/60 dark:border-cardBorder/40 flex items-center justify-between text-xs">
+        <div className="flex items-center gap-1.5 font-bold text-[#3E5A3F] dark:text-[#6B7F67]">
           <Flame size={15} className="text-amber-500" />
           <span>{totalSessionsCompleted} Sessions Done</span>
-          <span className="text-slate-400 dark:text-violet-300/40">
+          <span className="text-slate-400 dark:text-[#6B7F67]/40">
             (+{totalSessionsCompleted * 2} pts earned)
           </span>
         </div>
@@ -354,7 +354,7 @@ export function FocusTimerCard() {
           type="button"
           onClick={fastForwardSession}
           title="Fast-forward test (awards points on finish)"
-          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10px] font-semibold bg-purple-500/10 text-purple-700 dark:text-violet-300 hover:bg-purple-500/20 transition"
+          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10px] font-semibold bg-[#3E5A3F]/10 text-[#3E5A3F] dark:text-[#6B7F67] hover:bg-[#3E5A3F]/20 transition"
         >
           <Zap size={11} className="text-amber-500" /> Complete Test
         </button>

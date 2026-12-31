@@ -83,8 +83,8 @@ function SectionCard(props: {
   children: ReactNode;
 }) {
   return (
-    <div className="rounded-2xl border border-purple-200/80 dark:border-cardBorder bg-gradient-to-br from-slate-50/95 via-indigo-50/70 to-purple-50/60 dark:from-[#160e2e]/90 dark:to-[#0c071a]/95 p-5 sm:p-6 shadow-md dark:shadow-glow-purple">
-      <div className="flex items-center justify-between mb-6 pb-3 border-b border-purple-200/60 dark:border-cardBorder/40">
+    <div className="rounded-2xl border border-[#6B7F67]/80 dark:border-cardBorder bg-gradient-to-br from-slate-50/95 via-[#C7CBB8]/70 dark:via-[#1B3328] to-[#6B7F67]/20 dark:from-[#1E3A2E] dark:to-[#162B22] p-5 sm:p-6 shadow-md dark:shadow-glow-purple">
+      <div className="flex items-center justify-between mb-6 pb-3 border-b border-[#6B7F67]/60 dark:border-cardBorder/40">
         <h2 className="text-xl font-bold text-slate-900 dark:text-white">
           {props.title}
         </h2>
@@ -92,7 +92,7 @@ function SectionCard(props: {
           <button
             type="button"
             onClick={props.onEdit}
-            className="p-2 rounded-lg text-purple-700 dark:text-violet-300 hover:bg-purple-500/10 dark:hover:bg-white/10 transition"
+            className="p-2 rounded-lg text-[#3E5A3F] dark:text-[#6B7F67] hover:bg-[#3E5A3F]/10 dark:hover:bg-white/10 transition"
             aria-label="Edit section"
             title="Edit"
           >
@@ -102,7 +102,7 @@ function SectionCard(props: {
           <button
             type="button"
             onClick={props.onCancel}
-            className="p-2 rounded-lg text-purple-700 dark:text-violet-300 hover:bg-purple-500/10 dark:hover:bg-white/10 transition"
+            className="p-2 rounded-lg text-[#3E5A3F] dark:text-[#6B7F67] hover:bg-[#3E5A3F]/10 dark:hover:bg-white/10 transition"
             aria-label="Cancel editing"
             title="Cancel"
           >
@@ -114,11 +114,11 @@ function SectionCard(props: {
       {props.children}
 
       {props.isEditing && (
-        <div className="mt-6 pt-4 border-t border-purple-200/60 dark:border-cardBorder/40 flex items-center justify-end gap-3">
+        <div className="mt-6 pt-4 border-t border-[#6B7F67]/60 dark:border-cardBorder/40 flex items-center justify-end gap-3">
           <button
             type="button"
             onClick={props.onCancel}
-            className="px-4 py-2 rounded-lg border border-purple-300 dark:border-cardBorder text-slate-700 dark:text-violet-200 hover:bg-purple-500/10 dark:hover:bg-white/5 transition text-sm font-medium"
+            className="px-4 py-2 rounded-lg border border-[#6B7F67] dark:border-cardBorder text-slate-700 dark:text-[#C7CBB8] hover:bg-[#3E5A3F]/10 dark:hover:bg-white/5 transition text-sm font-medium"
           >
             Cancel
           </button>
@@ -126,7 +126,7 @@ function SectionCard(props: {
             type="button"
             onClick={props.onSave}
             disabled={props.saving}
-            className="px-5 py-2 rounded-lg bg-gradient-to-r from-fuchsia-600 via-purple-600 to-sky-600 text-white text-sm font-medium hover:opacity-90 disabled:opacity-50 inline-flex items-center gap-2 transition shadow-md"
+            className="px-5 py-2 rounded-lg bg-gradient-to-r from-[#3E5A3F] via-[#3E5A3F] to-sky-600 text-white text-sm font-medium hover:opacity-90 disabled:opacity-50 inline-flex items-center gap-2 transition shadow-md"
           >
             {props.saving && <Loader2 size={16} className="animate-spin" />}
             <Save size={16} /> Save changes
@@ -153,7 +153,7 @@ function Field(props: {
 
   return (
     <div>
-      <p className="text-xs text-slate-600 dark:text-violet-300/80 mb-1 font-medium">{props.label}</p>
+      <p className="text-xs text-slate-600 dark:text-[#6B7F67]/80 mb-1 font-medium">{props.label}</p>
       {props.isEditing ? (
         props.children
       ) : (
@@ -166,7 +166,7 @@ function Field(props: {
 }
 
 const inputCls =
-  'w-full rounded-xl bg-slate-100/90 dark:bg-[#0c0a17] border border-purple-200 dark:border-cardBorder px-3.5 py-2.5 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-violet-300/40 focus:border-purple-500 focus:outline-none transition';
+  'w-full rounded-xl bg-slate-100/90 dark:bg-[#0c0a17] border border-[#6B7F67]/50 dark:border-cardBorder px-3.5 py-2.5 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-[#6B7F67]/40 focus:border-[#3E5A3F] focus:outline-none transition';
 
 function TextInput(
   props: React.InputHTMLAttributes<HTMLInputElement> & { icon?: ReactNode },
@@ -174,7 +174,7 @@ function TextInput(
   return (
     <div className="relative">
       {props.icon && (
-        <div className="absolute left-3 top-1/2 -translate-y-1/2 text-purple-600 dark:text-violet-300/80">
+        <div className="absolute left-3 top-1/2 -translate-y-1/2 text-[#3E5A3F] dark:text-[#6B7F67]/80">
           {props.icon}
         </div>
       )}
@@ -270,7 +270,7 @@ function CompletionRing({
           />
         ) : (
           <div
-            className="rounded-full bg-gradient-to-br from-purple-600 to-sky-500 grid place-items-center text-white font-bold text-xl"
+            className="rounded-full bg-gradient-to-br from-[#3E5A3F] to-sky-500 grid place-items-center text-white font-bold text-xl"
             style={{ width: size - stroke * 2.5, height: size - stroke * 2.5 }}
           >
             {alt?.[0]?.toUpperCase() ?? '?'}
@@ -413,20 +413,20 @@ function MyProfileSection(props: {
         </Field>
 
         <div className="sm:col-span-2">
-          <p className="text-xs text-slate-600 dark:text-violet-300/80 mb-2 font-medium">Profile Image</p>
+          <p className="text-xs text-slate-600 dark:text-[#6B7F67]/80 mb-2 font-medium">Profile Image</p>
           <div className="flex items-center gap-4">
             {data.avatar ? (
               <img
                 src={data.avatar}
                 alt="Profile"
-                className="w-20 h-20 rounded-full object-cover border-2 border-purple-300 dark:border-cardBorder shadow-md"
+                className="w-20 h-20 rounded-full object-cover border-2 border-[#6B7F67] dark:border-cardBorder shadow-md"
               />
             ) : (
-              <div className="w-20 h-20 rounded-full bg-gradient-to-br from-purple-600 to-sky-500 grid place-items-center text-white font-bold text-2xl shadow-md">
+              <div className="w-20 h-20 rounded-full bg-gradient-to-br from-[#3E5A3F] to-sky-500 grid place-items-center text-white font-bold text-2xl shadow-md">
                 {data.fullName?.[0]?.toUpperCase() ?? '?'}
               </div>
             )}
-            <label className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-purple-300 dark:border-cardBorder text-purple-700 dark:text-violet-300 cursor-pointer hover:bg-purple-500/10 dark:hover:bg-white/5 transition font-medium text-sm">
+            <label className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-[#6B7F67] dark:border-cardBorder text-[#3E5A3F] dark:text-[#6B7F67] cursor-pointer hover:bg-[#3E5A3F]/10 dark:hover:bg-white/5 transition font-medium text-sm">
               {avatarUploading ? (
                 <Loader2 size={16} className="animate-spin" />
               ) : (
@@ -446,8 +446,8 @@ function MyProfileSection(props: {
 
       {/* Password change — only visible in edit mode */}
       {isEditing && (
-        <div className="mt-8 pt-6 border-t border-purple-200/60 dark:border-cardBorder">
-          <h3 className="text-purple-700 dark:text-fuchsia-400 font-bold mb-4 inline-flex items-center gap-2 text-base">
+        <div className="mt-8 pt-6 border-t border-[#6B7F67]/60 dark:border-cardBorder">
+          <h3 className="text-[#3E5A3F] dark:text-[#6B7F67] font-bold mb-4 inline-flex items-center gap-2 text-base">
             <Lock size={16} /> Password Change
           </h3>
           <div className="grid sm:grid-cols-2 gap-5">
@@ -492,7 +492,7 @@ function MyProfileSection(props: {
               type="button"
               onClick={submitPassword}
               disabled={!pwd.current || !pwd.next}
-              className="px-4 py-2 rounded-xl bg-gradient-to-r from-purple-600 to-sky-600 text-white font-medium hover:opacity-90 disabled:opacity-50 inline-flex items-center gap-2 text-sm shadow-md"
+              className="px-4 py-2 rounded-xl bg-gradient-to-r from-[#3E5A3F] to-sky-600 text-white font-medium hover:opacity-90 disabled:opacity-50 inline-flex items-center gap-2 text-sm shadow-md"
             >
               <ShieldCheck size={16} /> Update Password
             </button>
@@ -784,7 +784,7 @@ function AddressSection(props: {
       )}
 
       {!isEditing && data.permanent?.sameAsPresent ? (
-        <div className="rounded-xl border border-purple-200 dark:border-cardBorder bg-purple-50/70 dark:bg-[#0c0a17] p-3 text-sm text-slate-800 dark:text-violet-300 flex items-center gap-2 font-medium">
+        <div className="rounded-xl border border-[#6B7F67]/50 dark:border-cardBorder bg-purple-50/70 dark:bg-[#0c0a17] p-3 text-sm text-slate-800 dark:text-[#6B7F67] flex items-center gap-2 font-medium">
           <CheckCircle2 size={16} className="text-emerald-500 shrink-0" />
           Same as present address
         </div>
@@ -1095,17 +1095,17 @@ function SkillSection(props: {
           {data.map((s) => (
             <li
               key={s.id}
-              className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl border border-purple-200/80 dark:border-cardBorder bg-purple-50/60 dark:bg-[#0c0a17] px-4 py-3 shadow-sm"
+              className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl border border-[#6B7F67]/80 dark:border-cardBorder bg-purple-50/60 dark:bg-[#0c0a17] px-4 py-3 shadow-sm"
             >
               <div>
                 <span className="text-slate-900 dark:text-white font-bold text-base">{s.skillName}</span>
                 {s.projectLinks && (
-                  <p className="text-xs text-purple-700 dark:text-fuchsia-300/80 truncate mt-0.5 max-w-md font-medium">
+                  <p className="text-xs text-[#3E5A3F] dark:text-[#6B7F67]/80 truncate mt-0.5 max-w-md font-medium">
                     {s.projectLinks}
                   </p>
                 )}
               </div>
-              <span className="text-purple-800 dark:text-violet-300 text-xs sm:text-sm font-semibold shrink-0 bg-purple-500/15 px-3 py-1 rounded-lg border border-purple-500/20">
+              <span className="text-[#0F1F17] dark:text-[#6B7F67] text-xs sm:text-sm font-semibold shrink-0 bg-[#3E5A3F]/15 px-3 py-1 rounded-lg border border-[#3E5A3F]/20">
                 {s.experienceInYear ? `${s.experienceInYear} ${Number(s.experienceInYear) === 1 ? 'Year' : 'Years'} Exp` : 'No experience set'}
               </span>
             </li>
@@ -1118,17 +1118,17 @@ function SkillSection(props: {
           {draft.map((s, i) => (
             <div
               key={s.id ?? `new-${i}`}
-              className="rounded-xl border border-purple-200/80 dark:border-cardBorder bg-slate-100/80 dark:bg-[#0c0a17] p-4 space-y-3 relative"
+              className="rounded-xl border border-[#6B7F67]/80 dark:border-cardBorder bg-slate-100/80 dark:bg-[#0c0a17] p-4 space-y-3 relative"
             >
               <div className="flex items-center justify-between">
-                <h4 className="text-purple-700 dark:text-fuchsia-300 font-bold inline-flex items-center gap-2 text-sm">
+                <h4 className="text-[#3E5A3F] dark:text-[#6B7F67] font-bold inline-flex items-center gap-2 text-sm">
                   <Sparkles size={14} /> {i === 0 ? 'Skill Details' : `Skill ${i + 1}`}
                 </h4>
                 {draft.length > 0 && (
                   <button
                     type="button"
                     onClick={() => setDraft(draft.filter((_, idx) => idx !== i))}
-                    className="p-1.5 text-slate-500 dark:text-violet-300 hover:text-rose-500 transition"
+                    className="p-1.5 text-slate-500 dark:text-[#6B7F67] hover:text-rose-500 transition"
                     title="Remove skill"
                   >
                     <X size={16} />
@@ -1138,7 +1138,7 @@ function SkillSection(props: {
 
               <div className="grid sm:grid-cols-2 gap-4">
                 <div>
-                  <p className="text-xs text-slate-600 dark:text-violet-300/80 mb-1 font-medium">Skill Name</p>
+                  <p className="text-xs text-slate-600 dark:text-[#6B7F67]/80 mb-1 font-medium">Skill Name</p>
                   <input
                     list="popular-skills"
                     className={inputCls}
@@ -1152,7 +1152,7 @@ function SkillSection(props: {
                   />
                 </div>
                 <div>
-                  <p className="text-xs text-slate-600 dark:text-violet-300/80 mb-1 font-medium">Experience in Year</p>
+                  <p className="text-xs text-slate-600 dark:text-[#6B7F67]/80 mb-1 font-medium">Experience in Year</p>
                   <Select
                     options={EXPERIENCE_OPTIONS}
                     value={s.experienceInYear ?? ''}
@@ -1167,7 +1167,7 @@ function SkillSection(props: {
               </div>
 
               <div>
-                <p className="text-xs text-slate-600 dark:text-violet-300/80 mb-1 font-medium">Project links</p>
+                <p className="text-xs text-slate-600 dark:text-[#6B7F67]/80 mb-1 font-medium">Project links</p>
                 <textarea
                   className={`${inputCls} min-h-[70px] text-xs`}
                   value={s.projectLinks ?? ''}
@@ -1201,7 +1201,7 @@ function SkillSection(props: {
                 },
               ])
             }
-            className="w-full py-2.5 rounded-xl border border-dashed border-purple-400 dark:border-fuchsia-500/40 text-purple-700 dark:text-fuchsia-300 text-sm font-semibold hover:bg-purple-500/10 transition"
+            className="w-full py-2.5 rounded-xl border border-dashed border-[#6B7F67] dark:border-[#6B7F67]/40 text-[#3E5A3F] dark:text-[#6B7F67] text-sm font-semibold hover:bg-[#3E5A3F]/10 transition"
           >
             + Add New Skill
           </button>
@@ -1289,32 +1289,32 @@ export default function ProfilePage() {
   return (
     <div className="grid lg:grid-cols-[300px_1fr] gap-6">
       {/* ─── Left sidebar ────────────────────────────────────────────────── */}
-      <aside className="rounded-2xl border border-purple-200/80 dark:border-cardBorder bg-gradient-to-br from-slate-50/95 via-indigo-50/70 to-purple-50/60 dark:from-[#160e2e]/90 dark:to-[#0c071a]/95 p-5 h-fit shadow-md">
+      <aside className="rounded-2xl border border-[#6B7F67]/80 dark:border-cardBorder bg-gradient-to-br from-slate-50/95 via-[#C7CBB8]/70 dark:via-[#1B3328] to-[#6B7F67]/20 dark:from-[#1E3A2E] dark:to-[#162B22] p-5 h-fit shadow-md">
         <div className="flex flex-col items-center text-center">
           <CompletionRing
             percent={completion}
             src={data.profile.avatar}
             alt={data.profile.fullName}
           />
-          <h2 className="mt-4 text-lg font-extrabold text-slate-900 dark:text-fuchsia-300">
+          <h2 className="mt-4 text-lg font-extrabold text-slate-900 dark:text-[#6B7F67]">
             {data.profile.fullName}
           </h2>
-          <p className="text-slate-600 dark:text-violet-300 text-xs mt-1 font-medium">
+          <p className="text-slate-600 dark:text-[#6B7F67] text-xs mt-1 font-medium">
             {data.profile.email}
           </p>
-          <p className="text-slate-600 dark:text-violet-300 text-xs font-medium">
+          <p className="text-slate-600 dark:text-[#6B7F67] text-xs font-medium">
             {data.profile.mobileNumber ?? '—'}
           </p>
           <div className="mt-4 w-full">
             <div className="flex justify-between text-xs mb-1 font-semibold">
-              <span className="text-slate-600 dark:text-violet-300">Complete your profile</span>
-              <span className="text-purple-700 dark:text-fuchsia-400 font-extrabold">
+              <span className="text-slate-600 dark:text-[#6B7F67]">Complete your profile</span>
+              <span className="text-[#3E5A3F] dark:text-[#6B7F67] font-extrabold">
                 {completion}%
               </span>
             </div>
-            <div className="h-2 rounded-full bg-slate-200 dark:bg-[#1a1530] overflow-hidden">
+            <div className="h-2 rounded-full bg-slate-200 dark:bg-[#1E3A2E] overflow-hidden">
               <motion.div
-                className="h-full bg-gradient-to-r from-emerald-500 via-sky-500 to-purple-600"
+                className="h-full bg-gradient-to-r from-emerald-500 via-sky-500 to-[#6B7F67]"
                 initial={{ width: 0 }}
                 animate={{ width: `${completion}%` }}
                 transition={{ duration: 0.6, ease: 'easeOut' }}
@@ -1323,7 +1323,7 @@ export default function ProfilePage() {
           </div>
         </div>
 
-        <div className="my-5 border-t border-purple-200/70 dark:border-cardBorder" />
+        <div className="my-5 border-t border-[#6B7F67]/70 dark:border-cardBorder" />
 
         <nav className="space-y-1">
           {TABS.map((t) => {
@@ -1334,15 +1334,15 @@ export default function ProfilePage() {
                 onClick={() => setActiveTab(t.key)}
                 className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl transition ${
                   active
-                    ? 'bg-gradient-to-r from-purple-600/20 via-purple-500/15 to-indigo-500/10 text-purple-900 dark:text-fuchsia-300 border-l-4 border-purple-600 dark:border-fuchsia-500 font-bold shadow-sm'
-                    : 'text-slate-700 dark:text-violet-300 hover:bg-purple-500/10 dark:hover:bg-white/5 font-medium'
+                    ? 'bg-gradient-to-r from-[#3E5A3F]/20 via-[#3E5A3F]/15 to-[#6B7F67]/10 text-[#0F1F17] dark:text-[#6B7F67] border-l-4 border-purple-600 dark:border-[#6B7F67] font-bold shadow-sm'
+                    : 'text-slate-700 dark:text-[#6B7F67] hover:bg-[#3E5A3F]/10 dark:hover:bg-white/5 font-medium'
                 }`}
               >
                 <span className="text-sm">{t.label}</span>
                 {sectionFilled[t.key] ? (
                   <CheckCircle2 size={16} className="text-emerald-500 dark:text-emerald-400" />
                 ) : active ? (
-                  <CheckCircle2 size={16} className="text-purple-600 dark:text-violet-400" />
+                  <CheckCircle2 size={16} className="text-[#3E5A3F] dark:text-violet-400" />
                 ) : null}
               </button>
             );
@@ -1351,14 +1351,14 @@ export default function ProfilePage() {
 
         {/* ─── Achievement Summary ─── */}
         {achievementsData && (
-          <div className="mt-5 pt-4 border-t border-purple-200/70 dark:border-cardBorder space-y-2.5">
+          <div className="mt-5 pt-4 border-t border-[#6B7F67]/70 dark:border-cardBorder space-y-2.5">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-violet-300">
+              <span className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-[#6B7F67]">
                 Achievements
               </span>
               <Link
                 to="/dashboard/achievements"
-                className="text-[11px] font-bold text-purple-600 dark:text-fuchsia-400 hover:underline"
+                className="text-[11px] font-bold text-[#3E5A3F] dark:text-[#6B7F67] hover:underline"
               >
                 View All →
               </Link>
@@ -1367,13 +1367,13 @@ export default function ProfilePage() {
               <span>
                 {achievementsData.summary.unlocked} / {achievementsData.summary.total} Badges
               </span>
-              <span className="text-purple-600 dark:text-fuchsia-300">
+              <span className="text-[#3E5A3F] dark:text-[#6B7F67]">
                 {achievementsData.summary.completionPercent}%
               </span>
             </div>
-            <div className="h-1.5 rounded-full bg-slate-200 dark:bg-[#1a1530] overflow-hidden">
+            <div className="h-1.5 rounded-full bg-slate-200 dark:bg-[#1E3A2E] overflow-hidden">
               <div
-                className="h-full bg-gradient-to-r from-purple-600 to-fuchsia-500"
+                className="h-full bg-gradient-to-r from-[#3E5A3F] to-[#6B7F67]"
                 style={{ width: `${achievementsData.summary.completionPercent}%` }}
               />
             </div>
@@ -1386,7 +1386,7 @@ export default function ProfilePage() {
                     <span
                       key={a.id}
                       title={`${a.title} — ${a.requirement}`}
-                      className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-purple-300/60 dark:border-purple-500/30 bg-white/80 dark:bg-white/5 text-sm shadow-sm"
+                      className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-[#6B7F67]/60 dark:border-[#3E5A3F]/30 bg-white/80 dark:bg-white/5 text-sm shadow-sm"
                     >
                       {a.icon}
                     </span>

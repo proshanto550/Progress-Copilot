@@ -139,19 +139,19 @@ export function RemindersPage() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl border border-purple-200/80 dark:border-cardBorder bg-gradient-to-br from-slate-50/95 via-indigo-50/70 to-purple-50/60 dark:from-[#160e2e]/90 dark:to-[#0c071a]/95 p-5 sm:p-6 shadow-md dark:shadow-glow-purple">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl border border-[#6B7F67]/80 dark:border-cardBorder bg-gradient-to-br from-slate-50/95 via-[#C7CBB8]/70 dark:via-[#1B3328] to-[#6B7F67]/20 dark:from-[#1E3A2E] dark:to-[#162B22] p-5 sm:p-6 shadow-md dark:shadow-glow-purple">
         <div>
           <h1 className="text-2xl font-black text-slate-900 dark:text-white flex items-center gap-2">
-            <Bell className="text-purple-600 dark:text-fuchsia-400" size={26} /> Reminders
+            <Bell className="text-[#3E5A3F] dark:text-[#6B7F67]" size={26} /> Reminders
           </h1>
-          <p className="text-xs sm:text-sm text-slate-600 dark:text-violet-300/80 mt-1">
+          <p className="text-xs sm:text-sm text-slate-600 dark:text-[#6B7F67]/80 mt-1">
             Schedule notifications for your targets and tasks. Get reminded when it matters.
           </p>
         </div>
         <button
           type="button"
           onClick={() => setModalOpen(true)}
-          className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-fuchsia-600 via-purple-600 to-sky-600 text-white text-sm font-bold tracking-wide shadow-md hover:brightness-110 active:scale-[0.98] transition inline-flex items-center gap-2 self-start sm:self-auto"
+          className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#3E5A3F] via-[#3E5A3F] to-sky-600 text-white text-sm font-bold tracking-wide shadow-md hover:brightness-110 active:scale-[0.98] transition inline-flex items-center gap-2 self-start sm:self-auto"
         >
           <Plus size={18} /> New Reminder
         </button>
@@ -167,10 +167,10 @@ export function RemindersPage() {
 
       {/* Empty state */}
       {!isLoading && reminders.length === 0 && (
-        <div className="rounded-2xl border border-dashed border-purple-300 dark:border-purple-500/30 p-12 text-center bg-slate-50/50 dark:bg-cardBg/40">
-          <Bell className="mx-auto text-purple-400 dark:text-purple-400/50 mb-3" size={42} />
+        <div className="rounded-2xl border border-dashed border-[#6B7F67] dark:border-[#3E5A3F]/30 p-12 text-center bg-slate-50/50 dark:bg-cardBg/40">
+          <Bell className="mx-auto text-[#6B7F67] dark:text-[#6B7F67]/50 mb-3" size={42} />
           <h3 className="text-lg font-bold text-slate-800 dark:text-white">No Reminders Yet</h3>
-          <p className="text-xs sm:text-sm text-slate-500 dark:text-violet-300/70 mt-1 max-w-sm mx-auto">
+          <p className="text-xs sm:text-sm text-slate-500 dark:text-[#6B7F67]/70 mt-1 max-w-sm mx-auto">
             Click "+ New Reminder" to set a notification for a target or task.
           </p>
         </div>
@@ -180,8 +180,8 @@ export function RemindersPage() {
       {upcoming.length > 0 && (
         <section className="space-y-3">
           <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <Clock className="text-purple-600 dark:text-fuchsia-400" size={20} /> Upcoming
-            <span className="text-xs px-2.5 py-0.5 rounded-full bg-purple-500/15 text-purple-700 dark:text-violet-300 font-semibold border border-purple-500/20">
+            <Clock className="text-[#3E5A3F] dark:text-[#6B7F67]" size={20} /> Upcoming
+            <span className="text-xs px-2.5 py-0.5 rounded-full bg-[#3E5A3F]/15 text-[#3E5A3F] dark:text-[#6B7F67] font-semibold border border-[#3E5A3F]/20">
               {upcoming.length}
             </span>
           </h2>
@@ -196,7 +196,7 @@ export function RemindersPage() {
         <section className="space-y-3">
           <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
             <AlertCircle className="text-slate-400 dark:text-violet-400" size={20} /> Past
-            <span className="text-xs px-2.5 py-0.5 rounded-full bg-slate-300/30 text-slate-600 dark:text-violet-300/70 font-semibold border border-slate-300/40">
+            <span className="text-xs px-2.5 py-0.5 rounded-full bg-slate-300/30 text-slate-600 dark:text-[#6B7F67]/70 font-semibold border border-slate-300/40">
               {past.length}
             </span>
           </h2>
@@ -215,16 +215,16 @@ export function RemindersPage() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 10 }}
               transition={{ duration: 0.2 }}
-              className="w-full max-w-lg rounded-2xl border border-purple-200/80 dark:border-cardBorder bg-gradient-to-br from-slate-50 via-indigo-50 to-purple-50 dark:from-[#181033] dark:via-[#120a27] dark:to-[#0b0718] p-6 shadow-2xl"
+              className="w-full max-w-lg rounded-2xl border border-[#6B7F67]/80 dark:border-cardBorder bg-gradient-to-br from-slate-50 via-[#C7CBB8] to-[#6B7F67]/20 dark:from-[#181033] dark:via-[#120a27] dark:to-[#0F1F17] p-6 shadow-2xl"
             >
-              <div className="flex items-center justify-between mb-5 pb-3 border-b border-purple-200/60 dark:border-cardBorder/40">
+              <div className="flex items-center justify-between mb-5 pb-3 border-b border-[#6B7F67]/60 dark:border-cardBorder/40">
                 <h2 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                  <Bell className="text-purple-600 dark:text-fuchsia-400" size={20} /> Set New Reminder
+                  <Bell className="text-[#3E5A3F] dark:text-[#6B7F67]" size={20} /> Set New Reminder
                 </h2>
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="p-1.5 rounded-lg text-slate-500 dark:text-violet-300 hover:bg-purple-500/10 dark:hover:bg-white/10 transition"
+                  className="p-1.5 rounded-lg text-slate-500 dark:text-[#6B7F67] hover:bg-[#3E5A3F]/10 dark:hover:bg-white/10 transition"
                 >
                   <X size={18} />
                 </button>
@@ -233,7 +233,7 @@ export function RemindersPage() {
               <form onSubmit={handleSubmit} className="space-y-4">
                 {/* Link type toggle */}
                 <div>
-                  <label className="block text-xs font-semibold text-slate-600 dark:text-violet-300/80 mb-2">
+                  <label className="block text-xs font-semibold text-slate-600 dark:text-[#6B7F67]/80 mb-2">
                     Remind me about a:
                   </label>
                   <div className="flex gap-3">
@@ -247,8 +247,8 @@ export function RemindersPage() {
                         }}
                         className={`flex-1 py-2 rounded-xl text-sm font-bold tracking-wide transition border ${
                           linkType === t
-                            ? 'bg-purple-600 text-white border-purple-600 shadow-md'
-                            : 'border-purple-300 dark:border-cardBorder text-slate-700 dark:text-violet-200 hover:bg-purple-500/10'
+                            ? 'bg-[#3E5A3F] text-white border-purple-600 shadow-md'
+                            : 'border-[#6B7F67] dark:border-cardBorder text-slate-700 dark:text-[#C7CBB8] hover:bg-[#3E5A3F]/10'
                         }`}
                       >
                         {t === 'target' ? (
@@ -267,14 +267,14 @@ export function RemindersPage() {
 
                 {/* Select target/task */}
                 <div>
-                  <label className="block text-xs font-semibold text-slate-600 dark:text-violet-300/80 mb-1">
+                  <label className="block text-xs font-semibold text-slate-600 dark:text-[#6B7F67]/80 mb-1">
                     Select {linkType === 'target' ? 'Target' : 'Task'}
                   </label>
                   <select
                     required
                     value={selectedId}
                     onChange={(e) => setSelectedId(e.target.value)}
-                    className="w-full rounded-xl bg-slate-100/90 dark:bg-[#0c0a17] border border-purple-200 dark:border-cardBorder px-4 py-2.5 text-slate-900 dark:text-white focus:border-purple-500 focus:outline-none transition text-sm font-medium"
+                    className="w-full rounded-xl bg-slate-100/90 dark:bg-[#0c0a17] border border-[#6B7F67]/50 dark:border-cardBorder px-4 py-2.5 text-slate-900 dark:text-white focus:border-[#3E5A3F] focus:outline-none transition text-sm font-medium"
                   >
                     <option value="">-- Select --</option>
                     {(linkType === 'target' ? targets : tasks).map((item: any) => (
@@ -287,7 +287,7 @@ export function RemindersPage() {
 
                 {/* Date/Time */}
                 <div>
-                  <label className="block text-xs font-semibold text-slate-600 dark:text-violet-300/80 mb-1">
+                  <label className="block text-xs font-semibold text-slate-600 dark:text-[#6B7F67]/80 mb-1">
                     Date & Time
                   </label>
                   <input
@@ -295,22 +295,22 @@ export function RemindersPage() {
                     required
                     value={time}
                     onChange={(e) => setTime(e.target.value)}
-                    className="w-full rounded-xl bg-slate-100/90 dark:bg-[#0c0a17] border border-purple-200 dark:border-cardBorder px-4 py-2.5 text-slate-900 dark:text-white focus:border-purple-500 focus:outline-none transition text-sm font-medium"
+                    className="w-full rounded-xl bg-slate-100/90 dark:bg-[#0c0a17] border border-[#6B7F67]/50 dark:border-cardBorder px-4 py-2.5 text-slate-900 dark:text-white focus:border-[#3E5A3F] focus:outline-none transition text-sm font-medium"
                   />
                 </div>
 
-                <div className="flex items-center justify-end gap-3 pt-3 border-t border-purple-200/60 dark:border-cardBorder/40">
+                <div className="flex items-center justify-end gap-3 pt-3 border-t border-[#6B7F67]/60 dark:border-cardBorder/40">
                   <button
                     type="button"
                     onClick={() => setModalOpen(false)}
-                    className="px-4 py-2 rounded-xl border border-purple-300 dark:border-cardBorder text-slate-700 dark:text-violet-200 text-sm font-semibold hover:bg-purple-500/10 dark:hover:bg-white/5 transition"
+                    className="px-4 py-2 rounded-xl border border-[#6B7F67] dark:border-cardBorder text-slate-700 dark:text-[#C7CBB8] text-sm font-semibold hover:bg-[#3E5A3F]/10 dark:hover:bg-white/5 transition"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={createMutation.isPending || !selectedId || !time}
-                    className="px-5 py-2 rounded-xl bg-gradient-to-r from-fuchsia-600 via-purple-600 to-sky-600 text-white text-sm font-bold tracking-wide shadow-md hover:brightness-110 active:scale-[0.98] disabled:opacity-50 inline-flex items-center gap-2 transition"
+                    className="px-5 py-2 rounded-xl bg-gradient-to-r from-[#3E5A3F] via-[#3E5A3F] to-sky-600 text-white text-sm font-bold tracking-wide shadow-md hover:brightness-110 active:scale-[0.98] disabled:opacity-50 inline-flex items-center gap-2 transition"
                   >
                     {createMutation.isPending && <Loader2 size={16} className="animate-spin" />}
                     <Save size={16} /> Save Reminder
@@ -343,14 +343,14 @@ function ReminderCard({
       className={`flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-xl border p-4 shadow-sm transition ${
         isPast
           ? 'border-slate-200/80 dark:border-cardBorder/40 bg-slate-100/60 dark:bg-[#0e0920]/60 opacity-70'
-          : 'border-purple-200/80 dark:border-cardBorder bg-gradient-to-br from-slate-50/95 via-indigo-50/70 to-purple-50/60 dark:from-[#160e2e]/90 dark:to-[#0c071a]/95'
+          : 'border-[#6B7F67]/80 dark:border-cardBorder bg-gradient-to-br from-slate-50/95 via-[#C7CBB8]/70 dark:via-[#1B3328] to-[#6B7F67]/20 dark:from-[#1E3A2E] dark:to-[#162B22]'
       }`}
     >
       <div className="flex items-center gap-3 min-w-0">
         <div
           className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
             isTarget
-              ? 'bg-purple-500/15 text-purple-700 dark:text-fuchsia-400'
+              ? 'bg-[#3E5A3F]/15 text-[#3E5A3F] dark:text-[#6B7F67]'
               : 'bg-sky-500/15 text-sky-700 dark:text-sky-400'
           }`}
         >
@@ -358,7 +358,7 @@ function ReminderCard({
         </div>
         <div className="min-w-0">
           <h3 className="font-bold text-sm text-slate-900 dark:text-white truncate">{linkedTitle}</h3>
-          <p className="text-xs text-slate-500 dark:text-violet-300/70 flex items-center gap-1 mt-0.5">
+          <p className="text-xs text-slate-500 dark:text-[#6B7F67]/70 flex items-center gap-1 mt-0.5">
             <Clock size={12} /> {dateStr}
           </p>
         </div>
@@ -367,7 +367,7 @@ function ReminderCard({
       <button
         type="button"
         onClick={onDelete}
-        className="p-2 rounded-lg text-slate-500 dark:text-violet-300 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-500/10 transition self-end sm:self-auto shrink-0"
+        className="p-2 rounded-lg text-slate-500 dark:text-[#6B7F67] hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-500/10 transition self-end sm:self-auto shrink-0"
         title="Delete Reminder"
       >
         <Trash2 size={16} />

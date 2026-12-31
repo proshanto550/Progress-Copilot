@@ -33,6 +33,7 @@ export function TasksPage() {
   const [activeView, setActiveView] = useState<'tasks' | 'timer'>('tasks');
   const [showAdd, setShowAdd] = useState(false);
   const [editingTask, setEditingTask] = useState<Task | null>(null);
+  const [filterStatus, setFilterStatus] = useState<'TODO' | 'DONE' | 'ALL'>('TODO');
   const [filterPriority, setFilterPriority] = useState<'ALL' | Priority>('ALL');
   const [createError, setCreateError] = useState<string | null>(null);
 
@@ -96,8 +97,8 @@ export function TasksPage() {
             onClick={() => setActiveView((v) => (v === 'tasks' ? 'timer' : 'tasks'))}
             className={`inline-flex items-center gap-2 h-10 px-4 rounded-xl text-xs sm:text-sm font-bold transition-all border shadow-sm ${
               activeView === 'timer'
-                ? 'bg-gradient-to-r from-purple-600 to-fuchsia-600 text-white border-purple-400 shadow-purple-500/25 ring-2 ring-purple-400/30'
-                : 'bg-purple-500/10 text-purple-700 dark:text-fuchsia-300 border-purple-500/20 hover:bg-purple-500/20'
+                ? 'bg-gradient-to-r from-[#3E5A3F] to-[#6B7F67] text-white border-[#6B7F67] shadow-[#6B7F67]/25 ring-2 ring-[#6B7F67]/30'
+                : 'bg-[#3E5A3F]/10 text-[#3E5A3F] dark:text-[#6B7F67] border-[#3E5A3F]/20 hover:bg-[#3E5A3F]/20'
             }`}
           >
             {activeView === 'timer' ? <ListTodo size={16} /> : <Timer size={16} />}
@@ -106,10 +107,48 @@ export function TasksPage() {
 
           {activeView === 'tasks' && (
             <>
+              <div className="inline-flex rounded-xl bg-slate-100/90 dark:bg-white/5 p-1 border border-slate-300/80 dark:border-white/10">
+                <button
+                  type="button"
+                  onClick={() => setFilterStatus('TODO')}
+                  className={
+                    'px-3 py-1.5 rounded-lg text-xs font-bold transition-all ' +
+                    (filterStatus === 'TODO'
+                      ? 'bg-[#3E5A3F] text-white shadow-sm'
+                      : 'text-slate-600 dark:text-gray-300 hover:text-slate-900 dark:hover:text-white')
+                  }
+                >
+                  To Do ({todo.length})
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setFilterStatus('DONE')}
+                  className={
+                    'px-3 py-1.5 rounded-lg text-xs font-bold transition-all ' +
+                    (filterStatus === 'DONE'
+                      ? 'bg-emerald-600 text-white shadow-sm'
+                      : 'text-slate-600 dark:text-gray-300 hover:text-slate-900 dark:hover:text-white')
+                  }
+                >
+                  Done ({done.length})
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setFilterStatus('ALL')}
+                  className={
+                    'px-3 py-1.5 rounded-lg text-xs font-bold transition-all ' +
+                    (filterStatus === 'ALL'
+                      ? 'bg-[#3E5A3F] text-white shadow-sm'
+                      : 'text-slate-600 dark:text-gray-300 hover:text-slate-900 dark:hover:text-white')
+                  }
+                >
+                  All ({todo.length + done.length})
+                </button>
+              </div>
               <select
                 value={filterPriority}
                 onChange={(e) => setFilterPriority(e.target.value as 'ALL' | Priority)}
-                className="h-10 px-3 rounded-lg bg-slate-100/90 dark:bg-white/5 border border-slate-300 dark:border-white/10 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-purple-500/50"
+                className="h-10 px-3 rounded-lg bg-slate-100/90 dark:bg-white/5 border border-slate-300 dark:border-white/10 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#3E5A3F]/50"
               >
                 <option value="ALL">All priorities</option>
                 <option value="HIGH">HIGH</option>
@@ -119,7 +158,7 @@ export function TasksPage() {
               <button
                 type="button"
                 onClick={() => setShowAdd((v) => !v)}
-                className="inline-flex items-center gap-2 h-10 px-4 rounded-full bg-gradient-to-r from-purple-600 to-fuchsia-500 text-white font-semibold shadow-lg shadow-purple-900/30 hover:shadow-xl hover:brightness-110 transition-all"
+                className="inline-flex items-center gap-2 h-10 px-4 rounded-full bg-gradient-to-r from-[#3E5A3F] to-[#6B7F67] text-white font-semibold shadow-lg shadow-[#0F1F17]/30 hover:shadow-xl hover:brightness-110 transition-all"
               >
                 <PlusIcon />
                 {showAdd ? 'Close' : 'Add Task'}
@@ -198,42 +237,52 @@ export function TasksPage() {
           <SkeletonColumn />
         </div>
       ) : (
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <TaskColumn
-            title="To Do"
-            accent="amber"
-            count={todo.length}
-            empty="Nothing to do — add a task to get started."
-          >
-            {todo.map((t) => (
-              <TaskCard
-                key={t.id}
-                task={t}
-                onToggle={() => handleToggle(t)}
-                onEdit={() => setEditingTask(t)}
-                onDelete={() => handleDelete(t)}
-                onOpenTarget={handleOpenTarget}
-              />
-            ))}
-          </TaskColumn>
+        <div
+          className={
+            filterStatus === 'ALL'
+              ? 'grid grid-cols-1 lg:grid-cols-2 gap-4'
+              : 'grid grid-cols-1 gap-4'
+          }
+        >
+          {(filterStatus === 'TODO' || filterStatus === 'ALL') && (
+            <TaskColumn
+              title="To Do"
+              accent="amber"
+              count={todo.length}
+              empty="Nothing to do — add a task to get started."
+            >
+              {todo.map((t) => (
+                <TaskCard
+                  key={t.id}
+                  task={t}
+                  onToggle={() => handleToggle(t)}
+                  onEdit={() => setEditingTask(t)}
+                  onDelete={() => handleDelete(t)}
+                  onOpenTarget={handleOpenTarget}
+                />
+              ))}
+            </TaskColumn>
+          )}
 
-          <TaskColumn
-            title="Done"
-            accent="emerald"
-            count={done.length}
-            empty="No completed tasks yet. Check one off to earn points!"
-          >
-            {done.map((t) => (
-              <TaskCard
-                key={t.id}
-                task={t}
-                onToggle={() => handleToggle(t)}
-                onEdit={() => setEditingTask(t)}
-                onDelete={() => handleDelete(t)}
-                onOpenTarget={handleOpenTarget}
-              />
-            ))}
-          </TaskColumn>
+          {(filterStatus === 'DONE' || filterStatus === 'ALL') && (
+            <TaskColumn
+              title="Done"
+              accent="emerald"
+              count={done.length}
+              empty="No completed tasks yet. Check one off to get started!"
+            >
+              {done.map((t) => (
+                <TaskCard
+                  key={t.id}
+                  task={t}
+                  onToggle={() => handleToggle(t)}
+                  onEdit={() => setEditingTask(t)}
+                  onDelete={() => handleDelete(t)}
+                  onOpenTarget={handleOpenTarget}
+                />
+              ))}
+            </TaskColumn>
+          )}
         </div>
       )}
 
@@ -291,7 +340,7 @@ function TaskColumn({
   return (
     <section
       className={
-        'rounded-2xl border border-purple-200/80 dark:border-white/10 bg-gradient-to-br ' +
+        'rounded-2xl border border-[#6B7F67]/80 dark:border-white/10 bg-gradient-to-br ' +
         accentCls +
         ' backdrop-blur-xl p-4 sm:p-5 shadow-md dark:shadow-xl ring-1'
       }
@@ -357,7 +406,7 @@ function TaskCard({
             ? 'bg-amber-500/10 dark:bg-amber-500/5 ring-amber-500/30 border-amber-500/25'
             : overdue
               ? 'bg-rose-500/10 dark:bg-rose-500/5 ring-rose-500/30 border-rose-500/20'
-              : 'bg-white/80 dark:bg-white/[0.04] ring-slate-200/80 dark:ring-white/10 border-slate-200/90 dark:border-white/10 hover:border-purple-400/50 shadow-sm')
+              : 'bg-white/80 dark:bg-white/[0.04] ring-slate-200/80 dark:ring-white/10 border-slate-200/90 dark:border-white/10 hover:border-[#6B7F67]/50 shadow-sm')
       }
     >
       <div className="flex items-start gap-3">
@@ -376,7 +425,7 @@ function TaskCard({
               ? 'bg-emerald-500 border-emerald-400 text-white shadow-sm'
               : isBlocked
                 ? 'border-amber-500/60 bg-amber-500/15 text-amber-700 dark:text-amber-300 cursor-not-allowed'
-                : 'border-slate-400 dark:border-white/30 bg-white/50 dark:bg-transparent hover:border-purple-500 hover:bg-purple-500/10')
+                : 'border-slate-400 dark:border-white/30 bg-white/50 dark:bg-transparent hover:border-[#3E5A3F] hover:bg-[#3E5A3F]/10')
           }
         >
           {isDone ? <CheckIcon /> : isBlocked ? <span className="text-[11px]">🔒</span> : null}
@@ -398,7 +447,7 @@ function TaskCard({
                   type="button"
                   onClick={() => onOpenTarget(task.target!.id)}
                   title={`Open "${task.target!.title}" progress`}
-                  className="inline-flex items-center gap-1 h-6 max-w-[140px] px-2 rounded-full text-[10px] font-extrabold uppercase tracking-wide bg-fuchsia-500/15 text-fuchsia-900 dark:text-fuchsia-200 ring-1 ring-fuchsia-400/40 hover:bg-fuchsia-500/25 transition-all shadow-xs"
+                  className="inline-flex items-center gap-1 h-6 max-w-[140px] px-2 rounded-full text-[10px] font-extrabold uppercase tracking-wide bg-[#6B7F67]/15 text-fuchsia-900 dark:text-[#C7CBB8] ring-1 ring-fuchsia-400/40 hover:bg-[#6B7F67]/25 transition-all shadow-xs"
                 >
                   <TargetIcon />
                   <span className="truncate">{task.target!.title}</span>
@@ -409,7 +458,7 @@ function TaskCard({
                 onClick={onEdit}
                 aria-label="Edit task"
                 title="Edit task & dependencies"
-                className="opacity-0 group-hover:opacity-100 h-7 w-7 inline-flex items-center justify-center rounded text-slate-400 hover:text-purple-500 hover:bg-purple-500/10 transition-all text-xs font-bold"
+                className="opacity-0 group-hover:opacity-100 h-7 w-7 inline-flex items-center justify-center rounded text-slate-400 hover:text-[#3E5A3F] dark:text-[#C7CBB8] hover:bg-[#3E5A3F]/10 transition-all text-xs font-bold"
               >
                 ✎
               </button>
@@ -505,7 +554,7 @@ function TaskCard({
                 {!task.deadline && hasParentTarget && ' · from target'}
               </span>
             )}
-            <span className="inline-flex items-center h-5 px-2 rounded-full bg-purple-500/15 text-purple-900 dark:text-purple-200 ring-1 ring-purple-400/30 font-extrabold">
+            <span className="inline-flex items-center h-5 px-2 rounded-full bg-[#3E5A3F]/15 text-[#0F1F17] dark:text-[#C7CBB8] ring-1 ring-[#6B7F67]/30 font-extrabold">
               +{pointsLabel(task.priority, task.targetId)} pts
             </span>
           </div>
@@ -549,13 +598,13 @@ function DependencySelector({
         return (
           <label
             key={c.id}
-            className="flex items-center gap-2 rounded-lg px-2 py-1 text-xs cursor-pointer hover:bg-purple-500/10"
+            className="flex items-center gap-2 rounded-lg px-2 py-1 text-xs cursor-pointer hover:bg-[#3E5A3F]/10"
           >
             <input
               type="checkbox"
               checked={checked}
               onChange={() => toggleId(c.id)}
-              className="rounded border-purple-300 text-purple-600"
+              className="rounded border-[#6B7F67] text-[#3E5A3F] dark:text-[#C7CBB8]"
             />
             <span
               className={
@@ -568,7 +617,7 @@ function DependencySelector({
               {c.title}
             </span>
             {c.target && (
-              <span className="text-[10px] px-1.5 py-0.5 rounded bg-fuchsia-500/15 text-fuchsia-700 dark:text-fuchsia-300 font-bold shrink-0">
+              <span className="text-[10px] px-1.5 py-0.5 rounded bg-[#6B7F67]/15 text-fuchsia-700 dark:text-[#6B7F67] font-bold shrink-0">
                 {c.target.title}
               </span>
             )}
@@ -625,7 +674,7 @@ function AddTaskForm({
   return (
     <form
       onSubmit={submit}
-      className="rounded-2xl border border-purple-200/80 dark:border-white/10 p-5 bg-white/95 dark:bg-[#140b2a]/90 backdrop-blur-xl shadow-xl space-y-3"
+      className="rounded-2xl border border-[#6B7F67]/80 dark:border-white/10 p-5 bg-white/95 dark:bg-[#1E3A2E]/90 backdrop-blur-xl shadow-xl space-y-3"
     >
       <h3 className="text-lg font-bold text-slate-900 dark:text-white">New Task</h3>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -679,7 +728,7 @@ function AddTaskForm({
       </Field>
 
       <p className="text-[11px] text-slate-500 dark:text-gray-400">
-        Standalone tasks earn <span className="text-purple-600 dark:text-purple-300 font-bold">2 points</span> regardless of priority.
+        Standalone tasks earn <span className="text-[#3E5A3F] dark:text-[#6B7F67] font-bold">2 points</span> regardless of priority.
       </p>
 
       {error && <p className="text-sm text-rose-500">{error}</p>}
@@ -695,7 +744,7 @@ function AddTaskForm({
         <button
           type="submit"
           disabled={saving || !title.trim()}
-          className="h-10 px-4 rounded-lg bg-gradient-to-r from-purple-600 to-fuchsia-500 text-white font-semibold disabled:opacity-50"
+          className="h-10 px-4 rounded-lg bg-gradient-to-r from-[#3E5A3F] to-[#6B7F67] text-white font-semibold disabled:opacity-50"
         >
           {saving ? 'Creating…' : 'Create Task'}
         </button>
@@ -766,7 +815,7 @@ function EditTaskModal({
         animate={{ opacity: 1, scale: 1 }}
         exit={{ opacity: 0, scale: 0.96 }}
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-lg rounded-2xl border border-purple-300/60 dark:border-purple-500/30 bg-white dark:bg-[#140b2a] p-6 shadow-2xl"
+        className="w-full max-w-lg rounded-2xl border border-[#6B7F67]/60 dark:border-[#3E5A3F]/30 bg-white dark:bg-[#1E3A2E] p-6 shadow-2xl"
       >
         <h3 className="text-lg font-extrabold text-slate-900 dark:text-white">
           Edit Task
@@ -828,7 +877,7 @@ function EditTaskModal({
             <button
               type="submit"
               disabled={saving || !title.trim()}
-              className="h-9 px-4 rounded-lg bg-gradient-to-r from-purple-600 to-fuchsia-500 text-xs font-bold text-white disabled:opacity-50"
+              className="h-9 px-4 rounded-lg bg-gradient-to-r from-[#3E5A3F] to-[#6B7F67] text-xs font-bold text-white disabled:opacity-50"
             >
               {saving ? 'Saving...' : 'Save Changes'}
             </button>
@@ -842,7 +891,7 @@ function EditTaskModal({
 /* ─────────────────────────── shared bits ─────────────────────────── */
 
 const inputCls =
-  'h-10 w-full px-3 rounded-lg bg-slate-100/90 dark:bg-white/5 border border-slate-300 dark:border-white/10 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-500/50';
+  'h-10 w-full px-3 rounded-lg bg-slate-100/90 dark:bg-white/5 border border-slate-300 dark:border-white/10 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-[#3E5A3F]/50';
 
 function Field({
   label,

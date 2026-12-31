@@ -70,7 +70,7 @@ export function AIAssistantPage() {
   }
 
   return (
-    <div className="h-[calc(100vh-4rem)] flex gap-4">
+    <div className="flex-1 min-h-0 h-full flex gap-4 overflow-hidden">
       {/* ───── Sidebar ───── */}
       <ChatSidebar
         chats={chatsQ.data ?? []}
@@ -89,7 +89,7 @@ export function AIAssistantPage() {
       />
 
       {/* ───── Main ───── */}
-      <section className="flex-1 min-w-0 flex flex-col rounded-2xl border border-purple-200/80 dark:border-purple-500/20 bg-gradient-to-br from-white/95 via-indigo-50/80 to-purple-50/60 dark:from-[#160e2e]/90 dark:via-[#100824]/85 dark:to-[#0c061a]/95 backdrop-blur-xl overflow-hidden shadow-sm dark:shadow-lg">
+      <section className="flex-1 min-w-0 flex flex-col rounded-2xl border border-[#6B7F67]/80 dark:border-[#3E5A3F]/20 bg-gradient-to-br from-white/95 via-[#C7CBB8]/80 to-[#6B7F67]/20 dark:from-[#1E3A2E] dark:via-[#1E3A2E]/85 dark:to-[#162B22] backdrop-blur-xl overflow-hidden shadow-sm dark:shadow-lg">
         <ChatTopBar
           title={activeChat?.title ?? 'New chat'}
           isEmpty={!activeChat}
@@ -138,10 +138,10 @@ function ChatSidebar({
   isLoading: boolean;
 }) {
   return (
-    <aside className="w-72 shrink-0 flex flex-col rounded-2xl border border-purple-200/80 dark:border-purple-500/20 bg-gradient-to-b from-white/95 via-indigo-50/80 to-purple-50/60 dark:from-[#160e2e]/90 dark:via-[#100824]/85 dark:to-[#0c061a]/95 backdrop-blur-xl shadow-sm dark:shadow-lg">
-      <div className="p-4 border-b border-purple-200/60 dark:border-purple-500/20">
+    <aside className="w-72 shrink-0 flex flex-col rounded-2xl border border-[#6B7F67]/80 dark:border-[#3E5A3F]/20 bg-gradient-to-b from-white/95 via-[#C7CBB8]/80 to-[#6B7F67]/20 dark:from-[#1E3A2E] dark:via-[#1E3A2E]/85 dark:to-[#162B22] backdrop-blur-xl shadow-sm dark:shadow-lg">
+      <div className="p-4 border-b border-[#6B7F67]/60 dark:border-[#3E5A3F]/20">
         <div className="flex items-center gap-2">
-          <div className="h-9 w-9 rounded-xl bg-gradient-to-br from-purple-500 to-fuchsia-600 flex items-center justify-center text-white font-bold">
+          <div className="h-9 w-9 rounded-xl bg-gradient-to-br from-[#3E5A3F] to-[#6B7F67] flex items-center justify-center text-white font-bold">
             E
           </div>
           <div>
@@ -155,7 +155,7 @@ function ChatSidebar({
         <button
           type="button"
           onClick={onNew}
-          className="mt-4 w-full inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-purple-600 to-fuchsia-600 px-3 py-2.5 text-sm font-semibold text-white shadow-lg shadow-purple-900/30 hover:from-purple-500 hover:to-fuchsia-500 transition"
+          className="mt-4 w-full inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#3E5A3F] to-[#6B7F67] px-3 py-2.5 text-sm font-semibold text-white shadow-lg shadow-[#0F1F17]/30 hover:from-[#3E5A3F] hover:to-[#6B7F67] transition"
         >
           <span className="text-base leading-none">+</span> New Chat
         </button>
@@ -220,7 +220,7 @@ function ChatRow({
         className={[
           'group rounded-lg px-2.5 py-2 flex items-center gap-2 cursor-pointer transition-colors',
           active
-            ? 'bg-purple-100/80 dark:bg-white/10 ring-1 ring-purple-400/50 dark:ring-purple-400/40'
+            ? 'bg-purple-100/80 dark:bg-white/10 ring-1 ring-[#6B7F67]/50 dark:ring-[#6B7F67]/40'
             : 'hover:bg-purple-50/80 dark:hover:bg-white/5',
         ].join(' ')}
         onClick={() => !editing && onSelect()}
@@ -237,7 +237,7 @@ function ChatRow({
               if (e.key === 'Escape') setEditing(false);
             }}
             onClick={(e) => e.stopPropagation()}
-            className="flex-1 min-w-0 bg-transparent text-sm text-slate-900 dark:text-white outline-none border-b border-purple-400/60"
+            className="flex-1 min-w-0 bg-transparent text-sm text-slate-900 dark:text-white outline-none border-b border-[#6B7F67]/60"
           />
         ) : (
           <span className="flex-1 min-w-0 truncate text-sm font-medium text-slate-800 dark:text-gray-200">
@@ -288,7 +288,7 @@ function ChatTopBar({
   onToggleAgent: () => void;
 }) {
   return (
-    <header className="flex items-center justify-between gap-4 px-5 py-3 border-b border-purple-200/60 dark:border-purple-500/20">
+    <header className="flex items-center justify-between gap-4 px-5 py-3 border-b border-[#6B7F67]/60 dark:border-[#3E5A3F]/20">
       <div className="min-w-0">
         <div className="text-xs uppercase tracking-wider text-slate-500 dark:text-gray-500 font-semibold">
           Edith
@@ -305,7 +305,7 @@ function ChatTopBar({
           aria-checked={agentMode}
           className={[
             'relative inline-flex h-6 w-11 items-center rounded-full transition',
-            agentMode ? 'bg-purple-600' : 'bg-white/15',
+            agentMode ? 'bg-[#3E5A3F]' : 'bg-white/15',
           ].join(' ')}
         >
           <span
@@ -365,13 +365,13 @@ function TypingBubble() {
   return (
     <li className="flex justify-start">
       <div className="max-w-[80%] rounded-2xl rounded-bl-md px-4 py-3 bg-white/90 dark:bg-white/[0.06] ring-1 ring-purple-200/80 dark:ring-white/10 shadow-md">
-        <div className="text-[11px] font-semibold text-purple-700 dark:text-purple-300 mb-1">
+        <div className="text-[11px] font-semibold text-[#3E5A3F] dark:text-[#6B7F67] mb-1">
           Edith
         </div>
         <div className="flex items-center gap-1.5">
-          <span className="h-1.5 w-1.5 rounded-full bg-purple-600 dark:bg-purple-300 animate-bounce [animation-delay:-0.3s]" />
-          <span className="h-1.5 w-1.5 rounded-full bg-purple-600 dark:bg-purple-300 animate-bounce [animation-delay:-0.15s]" />
-          <span className="h-1.5 w-1.5 rounded-full bg-purple-600 dark:bg-purple-300 animate-bounce" />
+          <span className="h-1.5 w-1.5 rounded-full bg-[#3E5A3F] dark:bg-purple-300 animate-bounce [animation-delay:-0.3s]" />
+          <span className="h-1.5 w-1.5 rounded-full bg-[#3E5A3F] dark:bg-purple-300 animate-bounce [animation-delay:-0.15s]" />
+          <span className="h-1.5 w-1.5 rounded-full bg-[#3E5A3F] dark:bg-purple-300 animate-bounce" />
         </div>
       </div>
     </li>
@@ -392,12 +392,12 @@ function Message({ message }: { message: ChatMessage }) {
           className={[
             'max-w-[80%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed shadow-md',
             isUser
-              ? 'bg-gradient-to-br from-purple-600 to-indigo-600 text-white rounded-br-md'
+              ? 'bg-gradient-to-br from-[#3E5A3F] to-[#3E5A3F] text-white rounded-br-md'
               : 'bg-white/90 dark:bg-white/[0.06] text-slate-900 dark:text-gray-100 ring-1 ring-purple-200/80 dark:ring-white/10 rounded-bl-md',
           ].join(' ')}
         >
           {!isUser && (
-            <div className="text-[11px] font-semibold text-purple-700 dark:text-purple-300 mb-1">
+            <div className="text-[11px] font-semibold text-[#3E5A3F] dark:text-[#6B7F67] mb-1">
               Edith
             </div>
           )}
@@ -417,7 +417,7 @@ function EmptyState() {
   ];
   return (
     <div className="h-full flex flex-col items-center justify-center text-center max-w-2xl mx-auto py-8">
-      <div className="h-14 w-14 rounded-2xl bg-gradient-to-br from-purple-500 to-fuchsia-600 flex items-center justify-center text-white text-2xl font-bold shadow-lg shadow-purple-900/40">
+      <div className="h-14 w-14 rounded-2xl bg-gradient-to-br from-[#3E5A3F] to-[#6B7F67] flex items-center justify-center text-white text-2xl font-bold shadow-lg shadow-[#0F1F17]/40">
         E
       </div>
       <h3 className="mt-4 text-xl font-bold text-slate-900 dark:text-white">
@@ -430,7 +430,7 @@ function EmptyState() {
         {suggestions.map((s) => (
           <div
             key={s}
-            className="text-left rounded-xl border border-purple-200/80 dark:border-white/10 bg-white/80 dark:bg-white/[0.04] px-3 py-2.5 text-xs text-slate-800 dark:text-gray-300 shadow-sm"
+            className="text-left rounded-xl border border-[#6B7F67]/80 dark:border-white/10 bg-white/80 dark:bg-white/[0.04] px-3 py-2.5 text-xs text-slate-800 dark:text-gray-300 shadow-sm"
           >
             {s}
           </div>
@@ -470,14 +470,14 @@ function Composer({
   return (
     <form
       onSubmit={onSubmit}
-      className="border-t border-purple-200/60 dark:border-purple-500/20 px-4 sm:px-5 pt-3 pb-2"
+      className="border-t border-[#6B7F67]/60 dark:border-[#3E5A3F]/20 px-4 sm:px-5 pt-3 pb-2"
     >
       {error && (
         <div className="mb-2 text-xs text-red-600 dark:text-red-300 bg-red-500/10 ring-1 ring-red-500/30 rounded-lg px-3 py-2">
           {error}
         </div>
       )}
-      <div className="flex items-end gap-2 rounded-xl border border-purple-200/80 dark:border-purple-500/25 bg-white/90 dark:bg-[#161F30]/80 focus-within:ring-2 focus-within:ring-purple-500/40 focus-within:border-purple-400 shadow-sm transition">
+      <div className="flex items-end gap-2 rounded-xl border border-[#6B7F67]/80 dark:border-[#3E5A3F]/25 bg-white/90 dark:bg-[#161F30]/80 focus-within:ring-2 focus-within:ring-[#3E5A3F]/40 focus-within:border-[#6B7F67] shadow-sm transition">
         <textarea
           ref={textareaRef}
           value={value}
@@ -495,7 +495,7 @@ function Composer({
         <button
           type="submit"
           disabled={busy || !value.trim()}
-          className="m-1.5 inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-purple-600 to-indigo-600 px-3 sm:px-4 py-2 text-sm font-bold text-white shadow-md shadow-purple-500/30 disabled:opacity-40 disabled:cursor-not-allowed hover:brightness-110 active:scale-95 transition-all"
+          className="m-1.5 inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-[#3E5A3F] to-[#3E5A3F] px-3 sm:px-4 py-2 text-sm font-bold text-white shadow-md shadow-[#6B7F67]/30 disabled:opacity-40 disabled:cursor-not-allowed hover:brightness-110 active:scale-95 transition-all"
         >
           <SendIcon />
           <span className="hidden sm:inline">Send</span>

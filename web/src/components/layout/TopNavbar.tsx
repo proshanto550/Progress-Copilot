@@ -85,16 +85,17 @@ export function TopNavbar() {
   return (
     <header
       className={
-        'sticky top-0 z-20 h-16 border-b border-purple-200/80 dark:border-purple-500/20 ' +
-        'bg-gradient-to-r from-slate-50/95 via-indigo-50/90 to-purple-50/90 dark:from-[#140b2a]/95 dark:via-[#0e0720]/95 dark:to-[#080415]/95 backdrop-blur-xl shadow-sm dark:shadow-lg ' +
-        'text-slate-900 dark:text-white ' +
+        'sticky top-0 z-20 h-16 border-b border-[#6B7F67]/40 dark:border-[#C7CBB8]/15 ' +
+        'bg-[#DCE0CE]/85 dark:bg-[#060D09]/80 backdrop-blur-xl ' +
+        'shadow-[0_4px_20px_-8px_rgba(15,31,23,0.12)] dark:shadow-[0_6px_28px_-8px_rgba(0,0,0,0.75)] ' +
+        'text-[#0F1F17] dark:text-[#F1F3EB] ' +
         'flex items-center justify-between gap-4 px-4 sm:px-6 ' +
         'transition-all duration-300'
       }
     >
       {/* ────── Left: page title ────── */}
       <div className="flex items-center gap-3 min-w-0">
-        <h1 className="text-lg sm:text-xl font-extrabold tracking-tight truncate text-gray-900 dark:text-white">
+        <h1 className="text-lg sm:text-xl font-extrabold tracking-tight truncate text-[#051F20] dark:text-[#DAF1DE]">
           {title}
         </h1>
       </div>
@@ -151,7 +152,7 @@ export function TopNavbar() {
           aria-haspopup="menu"
           aria-expanded={profileOpen}
           aria-label="Open profile menu"
-          className="relative h-10 w-10 rounded-full overflow-hidden ring-2 ring-black/10 dark:ring-white/10 hover:ring-purple-500/60 transition-all"
+          className="relative h-10 w-10 rounded-full overflow-hidden ring-2 ring-black/10 dark:ring-white/10 hover:ring-[#0FA3A8]/60 transition-all"
         >
           {avatar ? (
             <img
@@ -160,7 +161,7 @@ export function TopNavbar() {
               className="h-full w-full object-cover"
             />
           ) : (
-            <div className="h-full w-full flex items-center justify-center bg-gradient-to-tr from-purple-700 via-indigo-600 to-pink-500 text-white font-bold">
+            <div className="h-full w-full flex items-center justify-center bg-gradient-to-tr from-[#0B6B6E] via-[#0FA3A8] to-[#2ED4C7] text-white font-bold">
               {initial}
             </div>
           )}

@@ -57,13 +57,13 @@ export function SiteHeader({
     <header className="sticky top-0 z-50 w-full px-4 py-4 md:px-8 bg-transparent border-0">
       <div className="max-w-7xl mx-auto flex items-center justify-between">
         <Link to="/" className="flex items-center gap-3 group">
-          <div className="relative w-10 h-10 rounded-full overflow-hidden shadow-lg group-hover:scale-105 transition-transform shrink-0 border border-purple-500/30">
+          <div className="relative w-10 h-10 rounded-full overflow-hidden shadow-lg group-hover:scale-105 transition-transform shrink-0 border border-[#3E5A3F]/30">
             <img src="/logo.svg" alt="Progress Copilot Logo" className="w-full h-full object-cover rounded-full" />
-            <div className="absolute inset-0 bg-purple-500 blur-md opacity-25 rounded-full -z-10" />
+            <div className="absolute inset-0 bg-[#3E5A3F] blur-md opacity-25 rounded-full -z-10" />
           </div>
           <div className="flex flex-col">
             <span className="font-extrabold text-lg leading-none tracking-tight text-white flex items-center gap-1">
-              Progress <span className="text-purple-300">Copilot</span>
+              Progress <span className="text-[#6B7F67]">Copilot</span>
             </span>
             <span className="text-[9px] uppercase tracking-wider font-semibold text-gray-400 mt-1">
               A PLATFORM FOR SMARTER PROGRESS
@@ -82,7 +82,7 @@ export function SiteHeader({
                 className={[
                   'px-4 py-1.5 text-sm font-medium rounded-full transition-all',
                   isActive
-                    ? 'text-white bg-purple-950/80 border border-purple-500/30'
+                    ? 'text-white bg-purple-950/80 border border-[#3E5A3F]/30'
                     : 'text-gray-300 hover:text-white hover:bg-white/5',
                 ].join(' ')}
               >
@@ -120,7 +120,7 @@ function AuthAwareActions({ isAuthed }: { isAuthed: boolean }) {
         </button>
         <button
           onClick={() => navigate('/signup')}
-          className="px-5 py-2 text-sm font-semibold text-white bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 rounded-full shadow-glow-purple transition-all transform hover:scale-105 active:scale-95"
+          className="px-5 py-2 text-sm font-semibold text-white bg-gradient-to-r from-[#3E5A3F] to-[#3E5A3F] hover:from-[#3E5A3F] hover:to-[#6B7F67] rounded-full shadow-glow-purple transition-all transform hover:scale-105 active:scale-95"
         >
           Get Demo
         </button>
@@ -145,7 +145,7 @@ function AuthAwareActions({ isAuthed }: { isAuthed: boolean }) {
           type="button"
           onClick={() => navigate('/dashboard')}
           aria-label="Go to dashboard"
-          className="px-5 py-2 text-sm font-semibold text-white bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 rounded-full shadow-glow-purple transition-all transform hover:scale-105 active:scale-95"
+          className="px-5 py-2 text-sm font-semibold text-white bg-gradient-to-r from-[#3E5A3F] to-[#3E5A3F] hover:from-[#3E5A3F] hover:to-[#6B7F67] rounded-full shadow-glow-purple transition-all transform hover:scale-105 active:scale-95"
         >
           Actionable Dashboard
         </button>
@@ -173,7 +173,7 @@ function AuthAwareActions({ isAuthed }: { isAuthed: boolean }) {
         aria-haspopup="menu"
         aria-expanded={profileOpen}
         aria-label="Open profile menu"
-        className="relative h-10 w-10 rounded-full overflow-hidden ring-2 ring-white/15 hover:ring-purple-500/60 transition-all"
+        className="relative h-10 w-10 rounded-full overflow-hidden ring-2 ring-white/15 hover:ring-[#3E5A3F]/60 transition-all"
       >
         {avatar ? (
           <img
@@ -182,7 +182,7 @@ function AuthAwareActions({ isAuthed }: { isAuthed: boolean }) {
             className="h-full w-full object-cover"
           />
         ) : (
-          <div className="h-full w-full flex items-center justify-center bg-gradient-to-tr from-purple-700 via-indigo-600 to-pink-500 text-white font-bold">
+          <div className="h-full w-full flex items-center justify-center bg-gradient-to-tr from-[#3E5A3F] via-[#3E5A3F] to-[#6B7F67] text-white font-bold">
             {initial}
           </div>
         )}

@@ -38,7 +38,7 @@ export function ProgressScore({
             r={radius}
             stroke="currentColor"
             strokeWidth={stroke}
-            className="text-purple-200/40 dark:text-white/10"
+            className="text-[#C7CBB8]/40 dark:text-white/10"
             fill="transparent"
           />
           <circle
@@ -64,9 +64,9 @@ export function ProgressScore({
           <div className="text-center">
             <div className="text-3xl font-extrabold tabular-nums leading-none text-slate-900 dark:text-white">
               {pct}
-              <span className="text-base font-bold text-slate-500 dark:text-violet-300/70">%</span>
+              <span className="text-base font-bold text-slate-500 dark:text-[#6B7F67]/70">%</span>
             </div>
-            <div className="text-[10px] uppercase font-bold tracking-wider text-purple-700 dark:text-fuchsia-400 mt-1">
+            <div className="text-[10px] uppercase font-bold tracking-wider text-[#3E5A3F] dark:text-[#6B7F67] mt-1">
               Progress
             </div>
           </div>
@@ -75,7 +75,7 @@ export function ProgressScore({
       <div className="min-w-0">
         {children}
         {subtitle && (
-          <p className="text-xs text-slate-500 dark:text-violet-300/70 mt-1 font-medium">{subtitle}</p>
+          <p className="text-xs text-slate-500 dark:text-[#6B7F67]/70 mt-1 font-medium">{subtitle}</p>
         )}
       </div>
     </div>
@@ -113,22 +113,22 @@ export function ProductivityScore({
       <div className="min-w-0 flex-1 text-center lg:text-left lg:ml-2">
         {children}
         {subtitle && (
-          <p className="text-xs text-slate-500 dark:text-violet-300/70 mt-1 font-medium">{subtitle}</p>
+          <p className="text-xs text-slate-500 dark:text-[#6B7F67]/70 mt-1 font-medium">{subtitle}</p>
         )}
       </div>
 
       {/* Right side: Score Breakdown boxes on the same line */}
       <div className="flex flex-wrap items-center justify-center lg:justify-end gap-3 shrink-0">
         <div className="p-3 rounded-xl bg-white/80 dark:bg-cardBg/60 border border-slate-200/60 dark:border-white/5 text-center min-w-[90px] shadow-sm">
-          <div className="text-[10px] uppercase font-bold text-slate-400 dark:text-violet-300/60">Completion</div>
+          <div className="text-[10px] uppercase font-bold text-slate-400 dark:text-[#6B7F67]/60">Completion</div>
           <div className="font-extrabold text-base text-slate-900 dark:text-white mt-0.5">{compScore}/50</div>
         </div>
         <div className="p-3 rounded-xl bg-white/80 dark:bg-cardBg/60 border border-slate-200/60 dark:border-white/5 text-center min-w-[90px] shadow-sm">
-          <div className="text-[10px] uppercase font-bold text-slate-400 dark:text-violet-300/60">Priority</div>
+          <div className="text-[10px] uppercase font-bold text-slate-400 dark:text-[#6B7F67]/60">Priority</div>
           <div className="font-extrabold text-base text-slate-900 dark:text-white mt-0.5">{prioScore}/30</div>
         </div>
         <div className="p-3 rounded-xl bg-white/80 dark:bg-cardBg/60 border border-slate-200/60 dark:border-white/5 text-center min-w-[90px] shadow-sm">
-          <div className="text-[10px] uppercase font-bold text-slate-400 dark:text-violet-300/60">Streak</div>
+          <div className="text-[10px] uppercase font-bold text-slate-400 dark:text-[#6B7F67]/60">Streak</div>
           <div className="font-extrabold text-base text-slate-900 dark:text-white mt-0.5">{streakScore}/20</div>
         </div>
       </div>

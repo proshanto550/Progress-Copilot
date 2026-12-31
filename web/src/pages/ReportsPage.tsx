@@ -75,12 +75,12 @@ export function ReportsPage() {
   return (
     <div className="space-y-6 max-w-5xl mx-auto">
       {/* Header Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl border border-purple-200/80 dark:border-cardBorder bg-gradient-to-br from-slate-50/95 via-indigo-50/70 to-purple-50/60 dark:from-[#160e2e]/90 dark:to-[#0c071a]/95 p-5 sm:p-6 shadow-md dark:shadow-glow-purple">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl border border-[#6B7F67]/80 dark:border-cardBorder bg-gradient-to-br from-slate-50/95 via-[#C7CBB8]/70 dark:via-[#1B3328] to-[#6B7F67]/20 dark:from-[#1E3A2E] dark:to-[#162B22] p-5 sm:p-6 shadow-md dark:shadow-glow-purple">
         <div>
           <h1 className="text-2xl font-black text-slate-900 dark:text-white flex items-center gap-2">
-            <FileText className="text-purple-600 dark:text-fuchsia-400" size={26} /> Progress & Analytics Reports
+            <FileText className="text-[#3E5A3F] dark:text-[#6B7F67]" size={26} /> Progress & Analytics Reports
           </h1>
-          <p className="text-xs sm:text-sm text-slate-600 dark:text-violet-300/80 mt-1">
+          <p className="text-xs sm:text-sm text-slate-600 dark:text-[#6B7F67]/80 mt-1">
             Export comprehensive summary documents of your milestones, targets, tasks, and productivity score.
           </p>
         </div>
@@ -89,7 +89,7 @@ export function ReportsPage() {
           type="button"
           onClick={handleDownload}
           disabled={downloading || isLoading}
-          className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-fuchsia-600 via-purple-600 to-sky-600 text-white text-sm font-bold tracking-wide shadow-md hover:brightness-110 active:scale-[0.98] disabled:opacity-50 transition inline-flex items-center gap-2 self-start sm:self-auto shrink-0"
+          className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#3E5A3F] via-[#3E5A3F] to-sky-600 text-white text-sm font-bold tracking-wide shadow-md hover:brightness-110 active:scale-[0.98] disabled:opacity-50 transition inline-flex items-center gap-2 self-start sm:self-auto shrink-0"
         >
           {downloading ? <Loader2 size={18} className="animate-spin" /> : <Download size={18} />}
           Download PDF Report
@@ -113,40 +113,40 @@ export function ReportsPage() {
       {!isLoading && stats && (
         <div className="space-y-6">
           {/* User Overview Banner with Profile Photo */}
-          <div className="rounded-2xl border border-purple-200/80 dark:border-cardBorder bg-gradient-to-br from-slate-50/95 via-indigo-50/70 to-purple-50/60 dark:from-[#160e2e]/90 dark:to-[#0c071a]/95 p-6 shadow-md flex flex-col sm:flex-row items-center justify-between gap-5 text-center sm:text-left">
+          <div className="rounded-2xl border border-[#6B7F67]/80 dark:border-cardBorder bg-gradient-to-br from-slate-50/95 via-[#C7CBB8]/70 dark:via-[#1B3328] to-[#6B7F67]/20 dark:from-[#1E3A2E] dark:to-[#162B22] p-6 shadow-md flex flex-col sm:flex-row items-center justify-between gap-5 text-center sm:text-left">
             <div className="flex flex-col sm:flex-row items-center gap-4">
               {avatar ? (
                 <img
                   src={avatar}
                   alt={user?.fullName || 'avatar'}
-                  className="w-16 h-16 sm:w-20 sm:h-20 rounded-full object-cover border-2 border-purple-400 shadow-md shrink-0"
+                  className="w-16 h-16 sm:w-20 sm:h-20 rounded-full object-cover border-2 border-[#6B7F67] shadow-md shrink-0"
                 />
               ) : (
-                <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-tr from-purple-700 via-indigo-600 to-pink-500 text-white font-black text-2xl flex items-center justify-center shadow-md shrink-0">
+                <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-tr from-[#3E5A3F] via-[#3E5A3F] to-[#6B7F67] text-white font-black text-2xl flex items-center justify-center shadow-md shrink-0">
                   {initial}
                 </div>
               )}
               <div>
-                <span className="text-xs uppercase font-extrabold tracking-wider text-purple-600 dark:text-fuchsia-400">
+                <span className="text-xs uppercase font-extrabold tracking-wider text-[#3E5A3F] dark:text-[#6B7F67]">
                   Official Progress Candidate
                 </span>
                 <h2 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white mt-0.5">
                   {user?.fullName}
                 </h2>
-                <p className="text-xs text-slate-500 dark:text-violet-300/80 mt-0.5">{user?.email}</p>
+                <p className="text-xs text-slate-500 dark:text-[#6B7F67]/80 mt-0.5">{user?.email}</p>
               </div>
             </div>
 
             <div className="flex items-center gap-3">
-              <div className="px-4 py-2 rounded-xl bg-purple-500/15 border border-purple-500/20 text-center">
-                <span className="text-[11px] font-semibold text-slate-600 dark:text-violet-300 block">Streak</span>
+              <div className="px-4 py-2 rounded-xl bg-[#3E5A3F]/15 border border-[#3E5A3F]/20 text-center">
+                <span className="text-[11px] font-semibold text-slate-600 dark:text-[#6B7F67] block">Streak</span>
                 <span className="text-base font-black text-orange-600 dark:text-orange-400 inline-flex items-center gap-1">
                   <Flame size={16} /> {stats.dailyStreak} Days
                 </span>
               </div>
 
-              <div className="px-4 py-2 rounded-xl bg-purple-500/15 border border-purple-500/20 text-center">
-                <span className="text-[11px] font-semibold text-slate-600 dark:text-violet-300 block">Total Points</span>
+              <div className="px-4 py-2 rounded-xl bg-[#3E5A3F]/15 border border-[#3E5A3F]/20 text-center">
+                <span className="text-[11px] font-semibold text-slate-600 dark:text-[#6B7F67] block">Total Points</span>
                 <span className="text-base font-black text-amber-600 dark:text-amber-400 inline-flex items-center gap-1">
                   <Star size={16} /> {stats.points} pts
                 </span>
@@ -157,25 +157,25 @@ export function ReportsPage() {
           {/* Metric Cards Grid */}
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {/* Progress Score Card */}
-            <div className="rounded-2xl border-2 border-fuchsia-500/30 bg-gradient-to-br from-fuchsia-500/10 via-purple-500/10 to-indigo-500/10 dark:from-[#210d3d]/90 dark:to-[#0f0a24]/95 p-5 shadow-sm">
+            <div className="rounded-2xl border-2 border-[#6B7F67]/30 bg-gradient-to-br from-[#6B7F67]/10 via-[#3E5A3F]/10 to-[#6B7F67]/10 dark:from-[#3E5A3F]/90 dark:to-[#0F1F17]/95 p-5 shadow-sm">
               <ProgressScore
                 score={stats.progressScore ?? 0}
                 subtitle={`${stats.points} total points`}
               >
-                <div className="text-xs font-black uppercase tracking-wider text-purple-700 dark:text-fuchsia-400 flex items-center gap-1">
+                <div className="text-xs font-black uppercase tracking-wider text-[#3E5A3F] dark:text-[#6B7F67] flex items-center gap-1">
                   <Zap size={14} /> Progress Score
                 </div>
-                <div className="text-xs text-slate-600 dark:text-violet-200 mt-0.5 font-medium">
+                <div className="text-xs text-slate-600 dark:text-[#C7CBB8] mt-0.5 font-medium">
                   {(stats.progressScore ?? 0) >= 80 ? 'Exceptional Progress!' : (stats.progressScore ?? 0) >= 50 ? 'Steady Growth Track' : 'Getting Started'}
                 </div>
               </ProgressScore>
             </div>
 
             {/* Target Completion */}
-            <div className="rounded-2xl border border-purple-200/80 dark:border-cardBorder bg-gradient-to-br from-slate-50/95 via-indigo-50/70 to-purple-50/60 dark:from-[#160e2e]/90 dark:to-[#0c071a]/95 p-5 shadow-sm">
+            <div className="rounded-2xl border border-[#6B7F67]/80 dark:border-cardBorder bg-gradient-to-br from-slate-50/95 via-[#C7CBB8]/70 dark:via-[#1B3328] to-[#6B7F67]/20 dark:from-[#1E3A2E] dark:to-[#162B22] p-5 shadow-sm">
               <div className="flex items-center justify-between mb-3">
-                <span className="text-xs font-bold text-slate-600 dark:text-violet-300">Target Progress</span>
-                <div className="w-8 h-8 rounded-xl bg-purple-500/15 text-purple-600 dark:text-fuchsia-400 flex items-center justify-center">
+                <span className="text-xs font-bold text-slate-600 dark:text-[#6B7F67]">Target Progress</span>
+                <div className="w-8 h-8 rounded-xl bg-[#3E5A3F]/15 text-[#3E5A3F] dark:text-[#6B7F67] flex items-center justify-center">
                   <Target size={16} />
                 </div>
               </div>
@@ -183,13 +183,13 @@ export function ReportsPage() {
                 {stats.completedTargets} / {stats.totalTargets}
               </div>
               <div className="mt-3">
-                <div className="flex justify-between text-xs mb-1 font-semibold text-slate-500 dark:text-violet-300/80">
+                <div className="flex justify-between text-xs mb-1 font-semibold text-slate-500 dark:text-[#6B7F67]/80">
                   <span>Completion Rate</span>
                   <span>{stats.targetCompletionRate}%</span>
                 </div>
                 <div className="h-2 rounded-full bg-slate-200 dark:bg-white/10 overflow-hidden">
                   <div
-                    className="h-full bg-gradient-to-r from-purple-600 to-fuchsia-500 rounded-full"
+                    className="h-full bg-gradient-to-r from-[#3E5A3F] to-[#6B7F67] rounded-full"
                     style={{ width: `${stats.targetCompletionRate}%` }}
                   />
                 </div>
@@ -197,9 +197,9 @@ export function ReportsPage() {
             </div>
 
             {/* Task Completion */}
-            <div className="rounded-2xl border border-purple-200/80 dark:border-cardBorder bg-gradient-to-br from-slate-50/95 via-indigo-50/70 to-purple-50/60 dark:from-[#160e2e]/90 dark:to-[#0c071a]/95 p-5 shadow-sm">
+            <div className="rounded-2xl border border-[#6B7F67]/80 dark:border-cardBorder bg-gradient-to-br from-slate-50/95 via-[#C7CBB8]/70 dark:via-[#1B3328] to-[#6B7F67]/20 dark:from-[#1E3A2E] dark:to-[#162B22] p-5 shadow-sm">
               <div className="flex items-center justify-between mb-3">
-                <span className="text-xs font-bold text-slate-600 dark:text-violet-300">Task Completion</span>
+                <span className="text-xs font-bold text-slate-600 dark:text-[#6B7F67]">Task Completion</span>
                 <div className="w-8 h-8 rounded-xl bg-sky-500/15 text-sky-600 dark:text-sky-400 flex items-center justify-center">
                   <CheckSquare size={16} />
                 </div>
@@ -208,7 +208,7 @@ export function ReportsPage() {
                 {stats.completedTasks} / {stats.totalTasks}
               </div>
               <div className="mt-3">
-                <div className="flex justify-between text-xs mb-1 font-semibold text-slate-500 dark:text-violet-300/80">
+                <div className="flex justify-between text-xs mb-1 font-semibold text-slate-500 dark:text-[#6B7F67]/80">
                   <span>Completion Rate</span>
                   <span>{stats.taskCompletionRate}%</span>
                 </div>
@@ -222,9 +222,9 @@ export function ReportsPage() {
             </div>
 
             {/* Productivity Standing */}
-            <div className="rounded-2xl border border-purple-200/80 dark:border-cardBorder bg-gradient-to-br from-slate-50/95 via-indigo-50/70 to-purple-50/60 dark:from-[#160e2e]/90 dark:to-[#0c071a]/95 p-5 shadow-sm">
+            <div className="rounded-2xl border border-[#6B7F67]/80 dark:border-cardBorder bg-gradient-to-br from-slate-50/95 via-[#C7CBB8]/70 dark:via-[#1B3328] to-[#6B7F67]/20 dark:from-[#1E3A2E] dark:to-[#162B22] p-5 shadow-sm">
               <div className="flex items-center justify-between mb-3">
-                <span className="text-xs font-bold text-slate-600 dark:text-violet-300">Productivity Standing</span>
+                <span className="text-xs font-bold text-slate-600 dark:text-[#6B7F67]">Productivity Standing</span>
                 <div className="w-8 h-8 rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center">
                   <Award size={16} />
                 </div>
@@ -232,29 +232,29 @@ export function ReportsPage() {
               <div className="text-2xl font-black text-slate-900 dark:text-white">
                 {stats.points >= 500 ? 'Master' : stats.points >= 200 ? 'Pro' : 'Explorer'}
               </div>
-              <p className="text-xs text-slate-500 dark:text-violet-300/70 mt-3 flex items-center gap-1 font-medium">
+              <p className="text-xs text-slate-500 dark:text-[#6B7F67]/70 mt-3 flex items-center gap-1 font-medium">
                 <TrendingUp size={13} className="text-emerald-500" /> Continuous activity tracked
               </p>
             </div>
 
             {/* Study Notes */}
-            <div className="rounded-2xl border border-purple-200/80 dark:border-cardBorder bg-gradient-to-br from-slate-50/95 via-indigo-50/70 to-purple-50/60 dark:from-[#160e2e]/90 dark:to-[#0c071a]/95 p-5 shadow-sm">
+            <div className="rounded-2xl border border-[#6B7F67]/80 dark:border-cardBorder bg-gradient-to-br from-slate-50/95 via-[#C7CBB8]/70 dark:via-[#1B3328] to-[#6B7F67]/20 dark:from-[#1E3A2E] dark:to-[#162B22] p-5 shadow-sm">
               <div className="flex items-center justify-between mb-3">
-                <span className="text-xs font-bold text-slate-600 dark:text-violet-300">Notes Documented</span>
-                <div className="w-8 h-8 rounded-xl bg-purple-500/15 text-purple-600 dark:text-fuchsia-400 flex items-center justify-center">
+                <span className="text-xs font-bold text-slate-600 dark:text-[#6B7F67]">Notes Documented</span>
+                <div className="w-8 h-8 rounded-xl bg-[#3E5A3F]/15 text-[#3E5A3F] dark:text-[#6B7F67] flex items-center justify-center">
                   <BookOpen size={16} />
                 </div>
               </div>
               <div className="text-2xl font-black text-slate-900 dark:text-white">
                 {stats.notesCount}
               </div>
-              <p className="text-xs text-slate-500 dark:text-violet-300/70 mt-3">Study and reference guides</p>
+              <p className="text-xs text-slate-500 dark:text-[#6B7F67]/70 mt-3">Study and reference guides</p>
             </div>
 
             {/* Enrolled Courses */}
-            <div className="rounded-2xl border border-purple-200/80 dark:border-cardBorder bg-gradient-to-br from-slate-50/95 via-indigo-50/70 to-purple-50/60 dark:from-[#160e2e]/90 dark:to-[#0c071a]/95 p-5 shadow-sm">
+            <div className="rounded-2xl border border-[#6B7F67]/80 dark:border-cardBorder bg-gradient-to-br from-slate-50/95 via-[#C7CBB8]/70 dark:via-[#1B3328] to-[#6B7F67]/20 dark:from-[#1E3A2E] dark:to-[#162B22] p-5 shadow-sm">
               <div className="flex items-center justify-between mb-3">
-                <span className="text-xs font-bold text-slate-600 dark:text-violet-300">Enrolled Courses</span>
+                <span className="text-xs font-bold text-slate-600 dark:text-[#6B7F67]">Enrolled Courses</span>
                 <div className="w-8 h-8 rounded-xl bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
                   <GraduationCap size={16} />
                 </div>
@@ -262,7 +262,7 @@ export function ReportsPage() {
               <div className="text-2xl font-black text-slate-900 dark:text-white">
                 {stats.completedCoursesCount ?? 0} / {stats.coursesCount ?? 0}
               </div>
-              <p className="text-xs text-slate-500 dark:text-violet-300/70 mt-3">Completed / Enrolled track progress</p>
+              <p className="text-xs text-slate-500 dark:text-[#6B7F67]/70 mt-3">Completed / Enrolled track progress</p>
             </div>
           </div>
 

@@ -168,14 +168,14 @@ export function ReminderAlertModal() {
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.85, y: 20 }}
           transition={{ type: 'spring', damping: 20, stiffness: 300 }}
-          className="w-full max-w-md rounded-3xl border-2 border-fuchsia-500/50 bg-gradient-to-b from-slate-50 via-purple-50 to-indigo-50 dark:from-[#1e0f3d] dark:via-[#140a2a] dark:to-[#0b0617] p-6 sm:p-7 shadow-[0_25px_60px_rgba(168,85,247,0.35)] text-center relative overflow-hidden"
+          className="w-full max-w-md rounded-3xl border-2 border-[#6B7F67]/50 bg-gradient-to-b from-slate-50 via-purple-50 to-indigo-50 dark:from-[#1e0f3d] dark:via-[#140a2a] dark:to-[#0b0617] p-6 sm:p-7 shadow-[0_25px_60px_rgba(168,85,247,0.35)] text-center relative overflow-hidden"
         >
           {/* Animated Glowing Ring */}
-          <div className="mx-auto w-20 h-20 rounded-full bg-gradient-to-tr from-fuchsia-600 via-purple-600 to-sky-500 flex items-center justify-center text-white shadow-xl shadow-fuchsia-500/30 mb-4 animate-bounce">
+          <div className="mx-auto w-20 h-20 rounded-full bg-gradient-to-tr from-[#3E5A3F] via-[#3E5A3F] to-sky-500 flex items-center justify-center text-white shadow-xl shadow-fuchsia-500/30 mb-4 animate-bounce">
             <Bell size={36} />
           </div>
 
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-fuchsia-500/20 text-fuchsia-600 dark:text-fuchsia-300 font-extrabold text-xs tracking-wider uppercase mb-2 border border-fuchsia-500/30">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#6B7F67]/20 text-fuchsia-600 dark:text-[#6B7F67] font-extrabold text-xs tracking-wider uppercase mb-2 border border-[#6B7F67]/30">
             ⏰ Active Reminder Alert
           </span>
 
@@ -183,11 +183,11 @@ export function ReminderAlertModal() {
             {linkedTitle}
           </h2>
 
-          <p className="text-xs sm:text-sm text-slate-600 dark:text-violet-300/80 mt-2 flex items-center justify-center gap-1.5 font-semibold">
+          <p className="text-xs sm:text-sm text-slate-600 dark:text-[#6B7F67]/80 mt-2 flex items-center justify-center gap-1.5 font-semibold">
             <Clock size={15} /> Scheduled for {timeStr}
           </p>
 
-          <div className="mt-4 p-3 rounded-2xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center gap-2 text-xs font-bold text-purple-700 dark:text-fuchsia-300">
+          <div className="mt-4 p-3 rounded-2xl bg-[#3E5A3F]/10 border border-[#3E5A3F]/20 flex items-center justify-center gap-2 text-xs font-bold text-[#3E5A3F] dark:text-[#6B7F67]">
             {isTarget ? <Target size={15} /> : <CheckSquare size={15} />}
             {isTarget ? 'Linked Target Reminder' : 'Linked Task Reminder'}
           </div>
@@ -196,7 +196,7 @@ export function ReminderAlertModal() {
             <button
               type="button"
               onClick={() => setActiveAlert(null)}
-              className="w-full sm:w-auto px-6 py-2.5 rounded-xl border border-purple-300 dark:border-cardBorder text-slate-700 dark:text-violet-200 text-sm font-bold hover:bg-purple-500/10 transition"
+              className="w-full sm:w-auto px-6 py-2.5 rounded-xl border border-[#6B7F67] dark:border-cardBorder text-slate-700 dark:text-[#C7CBB8] text-sm font-bold hover:bg-[#3E5A3F]/10 transition"
             >
               Dismiss
             </button>
@@ -206,7 +206,7 @@ export function ReminderAlertModal() {
                 setActiveAlert(null);
                 navigate('/dashboard/reminders');
               }}
-              className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-gradient-to-r from-fuchsia-600 via-purple-600 to-sky-600 text-white text-sm font-bold shadow-md hover:brightness-110 active:scale-[0.98] transition inline-flex items-center justify-center gap-2"
+              className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#3E5A3F] via-[#3E5A3F] to-sky-600 text-white text-sm font-bold shadow-md hover:brightness-110 active:scale-[0.98] transition inline-flex items-center justify-center gap-2"
             >
               <CheckCircle2 size={16} /> Open Reminders
             </button>

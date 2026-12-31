@@ -23,7 +23,7 @@ export function DashboardPlaceholder({
       ].join(' ')}
     >
       {icon && (
-        <div className="mb-4 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-purple-600/20 ring-1 ring-purple-400/40 text-purple-300">
+        <div className="mb-4 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-[#3E5A3F]/20 ring-1 ring-[#6B7F67]/40 text-[#6B7F67]">
           {icon}
         </div>
       )}

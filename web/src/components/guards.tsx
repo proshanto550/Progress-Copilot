@@ -24,7 +24,7 @@ function FullScreenLoader() {
   return (
     <div className="min-h-screen grid place-items-center bg-[#08060d] text-white">
       <div className="flex items-center gap-3 text-sm text-white/70">
-        <span className="w-3 h-3 rounded-full bg-purple-500 animate-pulse" />
+        <span className="w-3 h-3 rounded-full bg-[#3E5A3F] animate-pulse" />
         Loading Progress Copilot…
       </div>
     </div>
