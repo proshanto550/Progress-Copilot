@@ -1,6 +1,7 @@
 # Progress Copilot
 
 > A platform for smarter progress — user-centric progress tracking with targets, tasks, reminders, notes, courses, AI assistant, GitHub projects, life path timeline and reports.
+> Live Demo: https://progress-copilot.vercel.app/
 
 ## Stack
 
